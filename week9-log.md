@@ -59,3 +59,17 @@ New plan: Working with Microsoft Copilot first (the overview, and it teaches Mic
 Independent: questioning whether the plan was worth 90 minutes; bringing in the DataCamp courses; being honest that built isn't the same as learned; putting the easiest course first.
 
 With help: reading the course outlines; checking them against what Bluffside and Driftless already cover.
+
+## Monday 11.30.26, evening — Run 1 predictions, the walk-through, and run 2 (DRAFT, written by Claude for Josh to edit)
+
+I started by predicting run 1 before opening the score. Predicting all 50 one by one made no sense from a one-line description, so I traced the v0.2 flow in n8n first, then predicted by group: printed files right, anything where the AI had to judge or read handwriting unsure. Committed before opening.
+
+Run 1 scored 46 of 50, and 45 once the scorer was fixed. My 24 "right" calls held; the real misses were all in my "unsure" group. Walking through them, most were things Claude should have caught before the run: the prompt never said that "N/C" means no charge, there was no "receipt" document type, and the handwritten-sheet instructions said only "Signature: scribble," so I signed the technician's name while the key assumed a customer. One was a real reading miss: Groq vision called one of my handwritten sheets two documents.
+
+The receipt made me ask what the sheet is for. A receipt is already paid; an invoice is a bill still owed. The sheet's job is paper in, typed rows out, flags for a person, so receipts get their own type and a person decides reimbursement or card match. A separate reimbursement system would be rebuilding the accounting software.
+
+Fixes in v0.3: a flag glossary kept with the client settings, a receipt type, "signed" meaning anything written on the signature line, and photos read by Gemini instead of Groq vision. Run 2: the 11 affected cases passed, then the full 50 passed, 50 of 50. No fresh 50 and no repeat runs: the fixes are general rules, and the real next test is a pilot on a client's real paperwork.
+
+Independent: questioning whether 50 one-by-one predictions were worth doing and switching to groups; asking who the predictions page was really written for; pushing "design error or test error" until we found the real cause; asking why a no-charge ticket still showed 95.00; arguing that teaching the AI company shorthand isn't overfitting; asking whether one reader could do everything, which led to moving photos to Gemini; catching that a receipt isn't payable and asking what the sheet is for; refusing to own a signature problem that came from the instructions; deciding that more testing on made-up data would teach nothing new; rewording the caveat until it said what actually happened.
+
+With help: the block cheat sheet; reading the test files against the prompt; the scorer and answer key fixes; building and publishing v0.3 and running the test bench in the browser; the evaluation write-up.
