@@ -44,7 +44,11 @@ Why: each kind of file gets the reader that can see it, and nothing disappears.
 | Find same sender and number, Decide new, resend or revision | If it passes, the system checks whether we've seen this document before, by the same sender and number. New: it goes to the review sheet. Same facts: it's a duplicate and isn't added again. Changed facts: it's a revision, both versions are kept, and the change is flagged. |
 | Decide new, resend or revision | Receipts, and notes like "warranty" or "bill landlord," get flagged with a reason, because a person decides the billing. |
 | Add to review sheet? | Fork. Duplicates skip the writing and go straight to the log. New documents and revisions go to the review sheet. |
-| Write document, Split line items, Write line items, Mark: added, Write file log | Every file, whatever happened to it, ends with one line in the log. |
+| Write document | Adds one row to the documents sheet: who sent it, the number, the date, the totals, and any flags. |
+| Split line items | An invoice or work order lists several things, like each part and each block of labor. This step takes that list apart so each item gets its own row. |
+| Write line items | Adds those lines to the line items sheet, each linked back to its document. |
+| Mark: added | Notes "review" or "revision" so the log shows what happened. |
+| Write file log | Every file, whatever happened to it, ends here with one line in the log: its status and the reason. Nothing disappears. |
 
 Why: AI reads, rules check the math and decide, and a person approves. Nothing reaches the books on its own.
 
