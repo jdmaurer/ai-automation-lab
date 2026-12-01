@@ -370,7 +370,10 @@ Josh explicitly wants browser-connected guidance to prevent bad navigation direc
 - Every entry opens with the goal in one plain sentence, readable in the first few words.
 - Josh is the actor: he set the goal, made the calls, caught the problems. Never describe Claude's mistakes in a way that makes Josh look passive.
 - Plain English: no node names, JSON, "pinned values" or other build jargon.
-- Closing lines are "My role:" (decisions and specific catches, not effort) and "Built with Claude:" (the tasks, not who did them). No third line.
+- Closing lines are "My role:" (decisions and specific catches, not effort) and "Built with Claude:" (the tasks, not who did them). The old "Independent / With help" lines doubled as a learning tracker; that job now lives in skills-tracker.md, which Claude updates at every closeout (Josh only checks changed rows). Nothing from the old format is lost.
+- Don't commit or push Josh-facing wording he hasn't seen. Don't add or remove a practice without discussing it first.
+- When moving agreed wording into a new format (a table, a file), keep it word for word; only add, never silently drop.
+- Before a run or task that's "written down somewhere," check whether it still has a real-client reason or is already covered; say so before spending time on it.
 - Give the honest reason for choices, even "habit, not testing," and say who questioned it.
 - When showing a revision, put the original underneath it.
 

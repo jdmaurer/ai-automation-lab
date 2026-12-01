@@ -77,3 +77,22 @@ Fixes in v0.3: a list of the client's shorthand (like N/C) kept with the client 
 My role: switching from 50 one-by-one predictions to groups; asking who the predictions page was really written for; pushing "design error or test error" until we found the real cause; asking why a no-charge ticket still showed 95.00; arguing that teaching the AI company shorthand isn't overfitting; asking whether one reader could do everything, which moved photos to Gemini; catching that a receipt isn't payable and asking what the sheet is for; refusing to own a signature problem that came from the instructions; pointing out that most misses should have been caught before the run; deciding more testing on made-up data would teach nothing new; rewording the caveat until it said what actually happened.
 
 Built with Claude: the block cheat sheet; reading the test files against the prompt; the scorer and answer key fixes; building and publishing v0.3 and running the test bench; the evaluation write-up.
+
+## Tuesday 12.01.26 — Finishing the logs, a manager's walk-through, and the plan to finish Week 9
+
+The goal: close out Week 9's paperwork so the last build steps can start.
+
+I reviewed Claude's three log drafts paragraph by paragraph. That showed why the drafts weren't working for me: they buried the goal, used build jargon, and made it sound like Claude did the work while I watched. I set the rules for future entries: goal first, plain English, my decisions up front. That took an hour, so from now on Claude writes them that way and I only check flagged lines.
+
+Explaining v0.3 back turned into something better. I've walked through the workflow three times, and nobody explains it from memory; you walk a manager through the sheet. So we wrote a plain-English walk-through, one row per block on screen. It took several passes: keeping the original wording when it moved into the table, explaining the two forks (what kind of file it is, and whether a PDF has typed text) so a manager can follow both paths, and splitting rows that had been lumped together. This walk-through may be what makes a manager buy it.
+
+Reading its closing line, I asked whether a person really approves every row. Not in any way the workflow records. It never enters anything into the accounting software, but there's no "approved by" column. That gap goes to the Excel step.
+
+I questioned the second full run of all 50 files. The test set already covers it: an exact resent invoice, an exact resent work order, and the same handwritten sheet sent again as a photo all landed as duplicates in run 2. So it's marked done without rerunning. The same question turned up five calendar skills with no evidence yet, which are now in the plan.
+
+Groq: I questioned using Groq at all on the first build night, when Gemini came up, and we kept going with it. After run 1, photos moved to Gemini, and now Groq only reads printed PDFs. If a manager asks why I use two AI services, I don't have a reason. One reader would also cut the reading section of the walk-through in half. It's on the list to test.
+
+My role: setting the log-writing rules; insisting the walk-through keep the original plain wording; spotting the forks a manager couldn't follow; asking whether a person really approves every row; questioning the full rerun until we found the test set already covered it; asking whether each remaining item is something a real client needs, not just something written down; pressing on why Groq is still in the workflow.
+
+Built with Claude: rewriting the log entries; the walk-through tables; checking the test set for duplicate cases; the plan to finish Week 9.
+
