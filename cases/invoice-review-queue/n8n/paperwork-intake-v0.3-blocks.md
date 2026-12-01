@@ -4,6 +4,50 @@ The n8n workflow "Kettle Creek - Paperwork Intake v0.3" ([paperwork-intake-v0.3.
 
 The design in one line: AI reads, rules check and decide, a person approves.
 
+## Plain-English walk-through
+
+For managers and owners. Follow along on the canvas: the block names match the screen. The detailed tables further down are for whoever builds or fixes the workflow.
+
+### Front door
+
+| Block on screen | What happens |
+|---|---|
+| Paperwork drop form | A worker drops one file into a simple online form, like putting a letter in a mailbox. It takes a PDF, JPG or PNG. |
+| Prepare file | The system puts a tracking sticker on it, a number plus the time it arrived, so we can always find it later. |
+| Fingerprint file | It takes the file's fingerprint. Every file has a unique one, and an exact copy has the exact same fingerprint. |
+| Same file seen before, Mark: same file again | It checks the fingerprint against everything it has seen before. If it's an exact copy, it marks it "duplicate," writes that in the log, and stops. No AI, no cost, no double entry. |
+| New file, Restore file | If the file is new, it moves on to be read. |
+
+Why it's first: it's the cheapest check there is. It stops repeat files before we pay AI to read them, and before they can be entered twice.
+
+### Reading
+
+| Block on screen | What happens |
+|---|---|
+| Route by file type, Mark: unsupported type | First fork. The system checks what kind of file it is. A PDF goes down the PDF path. A photo goes straight to the Gemini reader (skip to the Gemini row below). Anything else gets marked "can't take this file type" in the log. |
+| Read PDF text, Mark: file won't open | If a PDF won't open, it gets marked "damaged file" in the log. Every file still gets a status. |
+| PDF has text? | Second fork. The system asks: does this PDF have typed text inside it? Yes means it's a printed PDF, and it goes to Groq (next row). No means it's a phone scan, really just a picture saved as a PDF, and it goes to Gemini (the row after). |
+| Build text request, Read text (Groq) | Yes path: the system pulls out the typed text and sends it to one AI reader, Groq. That reader only sees text, not pictures, so it answers "unknown" for the signature. |
+| Restore file for scan, Build Gemini request, Read scan or photo (Gemini) | No path, plus all photos: a phone scan or a photo is just a picture. It goes to the second AI reader, Gemini, which looks at the whole page. |
+| Build text request, Build Gemini request | Both readers get the same list of questions: what kind of document it is, who sent it, the number, the date, the totals, whether it's signed, any notes like "no charge," and every line. They also get the company's shorthand list, so they know "N/C" means no charge. |
+| Mark: reading failed | If a reader fails three times, the file gets marked "AI reading failed" and goes to a person. |
+
+Why: each kind of file gets the reader that can see it, and nothing disappears.
+
+### Rules
+
+| Block on screen | What happens |
+|---|---|
+| Parse reading | Groq and Gemini write their answers in different layouts. This step rewrites both into the same layout, so the checks that come next can read either one. |
+| Check fields | The AI's answers get cleaned up: one date format, one set of flag words, and sender names matched to the approved supplier list. Then plain rules check the AI's work, with no AI involved. Are the required fields there? Is the sender known? Do the lines add up? Does the total add up? Are there more than 12 hours on one visit? Is it a kind of document we enter? |
+| Passed checks? | If anything fails, the file goes to the exception list, with every reason written down for a person. |
+| Find same sender and number, Decide new, resend or revision | If it passes, the system checks whether we've seen this document before, by the same sender and number. New: it goes to the review sheet. Same facts: it's a duplicate and isn't added again. Changed facts: it's a revision, both versions are kept, and the change is flagged. |
+| Decide new, resend or revision | Receipts, and notes like "warranty" or "bill landlord," get flagged with a reason, because a person decides the billing. |
+| Add to review sheet? | Fork. Duplicates skip the writing and go straight to the log. New documents and revisions go to the review sheet. |
+| Write document, Split line items, Write line items, Mark: added, Write file log | Every file, whatever happened to it, ends with one line in the log. |
+
+Why: AI reads, rules check the math and decide, and a person approves. Nothing reaches the books on its own.
+
 Every file ends with one of four statuses:
 
 | Status | Meaning | Where it goes |
