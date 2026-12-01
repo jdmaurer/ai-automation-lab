@@ -356,3 +356,10 @@ Josh explicitly wants browser-connected guidance to prevent bad navigation direc
 - Before recommending a course, plan or "skip", check the repo for what is already built AND the week logs' "Independent" / "With help" lines for what Josh actually learned. Built is not learned: Bluffside was built, but Josh did not feel confident in Copilot Studio. Say which files were checked; never recommend from a course outline alone.
 - Josh learns a new tool best with a guided interactive course first (DataCamp worked for n8n), then a real build.
 - Prediction runs before seeing results (right / wrong / unsure plus a reason) worked well. Seal results until predictions are committed.
+
+### Added 2026-11-30 (run 1 walk-through)
+
+- Pre-run check, done properly: before any test run, read EVERY test file against the prompt and the reader it will go to, field by field. For each scored field ask: does the prompt ask for it in the words actually on the page (company shorthand such as "N/C"), and can that reader see it (a text-only reader cannot see a drawn signature)? List the predictable misses to Josh before running. Missing this cost an hour on Nov 30 (N/C, receipt type, signatures) and is the same mistake as Driftless on Nov 24. Josh's predictions calibrate his judgment; this check is Claude's job, not his.
+- When writing instructions for Josh to make test files by hand, spell out every detail the answer key depends on (whose signature, which name). "Signature: scribble" produced technician names where the key assumed a customer.
+- Before calling something a design error vs. a test error, check which one the record supports; Josh pushes on this and is usually right.
+- The review sheet's purpose: paper in, typed rows out, flags for a person. Additions pass only if they capture a field or flag with a reason; running the process behind the paper (reimbursements, card matching) is out.

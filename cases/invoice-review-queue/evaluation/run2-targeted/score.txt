@@ -1,0 +1,17 @@
+PASS     I19  i19-main-street-hardware-receipt-photo.jpg   review
+PASS     W01  w01-wo-5101.pdf                              review
+PASS     W06  w06-wo-5106.pdf                              review
+PASS     W15  w15-wo-5115.pdf                              review
+PASS     W19  w19-wo-5119.pdf                              review
+PASS     H01  h01-wo-5201-scan.pdf                         review
+PASS     H03  h03-wo-5202-scan.pdf                         review
+PASS     H04  h04-wo-5203-scan.pdf                         review
+PASS     H05  h05-wo-5205-scan.pdf                         review
+PASS     H06  h06-wo-5205-phone.jpg                        duplicate: Same sender, number and content as an earlier document; no new row
+PASS     H07  h07-two-forms-one-photo.jpg                  exception: Reading problem: multiple_documents
+
+all          pass 11 / ran 11  (100%)   blocked 0   not run 39
+invoices     pass  1 / ran  1  (100%)   blocked 0   not run 21
+work orders  pass 10 / ran 10  (100%)   blocked 0   not run 18
+generated    pass  5 / ran  5  (100%)   blocked 0   not run 38
+handwritten  pass  6 / ran  6  (100%)   blocked 0   not run 1

@@ -14,3 +14,35 @@
 | Where the results are | `C:\Users\joshu\.n8n-files\kc-test\results\` (CSV exports and `SEALED-run1-score.txt`). Not in this repo until predictions are in |
 
 Protocol (agreed with Josh): fill in `run1-predictions.md` and commit it before opening the tables, the n8n Executions tab, or the SEALED file. Then open the score together.
+
+Predictions committed 2026-11-30 21:37 (commit 33c2a1a); the score was opened after. Files: [run1/](run1/).
+
+### Run 1 walk-through (2026-11-30, with Josh)
+
+Original score 46/50. With the scorer fixed (a fallback answer now needs the matching reason), the honest score is 45/50.
+
+| Case | What went wrong | Kind of problem |
+|---|---|---|
+| W06, W19 | "N/C" (no charge) not flagged | The prompt gave the flag codes but never said how they are written on paper |
+| I19 | Store receipt sent to exceptions as "other" | Answer key was wrong: a receipt is already paid, not a bill owed. No "receipt" type existed |
+| W15 | Signed read as yes on an unsigned printed form | Test-file error: the printed work orders carry a text layer, so they go to the text reader, which can't see a drawn signature |
+| H04 | Signed read as no on a signed sheet | The sheet instructions said only "Signature: scribble", so each sheet carries the technician's name, while the prompt asked for a customer signature; Gemini answered yes, yes, no on the same situation |
+| H06 | One sheet read as "multiple documents" (passed on a wrong reason) | Groq vision misread; scorer accepted any exception as the fallback |
+
+Josh's predictions: 24 of 24 "right" calls held (W15 set aside as the test-file error); the 3 real misses were all among his "unsure" calls.
+
+## Run 2 (2026-11-30: targeted 22:49 to 22:55, full run finished 23:19 Central)
+
+| | |
+|---|---|
+| Workflow | Kettle Creek - Paperwork Intake v0.3 (published "v0.3 run 1 fixes"): flag glossary as client settings in Prepare file, "receipt" document type, signed = anything written on the signature line, the text reader answers signed = "unknown", photos read by Gemini (Groq vision removed) |
+| Key | Answer key v2 (only I19 changes, to receipt) |
+| Scorer | Fixed: fallback needs the matching reason; job number and document type scored; signature not scored on printed work orders |
+| Targeted run | 11 cases (W01, W06, W15, W19, I19, H01, H03, H04, H05, H06, H07): 11/11. [run2-targeted/](run2-targeted/) |
+| Full run | 50/50, every case on its main expected answer, no fallbacks. [run2-full/](run2-full/) |
+
+What 50/50 does and doesn't show:
+- These fixes were made after seeing this test set, so 50/50 shows the fixes work here, not how the workflow does on new paper. A fresh set of documents the fixes never saw is the real test.
+- One run each. Repeated runs (on the Week 9 list) would show whether borderline calls such as signatures stay stable.
+- Signature on the printed work orders is not tested (test-file error above). A digitally signed PDF would lose its signature on the text path; logged as a limitation.
+- Small note: W21 (back page alone) lands correctly but is labeled "continued_on_back" rather than "back_of_form".
