@@ -7,6 +7,15 @@ then totals by slice (invoice vs work order, generated vs handwritten).
 Run:  python score.py                      (reads the tables through the n8n API)
       python score.py --from-dir RESULTS    (reads kc_file_log.csv, kc_documents.csv, kc_line_items.csv
                                              saved by the test bench workflow)
+      add --key v2                          (score against answer key v2: I19 is a receipt; v1 stays frozen)
+      add --prefix run2-targeted            (read run2-targeted-kc_file_log.csv etc.)
+
+Changes 2026-11-30 (after the run 1 walk-through):
+- A fallback answer (acceptable_alternate) passes only if the reason matches it: "exception: unreadable"
+  needs "unreadable" in the reason. Run 1 passed H06 on a wrong reason ("multiple_documents").
+- Job number and document type are now scored for documents in review or revision.
+- Signature is not scored on the generated printed work orders (W cases): their signature is a drawn mark,
+  and printed PDFs go to the text reader, which cannot see it (test-file error, see run1-predictions.md).
 Needs: N8N_API_KEY environment variable for the API mode (n8n Settings > n8n API > Create an API key).
 Scores the FIRST log row per file name, so start an evidence run from empty tables.
 """
@@ -41,7 +50,8 @@ def fetch_rows(table_id, key):
 
 
 def read_key(name):
-    with open(os.path.join(KEY_DIR, name), newline="", encoding="utf-8") as f:
+    folder = os.path.join(KEY_DIR, "key-v2") if "--key" in sys.argv and sys.argv[sys.argv.index("--key") + 1] == "v2" else KEY_DIR
+    with open(os.path.join(folder, name), newline="", encoding="utf-8") as f:
         return list(csv.DictReader(f))
 
 
@@ -59,14 +69,15 @@ def flags(v):
 def compare_document(want, doc, want_lines, got_lines):
     """Return a list of differences between the key and what the workflow wrote."""
     diffs = []
-    for field in ("sender", "doc_number", "doc_date"):
+    for field in ("document_type", "sender", "doc_number", "doc_date", "job_number"):
         if (doc.get(field) or "") != want[field]:
             diffs.append(f"{field}: want {want[field]!r}, got {doc.get(field)!r}")
     if money(doc.get("total")) != money(want["total"]):
         diffs.append(f"total: want {want['total']}, got {doc.get('total')}")
     if flags(doc.get("flags")) != flags(want["flags"]):
         diffs.append(f"flags: want {want['flags'] or '-'}, got {doc.get('flags') or '-'}")
-    if want["signed"] and (doc.get("signed") or "") != want["signed"]:
+    printed_work_order = want["case_id"].startswith("W")   # signature invisible to the text reader
+    if want["signed"] and not printed_work_order and (doc.get("signed") or "") != want["signed"]:
         diffs.append(f"signed: want {want['signed']}, got {doc.get('signed')}")
     want_amounts = Counter(money(l["amount"]) for l in want_lines)
     got_amounts = Counter(money(l.get("amount")) for l in got_lines)
@@ -84,7 +95,8 @@ def read_csv_rows(path):
 def main():
     if "--from-dir" in sys.argv:
         d = sys.argv[sys.argv.index("--from-dir") + 1]
-        log, docs, lines = (read_csv_rows(os.path.join(d, f"{n}.csv"))
+        prefix = sys.argv[sys.argv.index("--prefix") + 1] + "-" if "--prefix" in sys.argv else ""
+        log, docs, lines = (read_csv_rows(os.path.join(d, f"{prefix}{n}.csv"))
                             for n in ("kc_file_log", "kc_documents", "kc_line_items"))
     else:
         key = os.environ.get("N8N_API_KEY")
@@ -121,8 +133,14 @@ def main():
             result, detail = "BLOCKED", f"needs {first} in review first; {first} was {first_row.get('status') if first_row else 'not run'}"
         else:
             got, expected = row.get("status"), want["expected_status"]
-            alt = want["acceptable_alternate"].split(":")[0].strip()
-            if got != expected and got != alt:
+            alt_text = want["acceptable_alternate"]
+            alt = alt_text.split(":")[0].strip()
+            # a fallback passes only with the matching reason, e.g. "exception: unreadable" needs "unreadable"
+            alt_why = alt_text.split(":", 1)[1].split(",")[0].strip().lower() if ":" in alt_text else ""
+            reason = (row.get("reason") or "").lower()
+            if got != expected and got == alt and alt_why and alt_why not in reason:
+                result, detail = "FAIL", f"fallback {alt} allowed only for '{alt_why}'; reason was: {row.get('reason') or 'none'}"
+            elif got != expected and got != alt:
                 result, detail = "FAIL", f"status: want {expected}, got {got} ({row.get('reason') or 'no reason'})"
             elif got in ("review", "revision"):
                 diffs = compare_document(want, doc_by_hash.get(row.get("file_hash"), {}),

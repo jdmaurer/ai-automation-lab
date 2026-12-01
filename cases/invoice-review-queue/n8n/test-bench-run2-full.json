@@ -1,0 +1,577 @@
+{
+  "name": "Kettle Creek - Test bench",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "name": "Start test run",
+      "id": "24fc3397-a4b5-4ada-8740-909a3053eb3c",
+      "position": [
+        0,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "deleteRows",
+        "dataTableId": {
+          "__rl": true,
+          "value": "ny5ujCJJdSmwAdwA",
+          "mode": "list",
+          "cachedResultName": "kc file log",
+          "cachedResultUrl": "/projects/tROV5LmWfFMPE6X7/datatables/ny5ujCJJdSmwAdwA"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "id",
+              "condition": "gt",
+              "keyValue": 0
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "name": "Clear file log",
+      "alwaysOutputData": true,
+      "executeOnce": true,
+      "id": "58e6bc15-4f78-4fd0-8ee3-9c6d0acaebf3",
+      "position": [
+        220,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "deleteRows",
+        "dataTableId": {
+          "__rl": true,
+          "value": "LGROOTb7yGYTUoBT",
+          "mode": "list",
+          "cachedResultName": "kc documents",
+          "cachedResultUrl": "/projects/tROV5LmWfFMPE6X7/datatables/LGROOTb7yGYTUoBT"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "id",
+              "condition": "gt",
+              "keyValue": 0
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "name": "Clear documents",
+      "alwaysOutputData": true,
+      "executeOnce": true,
+      "id": "6b9199b4-cd56-4702-96e5-466e4eee895e",
+      "position": [
+        440,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "deleteRows",
+        "dataTableId": {
+          "__rl": true,
+          "value": "B0QDQ41AmznxgLW6",
+          "mode": "list",
+          "cachedResultName": "kc line items",
+          "cachedResultUrl": "/projects/tROV5LmWfFMPE6X7/datatables/B0QDQ41AmznxgLW6"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "id",
+              "condition": "gt",
+              "keyValue": 0
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "name": "Clear line items",
+      "alwaysOutputData": true,
+      "executeOnce": true,
+      "id": "a70bb68c-661c-42c2-a1ad-d2af5cefdc66",
+      "position": [
+        660,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// The 50 frozen test files, in the answer key's run order.\nreturn [{\"case_id\": \"I01\", \"file\": \"i01-prairie-pipe-PP-7710.pdf\"}, {\"case_id\": \"I02\", \"file\": \"i02-prairie-pipe-PP-7724.pdf\"}, {\"case_id\": \"I03\", \"file\": \"i03-northstar-hvac-NH-2045.pdf\"}, {\"case_id\": \"I04\", \"file\": \"i04-northstar-hvac-NH-2051.pdf\"}, {\"case_id\": \"I05\", \"file\": \"i05-hilltop-heater-HW-3301.pdf\"}, {\"case_id\": \"I06\", \"file\": \"i06-hilltop-heater-HW-3308.pdf\"}, {\"case_id\": \"I07\", \"file\": \"i07-prairie-pipe-PP-7759-two-pages.pdf\"}, {\"case_id\": \"I08\", \"file\": \"i08-prairie-pipe-PP-7724-resent.pdf\"}, {\"case_id\": \"I09\", \"file\": \"i09-prairie-pipe-2045.pdf\"}, {\"case_id\": \"I10\", \"file\": \"i10-northstar-hvac-NH-2051-REVISED.pdf\"}, {\"case_id\": \"I11\", \"file\": \"i11-northstar-hvac-NH-2060.pdf\"}, {\"case_id\": \"I12\", \"file\": \"i12-northstar-hvac-no-number.pdf\"}, {\"case_id\": \"I13\", \"file\": \"i13-summit-valve-SV-118.pdf\"}, {\"case_id\": \"I14\", \"file\": \"i14-hilltop-heater-HW-3315.pdf\"}, {\"case_id\": \"I15\", \"file\": \"i15-prairie-pipe-CM-0412.pdf\"}, {\"case_id\": \"I16\", \"file\": \"i16-prairie-pipe-statement-nov.pdf\"}, {\"case_id\": \"I17\", \"file\": \"i17-northstar-hvac-packing-slip.pdf\"}, {\"case_id\": \"I18\", \"file\": \"i18-hilltop-heater-two-invoices-one-file.pdf\"}, {\"case_id\": \"I19\", \"file\": \"i19-main-street-hardware-receipt-photo.jpg\"}, {\"case_id\": \"I20\", \"file\": \"i20-damaged-file.pdf\"}, {\"case_id\": \"I21\", \"file\": \"i21-northstar-newsletter.pdf\"}, {\"case_id\": \"I22\", \"file\": \"i22-northstar-hvac-NH-2068.pdf\"}, {\"case_id\": \"W01\", \"file\": \"w01-wo-5101.pdf\"}, {\"case_id\": \"W02\", \"file\": \"w02-wo-5102.pdf\"}, {\"case_id\": \"W03\", \"file\": \"w03-wo-5103.pdf\"}, {\"case_id\": \"W04\", \"file\": \"w04-wo-5104.pdf\"}, {\"case_id\": \"W05\", \"file\": \"w05-wo-5105.pdf\"}, {\"case_id\": \"W06\", \"file\": \"w06-wo-5106.pdf\"}, {\"case_id\": \"W07\", \"file\": \"w07-wo-5107.pdf\"}, {\"case_id\": \"W08\", \"file\": \"w08-wo-5108.pdf\"}, {\"case_id\": \"W09\", \"file\": \"w09-wo-5109.pdf\"}, {\"case_id\": \"W10\", \"file\": \"w10-wo-5110.pdf\"}, {\"case_id\": \"W11\", \"file\": \"w11-wo-no-ticket.pdf\"}, {\"case_id\": \"W12\", \"file\": \"w12-wo-5112.pdf\"}, {\"case_id\": \"W13\", \"file\": \"w13-wo-5102-sent-again.pdf\"}, {\"case_id\": \"W14\", \"file\": \"w14-wo-5103-updated.pdf\"}, {\"case_id\": \"W15\", \"file\": \"w15-wo-5115.pdf\"}, {\"case_id\": \"W16\", \"file\": \"w16-wo-5116.pdf\"}, {\"case_id\": \"W17\", \"file\": \"w17-wo-5117.pdf\"}, {\"case_id\": \"W18\", \"file\": \"w18-wo-blank.pdf\"}, {\"case_id\": \"W19\", \"file\": \"w19-wo-5119.pdf\"}, {\"case_id\": \"W20\", \"file\": \"w20-wo-5120-front.pdf\"}, {\"case_id\": \"W21\", \"file\": \"w21-wo-back-page.pdf\"}, {\"case_id\": \"H01\", \"file\": \"h01-wo-5201-scan.pdf\"}, {\"case_id\": \"H02\", \"file\": \"h02-wo-5201-rescan.pdf\"}, {\"case_id\": \"H03\", \"file\": \"h03-wo-5202-scan.pdf\"}, {\"case_id\": \"H04\", \"file\": \"h04-wo-5203-scan.pdf\"}, {\"case_id\": \"H05\", \"file\": \"h05-wo-5205-scan.pdf\"}, {\"case_id\": \"H06\", \"file\": \"h06-wo-5205-phone.jpg\"}, {\"case_id\": \"H07\", \"file\": \"h07-two-forms-one-photo.jpg\"}].map((f) => ({ json: f }));"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "name": "Test files in run order",
+      "executeOnce": true,
+      "id": "6709ca1a-f231-47c3-a109-bd9a2ce22506",
+      "position": [
+        880,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "batchSize": 1,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "name": "One file at a time",
+      "id": "b028b0bc-08d3-44b6-9596-5b9692f4f2f2",
+      "position": [
+        1100,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "read",
+        "fileSelector": "=C:/Users/joshu/.n8n-files/kc-test/{{ $json.file }}",
+        "options": {
+          "dataPropertyName": "data"
+        }
+      },
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1,
+      "name": "Read test file",
+      "id": "ae795333-f398-4b6d-b6e5-ebeb82a8b760",
+      "position": [
+        1320,
+        400
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://localhost:5678/form/95f354ca-fde3-4c25-88ee-cac36802d50a",
+        "sendBody": true,
+        "contentType": "multipart-form-data",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "parameterType": "formBinaryData",
+              "name": "field-0",
+              "inputDataFieldName": "data"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 180000,
+          "response": {
+            "response": {
+              "neverError": true
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "name": "Send to intake form",
+      "onError": "continueRegularOutput",
+      "id": "76adfa30-22c2-497e-a1d0-72937030c721",
+      "position": [
+        1540,
+        400
+      ]
+    },
+    {
+      "parameters": {
+        "amount": 25,
+        "unit": "seconds"
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "name": "Wait between files",
+      "webhookId": "c0a9fa73-c051-4afa-9e4b-60d632234cb0",
+      "id": "6fc14261-7476-40e3-a73f-ff3bab9322ec",
+      "position": [
+        1760,
+        400
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "value": "ny5ujCJJdSmwAdwA",
+          "mode": "list",
+          "cachedResultName": "kc file log",
+          "cachedResultUrl": "/projects/tROV5LmWfFMPE6X7/datatables/ny5ujCJJdSmwAdwA"
+        },
+        "returnAll": true
+      },
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "name": "Export kc_file_log",
+      "alwaysOutputData": true,
+      "executeOnce": true,
+      "id": "3f8f9e2f-d6d3-41a8-82a0-6da22e37adae",
+      "position": [
+        1320,
+        120
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "csv",
+        "binaryPropertyName": "data",
+        "options": {
+          "fileName": "kc_file_log.csv"
+        }
+      },
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.1,
+      "name": "kc_file_log to CSV",
+      "id": "5614501e-d4a2-4fff-abf9-99f07b778925",
+      "position": [
+        1540,
+        120
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "write",
+        "fileName": "C:/Users/joshu/.n8n-files/kc-test/results/run2-full-kc_file_log.csv",
+        "dataPropertyName": "data",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1,
+      "name": "Save kc_file_log",
+      "executeOnce": true,
+      "id": "872fd77f-3bdf-43c1-baaf-0b79893c14d5",
+      "position": [
+        1760,
+        120
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "value": "LGROOTb7yGYTUoBT",
+          "mode": "list",
+          "cachedResultName": "kc documents",
+          "cachedResultUrl": "/projects/tROV5LmWfFMPE6X7/datatables/LGROOTb7yGYTUoBT"
+        },
+        "returnAll": true
+      },
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "name": "Export kc_documents",
+      "alwaysOutputData": true,
+      "executeOnce": true,
+      "id": "ec287e9b-5b3d-4e81-a63d-f203f9627944",
+      "position": [
+        1980,
+        120
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "csv",
+        "binaryPropertyName": "data",
+        "options": {
+          "fileName": "kc_documents.csv"
+        }
+      },
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.1,
+      "name": "kc_documents to CSV",
+      "id": "51f3aa58-f7f3-4813-ac3a-98f4e79f494f",
+      "position": [
+        2200,
+        120
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "write",
+        "fileName": "C:/Users/joshu/.n8n-files/kc-test/results/run2-full-kc_documents.csv",
+        "dataPropertyName": "data",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1,
+      "name": "Save kc_documents",
+      "executeOnce": true,
+      "id": "e7ce5609-8b5b-4739-9a98-34807d03434d",
+      "position": [
+        2420,
+        120
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "value": "B0QDQ41AmznxgLW6",
+          "mode": "list",
+          "cachedResultName": "kc line items",
+          "cachedResultUrl": "/projects/tROV5LmWfFMPE6X7/datatables/B0QDQ41AmznxgLW6"
+        },
+        "returnAll": true
+      },
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "name": "Export kc_line_items",
+      "alwaysOutputData": true,
+      "executeOnce": true,
+      "id": "19b140ed-fd44-4f8f-adf8-81dc0ebebf67",
+      "position": [
+        2640,
+        120
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "csv",
+        "binaryPropertyName": "data",
+        "options": {
+          "fileName": "kc_line_items.csv"
+        }
+      },
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.1,
+      "name": "kc_line_items to CSV",
+      "id": "c968b270-09bf-4165-8478-3b59ac2d82ee",
+      "position": [
+        2860,
+        120
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "write",
+        "fileName": "C:/Users/joshu/.n8n-files/kc-test/results/run2-full-kc_line_items.csv",
+        "dataPropertyName": "data",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1,
+      "name": "Save kc_line_items",
+      "executeOnce": true,
+      "id": "682ab0f7-398a-46fe-b0a0-9a47d6eb7bd5",
+      "position": [
+        3080,
+        120
+      ]
+    }
+  ],
+  "connections": {
+    "Start test run": {
+      "main": [
+        [
+          {
+            "node": "Clear file log",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Clear file log": {
+      "main": [
+        [
+          {
+            "node": "Clear documents",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Clear documents": {
+      "main": [
+        [
+          {
+            "node": "Clear line items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Clear line items": {
+      "main": [
+        [
+          {
+            "node": "Test files in run order",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Test files in run order": {
+      "main": [
+        [
+          {
+            "node": "One file at a time",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "One file at a time": {
+      "main": [
+        [
+          {
+            "node": "Export kc_file_log",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Read test file",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read test file": {
+      "main": [
+        [
+          {
+            "node": "Send to intake form",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send to intake form": {
+      "main": [
+        [
+          {
+            "node": "Wait between files",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait between files": {
+      "main": [
+        [
+          {
+            "node": "One file at a time",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Export kc_file_log": {
+      "main": [
+        [
+          {
+            "node": "kc_file_log to CSV",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "kc_file_log to CSV": {
+      "main": [
+        [
+          {
+            "node": "Save kc_file_log",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save kc_file_log": {
+      "main": [
+        [
+          {
+            "node": "Export kc_documents",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Export kc_documents": {
+      "main": [
+        [
+          {
+            "node": "kc_documents to CSV",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "kc_documents to CSV": {
+      "main": [
+        [
+          {
+            "node": "Save kc_documents",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save kc_documents": {
+      "main": [
+        [
+          {
+            "node": "Export kc_line_items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Export kc_line_items": {
+      "main": [
+        [
+          {
+            "node": "kc_line_items to CSV",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "kc_line_items to CSV": {
+      "main": [
+        [
+          {
+            "node": "Save kc_line_items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}

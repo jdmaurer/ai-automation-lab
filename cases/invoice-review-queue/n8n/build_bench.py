@@ -14,9 +14,14 @@ def ref(t):
     return {"__rl": True, "value": tid, "mode": "list", "cachedResultName": name,
             "cachedResultUrl": f"/projects/{PROJECT}/datatables/{tid}"}
 
+# BENCH_ONLY="W01,W06" runs just those cases (still in run order); BENCH_TAG names the result files.
+ONLY = [c.strip() for c in os.environ.get("BENCH_ONLY", "").split(",") if c.strip()]
+TAG = os.environ.get("BENCH_TAG", "")
+PREFIX = f"{TAG}-" if TAG else ""
 rows = sorted(csv.DictReader(open(KEY)), key=lambda r: int(r["run_order"]))
-files = [{"case_id": r["case_id"], "file": r["file"]} for r in rows]
-RUN_ORDER = "// The 50 frozen test files, in the answer key's run order.\nreturn " + json.dumps(files) + ".map((f) => ({ json: f }));"
+files = [{"case_id": r["case_id"], "file": r["file"]} for r in rows if not ONLY or r["case_id"] in ONLY]
+what = f"{len(files)} chosen test files" if ONLY else "The 50 frozen test files"
+RUN_ORDER = f"// {what}, in the answer key's run order.\nreturn " + json.dumps(files) + ".map((f) => ({ json: f }));"
 
 nodes, links = [], []
 def add(n, pos):
@@ -61,7 +66,7 @@ for t, label in [("log", "kc_file_log"), ("docs", "kc_documents"), ("lines", "kc
              "alwaysOutputData": True, "executeOnce": True}, [x, 120]); x += 220
     cv = add({"parameters": {"operation": "csv", "binaryPropertyName": "data", "options": {"fileName": f"{label}.csv"}},
               "type": "n8n-nodes-base.convertToFile", "typeVersion": 1.1, "name": f"{label} to CSV"}, [x, 120]); x += 220
-    sv = add({"parameters": {"operation": "write", "fileName": f"{DIR}/results/{label}.csv", "dataPropertyName": "data",
+    sv = add({"parameters": {"operation": "write", "fileName": f"{DIR}/results/{PREFIX}{label}.csv", "dataPropertyName": "data",
                              "options": {}},
               "type": "n8n-nodes-base.readWriteFile", "typeVersion": 1, "name": f"Save {label}",
               "executeOnce": True}, [x, 120]); x += 220
@@ -74,5 +79,5 @@ for a, out, b in links:
     m[out].append({"node": b, "type": "main", "index": 0})
 wf = {"name": "Kettle Creek - Test bench", "nodes": nodes, "connections": conns,
       "settings": {"executionOrder": "v1"}, "pinData": {}}
-json.dump(wf, open(os.path.join(OUT, "test-bench.json"), "w"), indent=2)
+json.dump(wf, open(os.path.join(OUT, f"test-bench{'-' + TAG if TAG else ''}.json"), "w"), indent=2)
 print(len(nodes), "nodes;", len(files), "files; url", FORM_URL)
