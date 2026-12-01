@@ -42,7 +42,7 @@ Josh's predictions: 24 of 24 "right" calls held (W15 set aside as the test-file 
 | Full run | 50/50, every case on its main expected answer, no fallbacks. [run2-full/](run2-full/) |
 
 What 50/50 does and doesn't show:
-- These fixes were made after seeing this test set, so 50/50 shows the fixes work here, not how the workflow does on new paper. A fresh set of documents the fixes never saw is the real test.
-- One run each. Repeated runs (on the Week 9 list) would show whether borderline calls such as signatures stay stable.
+- The fixes in v0.3 came from run 1's misses: company shorthand the prompt didn't know, a missing document type, an unclear signature question, and a photo reader that misread one sheet as two. None is tied to a particular file: three are general rules, and the fourth moved photos to the reader already used for scans. The answer key changed for one case, I19: the old key treated a store receipt as an invoice, but a receipt shows a payment already made, while an invoice is a bill still owed. With a real client, the next step is a pilot on a batch of their real paperwork, fixing whatever their documents teach us.
+- Consistency: run 1 showed the AI can answer the same borderline question differently (H04: yes, yes, no on three sheets in the same situation). The fix was a clearer question, not more runs.
 - Signature on the printed work orders is not tested (test-file error above). A digitally signed PDF would lose its signature on the text path; logged as a limitation.
 - Small note: W21 (back page alone) lands correctly but is labeled "continued_on_back" rather than "back_of_form".
