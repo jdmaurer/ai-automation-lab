@@ -50,7 +50,7 @@ Why: each kind of file gets the reader that can see it, and nothing disappears.
 | Mark: added | Notes "review" or "revision" so the log shows what happened. |
 | Write file log | Every file, whatever happened to it, ends here with one line in the log: its status and the reason. Nothing disappears. |
 
-Why: AI reads, rules check the math and decide, and a person approves. Nothing reaches the books on its own.
+Why: AI reads the paper and plain rules check its work, but the workflow never enters anything into the accounting software. It stops at a review sheet, and a person checks each row before anything is paid or billed.
 
 Every file ends with one of four statuses:
 
