@@ -1,4 +1,4 @@
-# CURRENT STATE — updated 2026-11-26 evening — RESUME HERE
+# CURRENT STATE — updated 2026-12-01 — RESUME HERE
 
 Canonical baton under [AI_HANDOFF_PROTOCOL.md](AI_HANDOFF_PROTOCOL.md). Active Week8 case: [Driftless Inbox Triage](cases/driftless-inbox-triage/README.md). **Scope frozen. Essential documentation complete; overall release NOT_ESTABLISHED.**
 
@@ -91,6 +91,7 @@ Source: the November "what gets built" research (marketing-track `research/what-
 - DONE Nov 30, 22:49-23:19: workflow v0.3 published (same form link), targeted run 11/11, full run 50/50 on answer key v2, no fallbacks. Details and caveats (fixes are general rules plus the photo-reader swap; key changed only for I19; printed-form signature untested): cases/invoice-review-queue/evaluation/README.md. Block reference: n8n/paperwork-intake-v0.3-blocks.md. Test bench now holds the full 50-case list writing run2-full-* files; change BENCH_TAG before the next evidence run.
 - (Plan as agreed, kept for the record) AGREED FIX PLAN (Josh, Nov 30): 1) scorer checks the reason on fallback answers and scores job_number, re-score run 1; 2) prompt: N/C glossary, receipt type + already_paid flag, signed = "yes if anything is written on the form's signature line"; 3) answer key v2 changing only I19 to receipt (v1 stays frozen); 4) rerun only W06, W19, I19, H01, H03, H04, H05; 5) one full 50-case run at the end. Separately: photos (I19, H06, H07) through Gemini as the small model comparison.
 - Run 2 candidates (after the run 1 walk-through, one change at a time): (1) the work-order signature problem above; (2) Josh's question, Nov 30: Gemini for every file vs. the current three-reader mix, same 50 cases, using the Python test bench's model comparison (a Week 9 calendar skill). The mix exists for history, not by test: Groq came first and Gemini was added only for scans. (3) Scorer gap: job_number is in the answer key but not scored, though it links a supplier invoice to a job.
+- Dec 1: week9-log drafts edited with Josh and finalized (labels now "My role" and "Built with Claude"). OPEN (Josh, Dec 1): could Gemini be used on a real client's paperwork? The blocks file says a client needs the paid tier; Google's current paid-tier data terms are not yet checked.
 - Laptop: the sleep setting was changed for the overnight run on Nov 25-26; set it back to normal.
 
 **Later builds (from the approved November 7 list; nothing removed):**

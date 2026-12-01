@@ -363,3 +363,14 @@ Josh explicitly wants browser-connected guidance to prevent bad navigation direc
 - When writing instructions for Josh to make test files by hand, spell out every detail the answer key depends on (whose signature, which name). "Signature: scribble" produced technician names where the key assumed a customer.
 - Before calling something a design error vs. a test error, check which one the record supports; Josh pushes on this and is usually right.
 - The review sheet's purpose: paper in, typed rows out, flags for a person. Additions pass only if they capture a field or flag with a reason; running the process behind the paper (reimbursements, card matching) is out.
+
+### Added 2026-12-01 (writing Josh's week logs)
+
+- Week logs are Josh's personal log, written by Claude so they take minutes, not 90. Josh reviews only lines Claude is unsure of.
+- Every entry opens with the goal in one plain sentence, readable in the first few words.
+- Josh is the actor: he set the goal, made the calls, caught the problems. Never describe Claude's mistakes in a way that makes Josh look passive.
+- Plain English: no node names, JSON, "pinned values" or other build jargon.
+- Closing lines are "My role:" (decisions and specific catches, not effort) and "Built with Claude:" (the tasks, not who did them). No third line.
+- Give the honest reason for choices, even "habit, not testing," and say who questioned it.
+- When showing a revision, put the original underneath it.
+
