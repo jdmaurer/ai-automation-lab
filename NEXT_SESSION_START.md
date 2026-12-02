@@ -11,7 +11,7 @@ READ FIRST (live from GitHub, jdmaurer/ai-automation-lab)
 1. CURRENT_STATE.md, especially "Single next action": Block A is done; Block B is next
 2. cases/invoice-review-queue/n8n/paperwork-intake-v0.3-blocks.md (the workflow, block by block)
 3. cases/invoice-review-queue/evaluation/README.md (run 1 and run 2 results)
-4. ASSISTANT_WORKING_CONTEXT.md, the sections added 2026-11-30 and 2026-12-01
+4. ASSISTANT_WORKING_CONTEXT.md, the sections added 2026-11-30, 2026-12-01 and 2026-12-02
 5. skills-tracker.md
 6. week9-log.md, the two Dec 1 entries
 If a file is missing or stale, tell me instead of guessing.
