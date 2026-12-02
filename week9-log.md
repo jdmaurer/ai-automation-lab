@@ -96,3 +96,19 @@ My role: setting the log-writing rules; insisting the walk-through keep the orig
 
 Built with Claude: rewriting the log entries; the walk-through tables; checking the test set for duplicate cases; the plan to finish Week 9.
 
+
+## Tuesday 12.01.26, afternoon to past midnight — Copilot check, the Driftless demo, and switching the lab off
+
+The goal: finish the Microsoft work before the lab account ends on Dec 8.
+
+Copilot check. Free Copilot in Outlook (it reads "M365 Copilot (Basic)") could see the whole lab inbox. It picked out what needed the owner today, with a reason for each, and wrote a quote reply. But it only answered in the chat: it couldn't save the reply as a draft, quoted no price, and moved or labeled nothing. Its ranking leaned on the labels my Driftless flow had already put on the emails. Claude ran the whole check without stopping, so I asked what I was supposed to learn from it. The answer I can give a client: free Copilot helps you look through your inbox when you ask; the flow handles every email without being asked. I added the real selling point: a build can pull the company's own information, like prices, order records or a customer's past emails, into the reply, so it sounds like someone who knows the customer.
+
+Flow check. One practice email showed the flow still works. It also wrote a reply to a plain question, which we hadn't expected. I chose to empty the inbox, drafts and sent items rather than leave lab clutter on camera: a clean screen shows what happens to the new emails and nothing else.
+
+Before recording, the resend check had never run on a live email. We tested it off camera first: flagged for review, no second reply. Then I recorded the nine shots. I caught that Jill's reply showed 11:12, which would make it look like the flow took 13 minutes to write it; opening a draft re-stamps its time. I replaced the GitHub scroll with a still three-second shot, which is easier than editing. Mid-recording the instructions got too long, so I asked for a plain shot list.
+
+Last, I turned off Driftless Inbox Triage. It's the only flow that touches the mailbox on its own; the others only run when someone clicks Run.
+
+My role: asking what the Copilot check was meant to teach; naming the personal, company-specific reply as a build's real advantage; choosing an empty inbox; catching the draft timestamp; switching the GitHub shot to a still; checking the weekly report run myself; asking for a simpler shot list when the steps got too long.
+
+Built with Claude: the Copilot notes; the flow and resend checks; clearing the mailbox; the shot-by-shot recording; turning off the flow.

@@ -3,9 +3,9 @@
 | | |
 |---|---|
 | Build | [Driftless Inbox Triage](../cases/driftless-inbox-triage/): Power Automate + AI Builder + Dataverse on the lab Outlook mailbox |
-| Recorded | Not yet. Must be recorded before December 8, 2026 (the lab mailbox ends then) |
-| Raw file | On Josh's computer, outside the repo: `Videos\Demos\DEMO-05_raw_YYYY-MM-DD.mp4` |
-| Status | Planned. Record written 2026-11-25, before recording |
+| Recorded | 2026-12-01, 10:58 PM to past midnight, all nine shots |
+| Raw file | On Josh's computer, outside the repo: `Videos\Demos\DEMO-05_raw_2026-12-01.mp4` |
+| Status | Recorded. Edit not started. Notes for the edit below |
 
 This is a demo, not a test. Nothing here is scored, and it doesn't reopen the closed v3 result. It sends four new emails through the live, unchanged flow.
 
@@ -153,6 +153,14 @@ Say only what's on screen. Lines not to cross: don't say it sends anything (the 
 2. Move the MP4 to `Videos\Demos`, renamed `DEMO-05_raw_YYYY-MM-DD.mp4`.
 3. Claude: update Recorded and Raw file above; write the edit notes in the marketing repo.
 4. Then turn off the flows that use the lab mailbox (the before-December-8 list in CURRENT_STATE.md).
+
+## Notes for the edit (2026-12-01)
+
+- Outlook shows no "Urgent" tag; John's urgency shows only in the log's Priority column (shot 7). Voice-over line 2: "The stop email is flagged for the owner," not "jumps to the top."
+- Jill's draft shows 11:12 PM because opening a draft re-stamps it; the flow wrote it at 11:00. Don't show draft times.
+- The Drafts list shows the alerts Gmail address on each draft: blur.
+- Shot 9 has a still three-second take; use it instead of the scroll.
+- Before recording: Drafts, Inbox and Sent Items were emptied; the resend rule was tested once off camera (flagged, no draft).
 
 ## Evidence
 

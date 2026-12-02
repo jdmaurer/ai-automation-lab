@@ -21,3 +21,6 @@ Alone = Josh did it without step-by-step help. With help = done together with Cl
 | Excel output from a workflow | Not yet | | Week 9 Block B |
 | Rebuilding a failure from the log alone | Not yet | | Week 9 Block B |
 | One-page runbook with a 30-day check | Not yet | | Week 9 Block B |
+| Explaining free Copilot vs a build to a client | With help | 2026-12-01 | copilot-session/notes.md |
+| Recording a product demo from a shot list | With help | 2026-12-01 | DEMO-05, week9-log Dec 1 evening |
+| Spotting what will mislead a viewer on screen | Alone | 2026-12-01 | week9-log Dec 1 evening (draft timestamp) |
