@@ -105,10 +105,10 @@ Copilot check. Free Copilot in Outlook (it reads "M365 Copilot (Basic)") could s
 
 Flow check. One practice email showed the flow still works. It also wrote a reply to a plain question, which we hadn't expected. I chose to empty the inbox, drafts and sent items rather than leave lab clutter on camera: a clean screen shows what happens to the new emails and nothing else.
 
-Before recording, the resend check had never run on a live email. We tested it off camera first: flagged for review, no second reply. Then I recorded the nine shots. I caught that Jill's reply showed 11:12, which would make it look like the flow took 13 minutes to write it; opening a draft re-stamps its time. I replaced the GitHub scroll with a still three-second shot, which is easier than editing. Mid-recording the instructions got too long, so I asked for a plain shot list.
+Before recording, the resend check had never run on a live email. We tested it off camera first: flagged for review, no second reply. Then I recorded the nine shots. I caught that Jill's reply showed 11:12, which would make it look like the flow took 13 minutes to write it; opening a draft re-stamps its time. I replaced the GitHub scroll with a still three-second shot, which is easier than editing. Claude overcomplicated the shots, trying to explain what each email was, even though we were just hitting record, demonstrating for the audience, and pausing. I asked for a plain list: click this, show this, pause OBS.
 
 Last, I turned off Driftless Inbox Triage. It's the only flow that touches the mailbox on its own; the others only run when someone clicks Run.
 
-My role: asking what the Copilot check was meant to teach; naming the personal, company-specific reply as a build's real advantage; choosing an empty inbox; catching the draft timestamp; switching the GitHub shot to a still; checking the weekly report run myself; asking for a simpler shot list when the steps got too long.
+My role: asking what the Copilot check was meant to teach; naming the personal, company-specific reply as a build's real advantage; choosing an empty inbox; catching the draft timestamp; switching the GitHub shot to a still; checking the weekly report run myself; asking for a plain shot list when Claude overcomplicated the shots.
 
 Built with Claude: the Copilot notes; the flow and resend checks; clearing the mailbox; the shot-by-shot recording; turning off the flow.
