@@ -377,3 +377,10 @@ Josh explicitly wants browser-connected guidance to prevent bad navigation direc
 - Give the honest reason for choices, even "habit, not testing," and say who questioned it.
 - When showing a revision, put the original underneath it.
 
+### Added 2026-12-02 (Block A night)
+
+- Josh decides when a session ends. Never call it done or say "you're done for tonight"; when he says close out, do the closeout. He has said this many times.
+- Every copy-and-paste item comes as a complete set, in order (To, Subject, Body for each email), directly under the line that says to paste it. One To box above three emails made him scroll back and risk mixing bodies.
+- During a recording, give only actions per shot: click this, show this, pause. No explanations mid-shot.
+- When Josh asks to do a task now because things are open, do it now.
+
