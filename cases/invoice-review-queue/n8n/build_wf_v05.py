@@ -469,6 +469,13 @@ SHEET_ID = "11SduFMnyiECitBTj9aoU891yaotXgF_-8vVSPCBqR1w"
 SHEET_TABS = {"documents": 345300364, "line items": 30599238}
 import sys; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "sheets"))
 from columns import DOC_COLS, LINE_COLS, APPROVAL
+# Dates in the sheet are for people: US short form (12/4/26), in the client's time zone (Josh, Dec 4).
+# The n8n tables keep the year-first form, because the duplicate checks and the daily count use it.
+TZ = "$('Prepare file').first().json.time_zone"
+SHEET_FORMAT = {
+    "received_at": "={{ DateTime.fromISO(%s.%s).setZone(" + TZ + ").toFormat('M/d/yy h:mm a') }}",
+    "doc_date": "={{ DateTime.fromISO(String(%(v)s)).isValid ? DateTime.fromISO(String(%(v)s)).toFormat('M/d/yy') : '' }}",
+}
 def sheet_append(name, tab, cols, src, pos):
     fill = [c for c in cols if c not in APPROVAL]
     return {"parameters": {"operation": "append",
@@ -476,7 +483,7 @@ def sheet_append(name, tab, cols, src, pos):
                            "sheetName": {"__rl": True, "value": SHEET_TABS[tab], "mode": "list", "cachedResultName": tab,
                                          "cachedResultUrl": f"https://docs.google.com/spreadsheets/d/{SHEET_ID}/edit#gid={SHEET_TABS[tab]}"},
                            "columns": {"mappingMode": "defineBelow",
-                                       "value": {c: "={{ %s.%s }}" % (src, c) for c in fill},
+                                       "value": {c: (SHEET_FORMAT[c] % {"v": "%s.%s" % (src, c)} if c == "doc_date" else SHEET_FORMAT.get(c, "={{ %s.%s }}") % (src, c)) for c in fill},
                                        "matchingColumns": [],
                                        "schema": [{"id": c, "displayName": c, "required": False, "defaultMatch": False,
                                                    "display": True, "type": "string", "canBeUsedToMatch": True} for c in cols],
