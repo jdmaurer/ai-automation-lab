@@ -25,7 +25,7 @@
         0,
         300
       ],
-      "id": "42a392ac-8621-4e37-876e-68bf08f1f595",
+      "id": "3b176a69-0727-464c-a09c-21a456dca471",
       "name": "Paperwork drop form",
       "webhookId": "95f354ca-fde3-4c25-88ee-cac36802d50a"
     },
@@ -39,7 +39,7 @@
         220,
         300
       ],
-      "id": "4fdc778c-37ae-4c7c-bdb1-3a7bb7d739ac",
+      "id": "3e8cfb66-e0ff-455a-a2cd-97610d53ef06",
       "name": "Prepare file"
     },
     {
@@ -57,7 +57,7 @@
         440,
         300
       ],
-      "id": "7a4067fa-eb02-43ee-8e27-eb6475c7a55d",
+      "id": "d01ee69d-5246-47b4-b0ef-478f4d811195",
       "name": "Fingerprint file"
     },
     {
@@ -86,7 +86,7 @@
         660,
         120
       ],
-      "id": "826d0f11-1590-4e22-aa24-8fb2ce94ad4b",
+      "id": "8d531cdd-b8b6-4725-91c3-e1a44dd39f5d",
       "name": "Same file seen before"
     },
     {
@@ -115,7 +115,7 @@
         660,
         420
       ],
-      "id": "de616358-5b95-4bf1-9bed-d0bdb3a32e74",
+      "id": "4e96545c-3801-46a5-afcf-2941e053b684",
       "name": "New file"
     },
     {
@@ -123,67 +123,67 @@
         "assignments": {
           "assignments": [
             {
-              "id": "d8568ae7-e674-40b5-ab56-32d01169645b",
+              "id": "da3e62aa-6d9c-483f-8b36-adf521cb660d",
               "name": "correlation_id",
               "value": "={{ $('Fingerprint file').first().json.correlation_id }}",
               "type": "string"
             },
             {
-              "id": "b9e5f393-836b-4efe-8ced-03f5ad36012b",
+              "id": "5d9c2299-ba9a-41c0-9e3b-a9fea3f04d6f",
               "name": "received_at",
               "value": "={{ $('Fingerprint file').first().json.received_at }}",
               "type": "string"
             },
             {
-              "id": "096930d7-5f25-4ed7-a8d0-04a67e972114",
+              "id": "ec81c575-c631-4382-97cd-8f58237bd180",
               "name": "file_name",
               "value": "={{ $('Fingerprint file').first().json.file_name }}",
               "type": "string"
             },
             {
-              "id": "39c00e0f-a14e-4b5b-916c-bfbfff33ba84",
+              "id": "321e30c8-c6ba-436f-b82a-bc78ba712f5c",
               "name": "file_hash",
               "value": "={{ $('Fingerprint file').first().json.file_hash }}",
               "type": "string"
             },
             {
-              "id": "e054a782-60dd-42cf-88d6-055dbdd994ca",
+              "id": "e115e118-fb0d-4465-bb4c-9e1743e04773",
               "name": "mime_type",
               "value": "={{ $('Fingerprint file').first().json.mime_type }}",
               "type": "string"
             },
             {
-              "id": "67c45eab-ce30-43a9-a02a-f4d928f744a9",
+              "id": "9b50d3fb-bf1c-4c22-8faa-6edf68fdedaf",
               "name": "file_size",
               "value": "={{ $('Fingerprint file').first().json.file_size }}",
               "type": "string"
             },
             {
-              "id": "af00434f-2dc3-4151-9a02-49ecae929def",
+              "id": "ad596534-3515-4a64-ba4d-660de3a3cb64",
               "name": "status",
               "value": "duplicate",
               "type": "string"
             },
             {
-              "id": "8e67f1cf-9600-4dcf-bad9-43c4202acbbe",
+              "id": "18736387-8436-4b39-9e8b-04da19ed0b1b",
               "name": "reason",
               "value": "Same file already received; logged, no new row",
               "type": "string"
             },
             {
-              "id": "eadae62a-bfe1-49df-b8fc-e68c77a07275",
+              "id": "d1c5b4d3-0db0-48e0-8076-7d7805af7cc5",
               "name": "document_type",
               "value": "",
               "type": "string"
             },
             {
-              "id": "73225a6f-a6d6-40d2-acfe-a50183afbb26",
+              "id": "cb5c0f8d-39f1-4b27-9daf-25cea6bae801",
               "name": "sender",
               "value": "",
               "type": "string"
             },
             {
-              "id": "7733f651-45b0-431a-9faf-e009a2b331d4",
+              "id": "19c86e61-e01f-4254-8196-3f43ec4bbee2",
               "name": "doc_number",
               "value": "",
               "type": "string"
@@ -198,7 +198,7 @@
         880,
         120
       ],
-      "id": "711de00a-8e17-495e-925a-bf046164f565",
+      "id": "9b167f35-3898-40fb-a0d5-6f4936408168",
       "name": "Mark: same file again"
     },
     {
@@ -219,7 +219,7 @@
         880,
         420
       ],
-      "id": "67f7955c-9304-499c-8180-1f1a86df9edd",
+      "id": "fb58db6c-b416-400b-a8ed-245413a11ead",
       "name": "Get file log",
       "alwaysOutputData": true
     },
@@ -233,7 +233,7 @@
         1100,
         420
       ],
-      "id": "5ad77f23-9674-4e24-8d59-acf241eae48c",
+      "id": "6b06d509-83f3-415f-a8fa-316ab31dddd3",
       "name": "Count today's AI reads"
     },
     {
@@ -247,7 +247,7 @@
           },
           "conditions": [
             {
-              "id": "18b40fb2-2eee-48b9-8af6-9ef1a965bf86",
+              "id": "5ccc5639-84ff-4d94-83a6-6e84a433c497",
               "leftValue": "={{ $json.under_limit }}",
               "rightValue": "",
               "operator": {
@@ -267,7 +267,7 @@
         1320,
         420
       ],
-      "id": "c1da8c24-593d-440b-adb9-d25cc4363061",
+      "id": "89bf4761-f4f8-4034-91e7-5a251cb8f086",
       "name": "Under daily limit?"
     },
     {
@@ -275,67 +275,67 @@
         "assignments": {
           "assignments": [
             {
-              "id": "98616125-18b6-4dc8-8456-8e3d3d08dedb",
+              "id": "f43ac61c-b98a-4710-975f-c469a739c4fb",
               "name": "correlation_id",
               "value": "={{ $('Fingerprint file').first().json.correlation_id }}",
               "type": "string"
             },
             {
-              "id": "c11bdcd2-2d8c-47ed-b1f4-38342f76b199",
+              "id": "023fb0df-2593-4f03-8065-a1c66fe283fd",
               "name": "received_at",
               "value": "={{ $('Fingerprint file').first().json.received_at }}",
               "type": "string"
             },
             {
-              "id": "b3a63477-264f-4c93-8bac-8e74f6cfbd3d",
+              "id": "35fbf96b-6474-448c-8921-75354dbfbd20",
               "name": "file_name",
               "value": "={{ $('Fingerprint file').first().json.file_name }}",
               "type": "string"
             },
             {
-              "id": "7c6db6b3-19e3-4564-9f8d-097c9138823d",
-              "name": "file_hash",
-              "value": "={{ $('Fingerprint file').first().json.file_hash }}",
-              "type": "string"
-            },
-            {
-              "id": "88f8eba1-e69c-4a51-8d39-ada7fcab530e",
+              "id": "ad858690-bd85-4057-b5ba-693b849114ed",
               "name": "mime_type",
               "value": "={{ $('Fingerprint file').first().json.mime_type }}",
               "type": "string"
             },
             {
-              "id": "f231ecff-fd27-41e8-bd57-b5033e5e6646",
+              "id": "4367ba73-8f75-4096-aca0-2c4642f2725b",
               "name": "file_size",
               "value": "={{ $('Fingerprint file').first().json.file_size }}",
               "type": "string"
             },
             {
-              "id": "5ff1ab8f-84fe-488a-9e39-b971218f2dd8",
+              "id": "15ac916c-d07d-462f-8ea5-2effa847ba46",
+              "name": "file_hash",
+              "value": "=held-{{ $('Fingerprint file').first().json.file_hash }}",
+              "type": "string"
+            },
+            {
+              "id": "aedadcd4-9515-4c2e-8b18-888eb8f31556",
               "name": "status",
               "value": "exception",
               "type": "string"
             },
             {
-              "id": "024f44dd-ff26-4e8d-92d6-2a39b1ab1894",
+              "id": "56f6d419-215e-4e1a-9f9b-15d41dcd48f7",
               "name": "reason",
-              "value": "=Daily reading limit reached ({{ $json.ai_reads_today }} of {{ $json.daily_ai_read_limit }} AI reads today); no AI used, a person decides",
+              "value": "Daily reading limit reached; no AI used, a person decides",
               "type": "string"
             },
             {
-              "id": "10cb2d01-7d92-4ddf-92fe-308cdf58a78a",
+              "id": "d343371d-06f4-4ef8-8860-991c90ba9e24",
               "name": "document_type",
               "value": "",
               "type": "string"
             },
             {
-              "id": "cc961ae6-0c97-40a7-8350-ec7087ab039f",
+              "id": "79fd8d49-f85d-465c-86a0-6ac6ea8599a4",
               "name": "sender",
               "value": "",
               "type": "string"
             },
             {
-              "id": "5deb4044-72f7-48c8-ab48-5af577f2db1a",
+              "id": "0c6a057d-e8a1-492c-bb45-74867a608142",
               "name": "doc_number",
               "value": "",
               "type": "string"
@@ -350,7 +350,7 @@
         1540,
         640
       ],
-      "id": "65c9018c-9549-4c29-95f5-410890bdbf8c",
+      "id": "8677045d-7c25-4847-8899-0ef1e05c2c0e",
       "name": "Mark: daily limit reached"
     },
     {
@@ -363,7 +363,7 @@
         1540,
         420
       ],
-      "id": "c97babef-b952-4c2d-bd8d-aa150439e7d6",
+      "id": "10eb9187-f84b-4fc5-bc17-db07c464c42e",
       "name": "Restore file"
     },
     {
@@ -380,7 +380,7 @@
                 },
                 "conditions": [
                   {
-                    "id": "94cf4df1-58b3-436d-afb9-bfb0f734e3d0",
+                    "id": "9845b20f-4ed2-42ac-9549-13913771fc56",
                     "leftValue": "={{ $json.file_extension }}",
                     "rightValue": "pdf",
                     "operator": {
@@ -404,7 +404,7 @@
                 },
                 "conditions": [
                   {
-                    "id": "991d22ec-b4ff-4de0-a46f-0b9d8569d5c3",
+                    "id": "3d66f1c2-da88-4fef-996d-9c35a8a395f1",
                     "leftValue": "={{ $json.file_extension }}",
                     "rightValue": "^(jpg|jpeg|png)$",
                     "operator": {
@@ -431,7 +431,7 @@
         1780,
         420
       ],
-      "id": "d93efd5f-ad68-48ce-b044-fdad1fd263ed",
+      "id": "e1508eec-4750-4725-ae15-8185f7cdaf02",
       "name": "Route by file type"
     },
     {
@@ -446,7 +446,7 @@
         1980,
         300
       ],
-      "id": "6ede9640-57fb-4745-b781-4e86f2c481b2",
+      "id": "f722c6bf-57d7-4d86-b765-fee40cd2c1ce",
       "name": "Read PDF text",
       "onError": "continueErrorOutput"
     },
@@ -461,7 +461,7 @@
           },
           "conditions": [
             {
-              "id": "65cb32fb-37ca-44f6-bfea-56fd5720e2de",
+              "id": "e2c97e57-19df-48c8-9a56-8a815b199e8f",
               "leftValue": "={{ ($json.text ?? '').trim().length }}",
               "rightValue": 30,
               "operator": {
@@ -480,7 +480,7 @@
         2200,
         240
       ],
-      "id": "6f21dc6f-cf01-45ca-b93a-09c704465be7",
+      "id": "48d255ca-6cf7-4fb7-ae04-85e2e85ec4cc",
       "name": "PDF has text?"
     },
     {
@@ -488,67 +488,67 @@
         "assignments": {
           "assignments": [
             {
-              "id": "1d0f2e2a-24ea-4fe9-a8a9-6fe7d5850484",
+              "id": "0b1ffbb6-713c-4f3a-9446-6bd47be2b70f",
               "name": "correlation_id",
               "value": "={{ $('Fingerprint file').first().json.correlation_id }}",
               "type": "string"
             },
             {
-              "id": "452b60a7-d2c8-4e0a-b7c3-745e283bdd16",
+              "id": "777a5e08-c1e6-469b-863b-f621308b9ec6",
               "name": "received_at",
               "value": "={{ $('Fingerprint file').first().json.received_at }}",
               "type": "string"
             },
             {
-              "id": "a7b21911-52da-49ae-a20a-1541909147d6",
+              "id": "9df399a2-ca31-40c1-ac23-fc84fe4240b4",
               "name": "file_name",
               "value": "={{ $('Fingerprint file').first().json.file_name }}",
               "type": "string"
             },
             {
-              "id": "594d7f30-2a08-4d69-9a77-cfb0ae989288",
+              "id": "4acd1df7-cda0-4bb3-a3b4-9e15bfa78067",
               "name": "file_hash",
               "value": "={{ $('Fingerprint file').first().json.file_hash }}",
               "type": "string"
             },
             {
-              "id": "95842573-0324-471b-a887-31f1f10c8540",
+              "id": "737f08b3-b2ac-4c15-9827-cd1bee3e78f5",
               "name": "mime_type",
               "value": "={{ $('Fingerprint file').first().json.mime_type }}",
               "type": "string"
             },
             {
-              "id": "6535a302-7fab-4f7b-a6ba-33521a865a4f",
+              "id": "dece122b-ef1b-4013-adbb-88d6610d9914",
               "name": "file_size",
               "value": "={{ $('Fingerprint file').first().json.file_size }}",
               "type": "string"
             },
             {
-              "id": "4ce662c4-3b30-4a99-a125-19edb46e3ae5",
+              "id": "aef1514a-5687-46b2-ad49-4aae7876454b",
               "name": "status",
               "value": "exception",
               "type": "string"
             },
             {
-              "id": "d843a12f-832e-42de-8e0a-f55d8e885297",
+              "id": "4cd9f365-7e36-432a-bb46-27350f094585",
               "name": "reason",
               "value": "Unreadable file: it would not open",
               "type": "string"
             },
             {
-              "id": "521472cd-a216-4d46-b4f8-ed5c63bd9c72",
+              "id": "0d03fe74-a095-471b-bbbf-36206fb07ca3",
               "name": "document_type",
               "value": "",
               "type": "string"
             },
             {
-              "id": "7394c778-9f3c-46f6-891f-b8c8b8aa1b3f",
+              "id": "9ed3c3b3-0da3-4843-87fc-2e68c8a79513",
               "name": "sender",
               "value": "",
               "type": "string"
             },
             {
-              "id": "e109a182-d180-4362-a2e2-85ca83d03951",
+              "id": "62e28d2c-4ee4-4db9-b6ad-92b8f159dffe",
               "name": "doc_number",
               "value": "",
               "type": "string"
@@ -563,7 +563,7 @@
         2200,
         480
       ],
-      "id": "89facdc3-e19b-4e74-95be-9341d66481a2",
+      "id": "ebef234d-5d08-4aa5-9fe4-f5c6cea73e9d",
       "name": "Mark: file won't open"
     },
     {
@@ -571,67 +571,67 @@
         "assignments": {
           "assignments": [
             {
-              "id": "54245b03-4ea4-4ce9-9562-c29003385fc3",
+              "id": "a08602be-bc38-41ec-8017-7df24766c899",
               "name": "correlation_id",
               "value": "={{ $('Fingerprint file').first().json.correlation_id }}",
               "type": "string"
             },
             {
-              "id": "f61a2ab6-762f-4e70-a4d5-9713445fd0ca",
+              "id": "5197dede-e562-4b1b-a8cd-7b5c6770c725",
               "name": "received_at",
               "value": "={{ $('Fingerprint file').first().json.received_at }}",
               "type": "string"
             },
             {
-              "id": "a235ca51-8832-42a6-b0db-b9ff484f9ac1",
+              "id": "3135101f-0919-4dfc-8b5a-b1e3786e7934",
               "name": "file_name",
               "value": "={{ $('Fingerprint file').first().json.file_name }}",
               "type": "string"
             },
             {
-              "id": "dbde4e78-31a7-4f64-b0ff-550ae267c868",
+              "id": "f8fd4526-6759-4d4c-8d2f-4c93bc4ad91c",
               "name": "file_hash",
               "value": "={{ $('Fingerprint file').first().json.file_hash }}",
               "type": "string"
             },
             {
-              "id": "ae6bc74e-2754-42c4-9ff2-e0273b95f293",
+              "id": "b69c28b9-6f2c-4522-aa9b-66a5ea5c7022",
               "name": "mime_type",
               "value": "={{ $('Fingerprint file').first().json.mime_type }}",
               "type": "string"
             },
             {
-              "id": "ba709452-6486-4a0c-b6dd-610ba7d68497",
+              "id": "a302c360-6882-44e7-b3cc-e4b1970811a3",
               "name": "file_size",
               "value": "={{ $('Fingerprint file').first().json.file_size }}",
               "type": "string"
             },
             {
-              "id": "bcd1317d-d222-4641-a5e7-a4ad824f3261",
+              "id": "d0b646ed-86e3-4c1a-aaf9-deae6985c479",
               "name": "status",
               "value": "exception",
               "type": "string"
             },
             {
-              "id": "1ee3fa48-f0ff-447b-beab-a58b1d7a67ad",
+              "id": "fb085957-e92b-417c-a355-fa8b9efeab73",
               "name": "reason",
               "value": "Unsupported file type: only PDF, JPG and PNG",
               "type": "string"
             },
             {
-              "id": "4ec29934-831c-4db9-b164-d81ea1b24506",
+              "id": "784f6098-b941-4ede-bf2a-af046abf96e7",
               "name": "document_type",
               "value": "",
               "type": "string"
             },
             {
-              "id": "7d96f8e3-8d95-40d2-badd-b421f09d713f",
+              "id": "17593734-8559-4d57-8384-5638ea02de68",
               "name": "sender",
               "value": "",
               "type": "string"
             },
             {
-              "id": "eefa527c-b58c-4045-ad64-d31ea9dfcfeb",
+              "id": "99dc9ae2-ed68-4445-89c2-8c6239e10fb9",
               "name": "doc_number",
               "value": "",
               "type": "string"
@@ -646,7 +646,7 @@
         1980,
         640
       ],
-      "id": "f7a2e88b-691e-4631-80bb-00c0e4026de1",
+      "id": "fa98b6cf-8bf2-47f6-93ec-071c7e9ef860",
       "name": "Mark: unsupported type"
     },
     {
@@ -659,7 +659,7 @@
         2420,
         160
       ],
-      "id": "659f959e-a1a4-4047-9449-8d91cdefa1bd",
+      "id": "0a82f82d-3839-4bb5-b51a-5993c9a588cf",
       "name": "Build text request"
     },
     {
@@ -687,7 +687,7 @@
         2640,
         160
       ],
-      "id": "4d80e418-a0a8-4528-9340-9d5604ef5d9a",
+      "id": "6097324c-4e7c-4be8-aafc-3c439dabaec8",
       "name": "Read text (Groq)",
       "retryOnFail": true,
       "maxTries": 3,
@@ -704,7 +704,7 @@
         2420,
         300
       ],
-      "id": "c4de8f6c-e656-475f-ba52-887c430abdb1",
+      "id": "767068e7-870d-4c98-88ce-4845e24a08a4",
       "name": "Restore file for scan"
     },
     {
@@ -717,7 +717,7 @@
         2640,
         300
       ],
-      "id": "6944dedb-8cc0-495c-991a-730a109e3d1c",
+      "id": "af1b4584-d681-42b4-8453-8e25291ba8f5",
       "name": "Build Gemini request"
     },
     {
@@ -745,7 +745,7 @@
         2860,
         300
       ],
-      "id": "8f1cd898-c55d-42b6-964f-37074a696458",
+      "id": "6c6cd012-cc84-4ddb-b742-b195a22d8bc5",
       "name": "Read scan or photo (Gemini)",
       "retryOnFail": true,
       "maxTries": 3,
@@ -762,7 +762,7 @@
         3080,
         600
       ],
-      "id": "6927404b-fdd0-4024-9c4a-249ac0323f0a",
+      "id": "2e70710d-e073-4e15-a197-d18fd718b3dc",
       "name": "Mark: reading failed"
     },
     {
@@ -776,7 +776,7 @@
         3080,
         300
       ],
-      "id": "828b647a-7335-4d97-9590-46d7fb358868",
+      "id": "8f442fdc-ab0a-413e-969e-ea59a1e73570",
       "name": "Parse reading"
     },
     {
@@ -790,7 +790,7 @@
         3300,
         300
       ],
-      "id": "d5823761-aea0-47fa-9329-57168f222ce4",
+      "id": "69dcf78a-804d-4493-b050-a7f82b54c6dd",
       "name": "Check fields"
     },
     {
@@ -804,7 +804,7 @@
           },
           "conditions": [
             {
-              "id": "96f8bf60-bda5-45dd-80b9-0eb3394671ea",
+              "id": "1bab8a8e-5d2a-44dc-a387-2073a806e066",
               "leftValue": "={{ $json.passed }}",
               "rightValue": "",
               "operator": {
@@ -824,7 +824,7 @@
         3520,
         300
       ],
-      "id": "4d5db482-d096-4940-9b4b-14417c26dda3",
+      "id": "b79cbea0-b6a7-40ca-adc2-2b1c4d01e599",
       "name": "Passed checks?"
     },
     {
@@ -854,7 +854,7 @@
         3740,
         220
       ],
-      "id": "668bec8d-c550-40fd-b4c1-5f7609f781a5",
+      "id": "80d74763-5581-4b6b-86c1-6b5289baa997",
       "name": "Find same sender and number",
       "alwaysOutputData": true
     },
@@ -868,7 +868,7 @@
         3960,
         220
       ],
-      "id": "54f25de3-a721-4cee-b5fb-f124f9011dfd",
+      "id": "b55f13be-4bbe-4c94-a1fe-a9c3f0e842ea",
       "name": "Decide new, resend or revision"
     },
     {
@@ -882,7 +882,7 @@
           },
           "conditions": [
             {
-              "id": "a2680f46-6601-4009-84c7-9119539f1396",
+              "id": "677e3473-565f-4c3d-9b65-4eff9e762f3c",
               "leftValue": "={{ $json.status }}",
               "rightValue": "duplicate",
               "operator": {
@@ -901,7 +901,7 @@
         4180,
         220
       ],
-      "id": "c98a2305-115e-4d9e-b40c-94c7d99a1b74",
+      "id": "a00f383c-7581-4231-89e7-1a70fa1204cb",
       "name": "Add to review sheet?"
     },
     {
@@ -1160,7 +1160,7 @@
         4400,
         140
       ],
-      "id": "0779a754-01f5-4901-a740-f5c8e0ed326e",
+      "id": "fd8bcca2-fbf5-4426-8220-38687b5febf4",
       "name": "Write document"
     },
     {
@@ -1173,7 +1173,7 @@
         4620,
         60
       ],
-      "id": "f1ab7f80-c881-4168-9d02-c9fe105691ee",
+      "id": "fe17e4f7-d9f4-4df6-a905-ab4e62c30220",
       "name": "Split line items"
     },
     {
@@ -1322,7 +1322,7 @@
         4840,
         60
       ],
-      "id": "143d0e3e-5f8c-439b-a380-8d883d32870d",
+      "id": "7bda2c94-4a2f-4669-8a67-b0dee69ae776",
       "name": "Write line items"
     },
     {
@@ -1330,67 +1330,67 @@
         "assignments": {
           "assignments": [
             {
-              "id": "4aaf49c1-18d3-4a34-a74d-0143015000e7",
+              "id": "c2ca720e-bfb2-4808-a2e5-725b5a4016dc",
               "name": "correlation_id",
               "value": "={{ $('Decide new, resend or revision').first().json.correlation_id }}",
               "type": "string"
             },
             {
-              "id": "5a25f333-9be1-4380-8801-7d9977c42a2e",
+              "id": "5d4e5d0a-f42b-4dd0-9404-53f34bff2a39",
               "name": "received_at",
               "value": "={{ $('Decide new, resend or revision').first().json.received_at }}",
               "type": "string"
             },
             {
-              "id": "ff53579e-6988-4138-9603-031b0e591066",
+              "id": "8f1a2431-9f6b-427b-abf7-da6b2ed235b9",
               "name": "file_name",
               "value": "={{ $('Decide new, resend or revision').first().json.file_name }}",
               "type": "string"
             },
             {
-              "id": "fafeba80-befb-449a-953a-fd81dd100262",
+              "id": "3521d76c-ff79-4600-9bde-3eeab7203433",
               "name": "file_hash",
               "value": "={{ $('Decide new, resend or revision').first().json.file_hash }}",
               "type": "string"
             },
             {
-              "id": "8ea987f0-af9c-4279-882d-9903c6fbf3b7",
+              "id": "19b6c6cc-ad24-47ef-baa1-6b4d4476b400",
               "name": "mime_type",
               "value": "={{ $('Decide new, resend or revision').first().json.mime_type }}",
               "type": "string"
             },
             {
-              "id": "3054cdf7-1ee0-4945-92a1-0733ef95066c",
+              "id": "b5518c4b-7b72-48db-936f-f85d11033144",
               "name": "file_size",
               "value": "={{ $('Decide new, resend or revision').first().json.file_size }}",
               "type": "string"
             },
             {
-              "id": "52e0f887-e5b4-44e0-b857-04f629961430",
+              "id": "f954acae-ab5f-4053-95de-cb2819a26bce",
               "name": "status",
               "value": "={{ $('Decide new, resend or revision').first().json.status }}",
               "type": "string"
             },
             {
-              "id": "c8fa30f2-9095-4c4e-a934-f62d4c34e1e3",
+              "id": "3bc1ad99-5e4d-48e7-a751-b71416a53c32",
               "name": "reason",
               "value": "={{ $('Decide new, resend or revision').first().json.reason }}",
               "type": "string"
             },
             {
-              "id": "42954c60-a77c-4d97-a7b8-47d00d182143",
+              "id": "d96c9704-0542-4cd0-aeb8-7c20bf6b4a5e",
               "name": "document_type",
               "value": "={{ $('Decide new, resend or revision').first().json.document_type }}",
               "type": "string"
             },
             {
-              "id": "37eefd2d-c075-4bed-839f-58e41b755d62",
+              "id": "1a1da9e4-c5b7-4325-a06f-041d7325af1d",
               "name": "sender",
               "value": "={{ $('Decide new, resend or revision').first().json.sender }}",
               "type": "string"
             },
             {
-              "id": "d7160559-a408-47f2-bb16-a830950852cf",
+              "id": "1b5a889c-e890-4814-8fc6-999e3fc80f53",
               "name": "doc_number",
               "value": "={{ $('Decide new, resend or revision').first().json.doc_number }}",
               "type": "string"
@@ -1405,7 +1405,7 @@
         4620,
         240
       ],
-      "id": "1301d927-95e8-45fe-9e73-ffbc8a6ac6f4",
+      "id": "44beec6a-efe0-46fb-b5fd-7913fcf61358",
       "name": "Mark: added"
     },
     {
@@ -1554,7 +1554,7 @@
         5060,
         400
       ],
-      "id": "e974e9e6-f5d3-42c8-b4a2-f23ba6ef32c6",
+      "id": "a73c4772-35d2-46c7-b2fd-5290af19d706",
       "name": "Write file log"
     }
   ],

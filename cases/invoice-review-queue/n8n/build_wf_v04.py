@@ -31,6 +31,7 @@ def insert_node(name, table, cols, pos):
                         "matchingColumns": [], "schema": schema(cols)}, "options": {}},
             "type": "n8n-nodes-base.dataTable", "typeVersion": 1.1, "position": pos, "id": nid(), "name": name}
 
+HELD = "Daily reading limit reached; no AI used, a person decides"
 def gate_node(name, op, pos):
     return {"parameters": {"operation": op, "dataTableId": table_ref("kc_file_log"), "matchType": "allConditions",
             "filters": {"conditions": [{"keyName": "file_hash", "keyValue": "={{ $json.file_hash }}"}]}},
@@ -367,9 +368,12 @@ add(code("Count today's AI reads", LIMIT, [880, 560]))
 add(ifnode("Under daily limit?", [cond("={{ $json.under_limit }}", "boolean", "true", "", single=True)], [990, 560]))
 add({"parameters": {"assignments": {"assignments": [
         {"id": nid(), "name": k, "value": v, "type": "string"} for k, v in
-        [(c, "={{ %s.%s }}" % (FP, c)) for c in ("correlation_id","received_at","file_name","file_hash","mime_type","file_size")]
-        + [("status", "exception"),
-           ("reason", "=Daily reading limit reached ({{ $json.ai_reads_today }} of {{ $json.daily_ai_read_limit }} AI reads today); no AI used, a person decides"),
+        [(c, "={{ %s.%s }}" % (FP, c)) for c in ("correlation_id","received_at","file_name","mime_type","file_size")]
+        # v0.4: a held file is logged as "held-<fingerprint>", so "Same file seen before" never matches it
+        # and the same file resent the next day gets read. (A "Not Equals" filter on that check was tried
+        # first: the n8n editor drops that setting when it runs the workflow, Dec 4 2026.)
+        + [("file_hash", "=held-{{ %s.file_hash }}" % FP), ("status", "exception"),
+           ("reason", HELD),
            ("document_type", ""), ("sender", ""), ("doc_number", "")]]}, "options": {}},
      "type": "n8n-nodes-base.set", "typeVersion": 3.4, "position": [1100, 760], "id": nid(), "name": "Mark: daily limit reached"})
 add(code("Restore file", RESTORE, [1100, 420]))
