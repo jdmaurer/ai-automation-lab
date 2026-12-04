@@ -1,0 +1,200 @@
+{
+  "name": "Kettle Creek - Alerts",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "db1c6717-0072-4649-9d7b-76e049b009e1",
+      "name": "Paperwork workflow crashed"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Paperwork Intake crashed. Say which run, where it stopped and the error, so the\n// failure can be looked up in the Executions list without rerunning anything.\nconst e = $json.execution ?? {};\nconst w = $json.workflow ?? {};\nconst when = DateTime.now().setZone('America/Chicago').toFormat('ccc LLL d, h:mm a');\nconst text = [\n  `The paperwork workflow stopped with an error (${when} Central).`,\n  '',\n  `Workflow: ${w.name ?? 'unknown'}`,\n  `Run: ${e.id ?? 'unknown'} (tracking ID kc-${e.id ?? '?'})`,\n  `Stopped at: ${e.lastNodeExecuted ?? 'unknown'}`,\n  `Error: ${(e.error?.message ?? 'no message').toString().slice(0, 300)}`,\n  e.url ? `Open the run: ${e.url}` : '',\n  '',\n  'The file in that run may have no line in the file log. Check the run, then ask the sender to resend it.',\n].filter((l) => l !== null).join('\\n');\nreturn [{ json: { subject: 'Kettle Creek paperwork: the workflow crashed', text } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        240,
+        0
+      ],
+      "id": "5677d4ce-3b76-4a5e-bd7e-bbc15e5ea1ce",
+      "name": "Write crash alert"
+    },
+    {
+      "parameters": {
+        "fromEmail": "jdmaurer Labs Alerts <jdmaurerlabsalerts@gmail.com>",
+        "toEmail": "jdmaurerlabsalerts@gmail.com",
+        "subject": "={{ $json.subject }}",
+        "emailFormat": "text",
+        "text": "={{ $json.text }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        480,
+        0
+      ],
+      "id": "d896eb7b-ff8d-4293-b431-a8ef3bc24d6d",
+      "name": "Email crash alert",
+      "credentials": {
+        "smtp": {
+          "id": "oIqbR0ED5HuGWnL9",
+          "name": "Gmail SMTP - alerts"
+        }
+      },
+      "webhookId": "ce4737c6-0316-4656-90ac-b5e65d1eb1fd"
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 17 * * 1-5"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        240
+      ],
+      "id": "fb2594e8-951c-40f2-bb28-a23abe2fabb3",
+      "name": "Weekdays at 5 PM"
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "value": "ny5ujCJJdSmwAdwA",
+          "mode": "list",
+          "cachedResultName": "kc file log",
+          "cachedResultUrl": "/projects/tROV5LmWfFMPE6X7/datatables/ny5ujCJJdSmwAdwA"
+        },
+        "returnAll": true
+      },
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        240,
+        240
+      ],
+      "id": "37b18d9c-9fa7-43cb-839e-eeb89396bc69",
+      "name": "Get file log",
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "jsCode": "// Daily check (weekdays, 5 PM Central). Reads today's rows in the file log.\n// No email when today looks normal; returning nothing stops the workflow here.\nconst TZ = 'America/Chicago';\nconst today = DateTime.now().setZone(TZ).toISODate();\nconst rows = $input.all().map((i) => i.json)\n  .filter((r) => r.id !== undefined && DateTime.fromISO(r.received_at).setZone(TZ).toISODate() === today);\nconst failed = rows.filter((r) => /^AI reading failed/.test(r.reason ?? ''));\nconst held = rows.filter((r) => /^Daily reading limit/.test(r.reason ?? ''));\nconst list = (rs) => rs.map((r) => `  - ${r.file_name} (${r.correlation_id}): ${(r.reason ?? '').slice(0, 160)}`).join('\\n');\nconst parts = [];\nif (!rows.length) parts.push('No files came in today. If paperwork was sent, check that n8n is running and the form opens.');\nif (failed.length) parts.push(`${failed.length} file(s) could not be read by the AI service. They are in the exception list; resend them once the service is back:\\n${list(failed)}`);\nif (held.length) parts.push(`${held.length} file(s) were held by the daily reading limit, with no AI used. Find out why the limit was reached, then resend them:\\n${list(held)}`);\nif (!parts.length) return [];\nconst text = [`Daily check for ${today}: ${rows.length} file(s) logged today.`, ...parts].join('\\n\\n');\nconst subject = !rows.length ? 'Kettle Creek paperwork: no files today' : 'Kettle Creek paperwork: files need attention';\nreturn [{ json: { subject, text } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        480,
+        240
+      ],
+      "id": "4cb420be-1d85-4344-97db-eb7608294785",
+      "name": "Check today"
+    },
+    {
+      "parameters": {
+        "fromEmail": "jdmaurer Labs Alerts <jdmaurerlabsalerts@gmail.com>",
+        "toEmail": "jdmaurerlabsalerts@gmail.com",
+        "subject": "={{ $json.subject }}",
+        "emailFormat": "text",
+        "text": "={{ $json.text }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        720,
+        240
+      ],
+      "id": "e82cd437-72c3-4697-a181-91e21fc69af4",
+      "name": "Email daily alert",
+      "credentials": {
+        "smtp": {
+          "id": "oIqbR0ED5HuGWnL9",
+          "name": "Gmail SMTP - alerts"
+        }
+      },
+      "webhookId": "7b5a0db1-efc1-43a9-8137-76cb2575d919"
+    }
+  ],
+  "connections": {
+    "Paperwork workflow crashed": {
+      "main": [
+        [
+          {
+            "node": "Write crash alert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Write crash alert": {
+      "main": [
+        [
+          {
+            "node": "Email crash alert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Weekdays at 5 PM": {
+      "main": [
+        [
+          {
+            "node": "Get file log",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get file log": {
+      "main": [
+        [
+          {
+            "node": "Check today",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check today": {
+      "main": [
+        [
+          {
+            "node": "Email daily alert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "America/Chicago"
+  },
+  "pinData": {}
+}
