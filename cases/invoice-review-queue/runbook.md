@@ -36,7 +36,7 @@ The workflow only adds rows at the bottom. It never changes a row that is alread
 
 - Inside the workflow: at most 200 AI reads a day. Change the number in the Prepare file step.
 - At the AI companies: once a client is on a paid plan, also set each company's monthly dollar cap. Groq: Settings, Billing, Limits. Gemini: Google AI Studio, Spend tab. Both notice spending 10 to 15 minutes late, which is why the workflow's own limit comes first.
-- Until the Gemini paid-tier data terms are checked, use synthetic data only.
+- Before real paperwork goes through: Gemini must be on its paid tier (a Google Cloud project with billing turned on). On the free tier, Google may use and human-review what is sent, and its terms say not to send personal or confidential information. On the paid tier, Google doesn't use it to improve its products, but keeps it for a limited time to check for abuse. Groq doesn't train on what is sent, on any tier, and Kettle Creek owns it. Groq may keep troubleshooting copies for up to 30 days; turn on Zero Data Retention in Groq's Data Controls to stop that, and check that it shows as on.
 
 ## Connections and keys
 
