@@ -1,6 +1,6 @@
-# Paperwork intake workflow v0.3: what each block does
+# Paperwork intake workflow v0.6: what each block does
 
-The n8n workflow "Kettle Creek - Paperwork Intake v0.3" ([paperwork-intake-v0.3.json](paperwork-intake-v0.3.json), changes from v0.2 at the end) takes one supplier invoice or technician work order at a time, as a PDF or a photo. AI reads the needed fields, fixed rules check them, and the document waits in a review table for a person. Nothing reaches the books. All data is synthetic, from a fictitious company, Kettle Creek Heating & Plumbing.
+The n8n workflow "Kettle Creek - Paperwork Intake v0.6" ([paperwork-intake-v0.6.json](paperwork-intake-v0.6.json), changes at the end) takes one supplier invoice or technician work order at a time, as a PDF or a photo. AI reads the needed fields, fixed rules check them, and the document waits on a Google review sheet for a person to approve. A second workflow, "Kettle Creek - Alerts," emails when something goes wrong. Nothing reaches the books. All data is synthetic, from a fictitious company, Kettle Creek Heating & Plumbing.
 
 The design in one line: AI reads, rules check and decide, a person approves.
 
@@ -16,9 +16,12 @@ For managers and owners. Follow along on the canvas: the block names match the s
 | Prepare file | The system puts a tracking sticker on it, a number plus the time it arrived, so we can always find it later. |
 | Fingerprint file | It takes the file's fingerprint. Every file has a unique one, and an exact copy has the exact same fingerprint. |
 | Same file seen before, Mark: same file again | It checks the fingerprint against everything it has seen before. If it's an exact copy, it marks it "duplicate," writes that in the log, and stops. No AI, no cost, no double entry. |
-| New file, Restore file | If the file is new, it moves on to be read. |
+| New file | If the file is new, it moves on. |
+| Get file log, Count today's AI reads, Under daily limit? | Before paying the AI to read it, the system counts how many files the AI has already read today. Under the limit (200 a day), it carries on. |
+| Mark: daily limit reached | Over the limit, the file isn't read. It's marked "held," goes to the exceptions tab, and no money is spent. Sent again the next day, it's read normally. |
+| Restore file | The file moves on to be read. |
 
-Why it's first: it's the cheapest check there is. It stops repeat files before we pay AI to read them, and before they can be entered twice.
+Why it's first: it's the cheapest check there is. It stops repeat files before we pay AI to read them, and before they can be entered twice. The daily limit is a spending cap: if something goes wrong, like a flood of files or a loop, the bill stops at a number the owner chose.
 
 ### Reading
 
@@ -44,24 +47,34 @@ Why: each kind of file gets the reader that can see it, and nothing disappears.
 | Find same sender and number, Decide new, resend or revision | If it passes, the system checks whether we've seen this document before, by the same sender and number. New: it goes to the review sheet. Same facts: it's a duplicate and isn't added again. Changed facts: it's a revision, both versions are kept, and the change is flagged. |
 | Decide new, resend or revision | Receipts, and notes like "warranty" or "bill landlord," get flagged with a reason, because a person decides the billing. |
 | Add to review sheet? | Fork. Duplicates skip the writing and go straight to the log. New documents and revisions go to the review sheet. |
-| Write document | Adds one row to the documents sheet: who sent it, the number, the date, the totals, and any flags. |
+| Write document, Add document to review sheet | Saves the document, then adds one row at the bottom of the review sheet's documents tab: who sent it, the number, the date, the totals, and any flags. Two columns are left blank for the person who checks it: approved_by and approved_on. |
 | Split line items | An invoice or work order lists several things, like each part and each block of labor. This step takes that list apart so each item gets its own row. |
-| Write line items | Adds those lines to the line items sheet, each linked back to its document. |
+| Write line items, Add lines to review sheet | Saves those lines and adds them to the review sheet's line items tab, each linked back to its document. |
 | Mark: added | Notes "review" or "revision" so the log shows what happened. |
 | Write file log | Every file, whatever happened to it, ends here with one line in the log: its status and the reason. Nothing disappears. |
+| Needs a person?, Add to exceptions tab | If the file's status is "exception," it also gets a row on the review sheet's exceptions tab, with the reason, so the person who works the sheet sees it. Two columns are left blank for them: handled_by and handled_on. |
 
-Why: AI reads the paper and plain rules check its work, but the workflow never enters anything into the accounting software. It stops at a review sheet, and a person checks each row before anything is paid or billed.
+Why: AI reads the paper and plain rules check its work, but the workflow never enters anything into the accounting software. It stops at a review sheet, and a person checks each row before anything is paid or billed. The sheet only ever gets new rows at the bottom, so a person's approvals are never overwritten. Dates on the sheet read like 12/4/26.
+
+### Alerts (a second workflow)
+
+| Block on screen | What happens |
+|---|---|
+| Paperwork workflow crashed, Write crash alert, Email crash alert | If the paperwork workflow ever stops partway, n8n starts this one right away. It emails the alerts inbox: which run, where it stopped, and the error. |
+| Weekdays at 5 PM, Get file log, Check today, Email daily alert | Every weekday at 5 PM it reads the day's log. It emails only if something's wrong: no files came in at all, the AI service failed, or files were held by the daily limit. A normal day sends nothing. |
+
+Why: nobody watches the log. Most problems don't crash anything; they're logged quietly. The daily check catches those, and the crash alarm catches the rest.
 
 Every file ends with one of four statuses:
 
 | Status | Meaning | Where it goes |
 |---|---|---|
-| review | New document, all checks passed | Review table, waiting for a person |
-| revision | Same sender and number as an earlier document, but the content changed | Review table; both versions kept and the change flagged |
+| review | New document, all checks passed | Review sheet, documents tab, waiting for a person to approve |
+| revision | Same sender and number as an earlier document, but the content changed | Review sheet, documents tab; both versions kept and the change flagged |
 | duplicate | Already received | File log only; no new row |
-| exception | Something needs a person: a check failed, the AI couldn't read it, or the file won't open | File log with the reason |
+| exception | Something needs a person: a check failed, the AI couldn't read it, the file won't open, or the daily limit held it | File log with the reason, and a row on the review sheet's exceptions tab |
 
-The workflow writes to three tables:
+Behind the sheet, the workflow also keeps three n8n tables (the sheet is what people use; the tables are what the checks use):
 - kc file log: one row for every file received, with its status and reason. No file disappears without a trace.
 - kc documents: one row per document that lands in review or revision.
 - kc line items: one row per part or labor line, linked to its document.
@@ -69,11 +82,11 @@ The workflow writes to three tables:
 ## The path at a glance
 
 1. A file arrives through the form and gets a fingerprint.
-2. If that exact file was seen before, it's logged as a duplicate and stops. No AI is used.
+2. If that exact file was seen before, it's logged as a duplicate and stops. No AI is used. If the AI has already read 200 files today, the file is held for a person instead.
 3. Otherwise it goes to one of two AI readers: Groq for printed PDFs, Gemini for phone scans and photos.
 4. Fixed rules check what the AI read. Any problem means exception.
 5. A second check compares the facts with earlier documents: new, resend or revision.
-6. The document and its lines are written to the review tables, and every path ends in the file log.
+6. The document and its lines are added to the review sheet, every path ends in the file log, and every exception also lands on the sheet's exceptions tab.
 
 The tables below follow the canvas from left to right. "n8n block" is the name to search for when adding the block in n8n.
 
@@ -87,6 +100,10 @@ The tables below follow the canvas from left to right. "n8n block" is the name t
 | Same file seen before | Data table (row exists) | Looks the fingerprint up in the file log. Found means this exact file came in before |
 | Mark: same file again | Edit Fields (Set) | Sets status duplicate, reason "Same file already received", and sends it to the file log. No AI is used |
 | New file | Data table (row does not exist) | The other side of the same check: the fingerprint isn't in the log, so the file carries on |
+| Get file log | Data table (get) | Reads the whole file log, to count today's AI reads |
+| Count today's AI reads | Code | Counts today's log rows (client's time zone, set in Prepare file) that went to an AI reader. Exact resends, wrong file types, files that won't open and held files don't count |
+| Under daily limit? | If | Under the daily limit (200, set in Prepare file) carries on; at or over it goes to Mark: daily limit reached |
+| Mark: daily limit reached | Edit Fields (Set) | Status exception, reason "Daily reading limit reached; no AI used, a person decides". Logs the fingerprint as "held-" plus the fingerprint, so the same file sent again is read, not treated as a resend |
 | Restore file | Code | Fixes an n8n quirk: the table lookup drops the attached file, so this puts it back from Prepare file |
 
 ## 2. Reading
@@ -118,10 +135,26 @@ The shared prompt asks every reader for the same fields: document type (invoice,
 | Decide new, resend or revision | Code | No match: review. A match with the same content fingerprint: duplicate. A match with different content: revision, all versions kept. Receipts get the reason "Receipt: already paid; a person decides reimbursement or card match". Any flags are added to the reason, because a person decides billing |
 | Add to review sheet? | If | Duplicates skip writing and go to the file log. Everything else carries on |
 | Write document | Data table (insert) | One row in kc documents |
+| Add document to review sheet | Google Sheets (Append Row) | One row at the bottom of the documents tab. Dates written as 12/4/26. approved_by and approved_on are left blank for a person. Never updates an existing row |
 | Split line items | Code | Turns the document's lines into one item per part or labor line, linked by file fingerprint and document key |
 | Write line items | Data table (insert) | One row per line in kc line items |
+| Add lines to review sheet | Google Sheets (Append Row) | One row per line on the line items tab |
 | Mark: added | Edit Fields (Set) | Carries the final status and reason (review or revision) to the log |
 | Write file log | Data table (insert) | Every path ends here: one row per file with its status and reason |
+| Needs a person? | If | Status exception carries on; anything else stops here |
+| Add to exceptions tab | Google Sheets (Append Row) | One row on the exceptions tab: date, file, reason, type, sender, number, tracking ID. handled_by and handled_on are left blank for a person |
+
+## 4. Alerts (workflow "Kettle Creek - Alerts")
+
+| Block | n8n block | What it does |
+|---|---|---|
+| Paperwork workflow crashed | Error Trigger | Starts when Paperwork Intake crashes. Paperwork Intake names this workflow as its Error Workflow (in its settings). Fires only for published runs |
+| Write crash alert | Code | Writes the email: which run, where it stopped, the error, and a link to the run |
+| Email crash alert | Send Email (SMTP) | Sends it from and to the alerts Gmail |
+| Weekdays at 5 PM | Schedule Trigger | Monday to Friday at 5 PM Central |
+| Get file log | Data table (get) | Reads the file log |
+| Check today | Code | Today's rows only. Emails if there were no files, any "AI reading failed," or any held files; otherwise sends nothing |
+| Email daily alert | Send Email (SMTP) | Sends the daily email |
 
 ## Two duplicate checks
 
@@ -132,7 +165,8 @@ The shared prompt asks every reader for the same fields: document type (invoice,
 
 - Readers: temperature 0. Groq answers in JSON mode with low reasoning effort, and Gemini answers as JSON.
 - Each reader makes up to 3 tries, 5 seconds apart, with a 120-second timeout, then goes to Mark: reading failed.
-- API keys live in n8n's credential store (Groq, and Google Gemini), not in the workflow file. On the free tiers, use synthetic data only; a real client needs the paid tiers.
+- Keys live in n8n's credential store, not in the workflow file: Groq, Google Gemini, Gmail SMTP - alerts (an app password), and Google Sheets - Kettle Creek Lab. On the free tiers, use synthetic data only; the runbook says what a real client needs.
+- Client settings in Prepare file: the two model names, the flag glossary, the daily AI-read limit (200), and the time zone.
 - The tracking ID (kc- plus the run number) is in every log row, so a file can be traced to its run.
 
 ## Known limitation
@@ -146,3 +180,10 @@ The printed-PDF path reads only the text layer. Anything drawn on the page, such
 - Signed now means anything written on the signature line; the text reader answers "unknown" because it can't see the page.
 - Photos are read by Gemini instead of Groq vision, which misread one sheet as two in run 1. "Build photo request" and "Read photo (Groq vision)" were removed; the Gemini blocks were renamed.
 - Result: run 2 passed 50 of 50 on answer key v2 (see [evaluation/README.md](../evaluation/README.md)).
+
+## Changes from v0.3 (December 4, 2026)
+
+- v0.4: daily limit on AI reads (a spending cap inside the workflow). Held files are logged as "held-" plus the fingerprint, so a resend is read. A "Not Equals" filter was tried first; the n8n editor drops that setting when it runs, so it was replaced.
+- Alerts workflow added: crash alarm and a weekday 5 PM check.
+- v0.5: new documents and lines are appended to a Google review sheet, with approval columns for a person. Sheet dates read like 12/4/26.
+- v0.6: every exception also gets a row on the sheet's exceptions tab, so the person who works the sheet sees it.
