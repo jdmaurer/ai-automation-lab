@@ -112,3 +112,28 @@ Last, I turned off Driftless Inbox Triage. It's the only flow that touches the m
 My role: asking what the Copilot check was meant to teach; naming the personal, company-specific reply as a build's real advantage; choosing an empty inbox; catching the draft timestamp; switching the GitHub shot to a still; checking the weekly report run myself; asking for a plain shot list when Claude overcomplicated the shots.
 
 Built with Claude: the Copilot notes; the flow and resend checks; clearing the mailbox; the shot-by-shot recording; turning off the flow.
+
+
+## Friday 12.04.26, morning to 11 PM — Finishing Week 9: spending limit, alerts, the review sheet, the runbook, and the demo
+
+The goal: finish the last Week 9 build steps so the paperwork workflow is something a real office could run, then record the demo.
+
+Spending limit. Our AI services are on free plans, so nothing can run up a bill today, but a client's will be paid. The workflow now counts how many files the AI has read each day and holds anything past 200 for a person, with no AI cost. When the first fix for resending a held file didn't work, I kept it from turning into a never-ending build: one simpler fix, two test drops, done. The paid-plan dollar caps at Groq and Google go in the runbook.
+
+Alerts. A second workflow emails the alerts inbox right away if the paperwork workflow crashes, and at 5 PM on weekdays if no files came in, the AI failed, or files were held. We forced an error to prove it, and both emails arrived. Setting up the Gmail app password took an hour of Google's 2-Step setup, far longer than the 10 minutes planned.
+
+The review sheet. The plan said Excel. I asked what a real client would actually get, and why not Google. The answer: a sheet that lives online, where the workflow only adds new rows and never touches what a person typed. Google Sheets fits that, and it keeps working after the Microsoft lab ends December 9; a Microsoft client gets the same build with Excel 365. I chose "approved by" and "approved on" columns in the sheet, because an office manager lives in the spreadsheet, not in n8n. I set a rule that nobody types or reads year-first dates; the sheet shows 12/4/26. A test proved my approval stayed put when new rows arrived.
+
+Writing the runbook turned up a gap: files with problems only went to a log inside n8n, which the office never opens. They now land on an exceptions tab in the same sheet, with the reason and a "handled by" column. When I asked for a double-check of the office's daily steps, it caught three more things: changed invoices could be paid twice, statements need nothing entered, and AI failures just need resending. I asked who the runbook was written for when a line said "tell the client"; it's for the office, so that line was rewritten.
+
+Rebuilding a failure from the record. From run 1's log and saved run alone, we found why Jane's photographed work order went to a person: the AI wrongly saw two documents, and it also misread the year, which by itself would have made the photo look like a changed version instead of a resend. I asked whether I had written the date wrong on the sheet. I hadn't; the photo says 2026.
+
+Data terms. For Gemini, real client paperwork needs the paid plan. On the free plan Google may use and human-review what's sent, and its own terms say not to send personal information. I asked for Groq's terms to be checked too, rather than parked: it doesn't train on what's sent, and its troubleshooting copies can be turned off.
+
+The two low-value calendar items: the person-judged scorer is covered by my run 1 review, and the Codex comparison was a staged drill, so it's dropped. The real skill, reading a code change before it's saved, goes into Week 10, and trying Codex goes after Week 12.
+
+I explained the four new pieces back from the walk-through. Then the demo. I picked the handwritten sheet with the most writing, since showing off the hardest reading makes the strongest video, and dropped one whose margin note would have needed explaining. I caught that a quick signature, even signed as a made-up name, is my own handwriting, so only the blacked-out copies go on camera. The sheet was too small to read on video, so I zoomed in and reshot those parts. About 15 minutes of footage for a one-minute film.
+
+My role: deciding a real office gets an online sheet, not a script on a laptop, and choosing Google over an expiring Microsoft account; putting the approval in the spreadsheet where the office works; the date rule; stopping the held-file fix from growing; asking who the runbook was for; asking for Groq's terms now, not later; asking whether I wrote the date wrong; the double-checks that found the payment and statement gaps; choosing the demo sheet and keeping signatures off camera; zooming and reshooting.
+
+Built with Claude: the daily limit, the alerts workflow, the review sheet and exceptions tab, and their tests; the Google and Gmail connections; the runbook; the incident note; the terms research; the walk-through update; the demo record.

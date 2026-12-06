@@ -7,20 +7,21 @@ Alone = Josh did it without step-by-step help. With help = done together with Cl
 | Skill | Status | Last seen | Evidence |
 |---|---|---|---|
 | Predicting where test files will land before a run | Alone | 2026-11-30 | week9-log Nov 25-26 (4 of 4), Nov 30 (24 of 24 "right" calls) |
-| Explaining a workflow to a manager, using the walk-through | Alone | 2026-12-01 | v0.3 blocks file, plain-English walk-through |
-| Judging whether a test or task has a real-client reason | Alone | 2026-12-01 | week9-log Dec 1 (full rerun) |
+| Explaining a workflow to a manager, using the walk-through | Alone | 2026-12-04 | v0.3 walk-through (Dec 1); v0.6 new pieces: daily limit, review sheet, exceptions tab, alerts (Dec 4) |
+| Judging whether a test or task has a real-client reason | Alone | 2026-12-04 | week9-log Dec 1 (full rerun); Dec 4 (online sheet instead of a laptop script; approval where the office works; runbook written for the office) |
 | Building an n8n workflow from a drafted JSON | With help | 2026-11-30 | v0.2 and v0.3 builds |
 | Debugging an n8n workflow | With help | 2026-11-26 | week9-log Nov 25-26 (Restore file bug) |
 | Reading and supervising Python scripts | With help | 2026-11-26 | python/ (first call, failure tests, scorer) |
-| Setting up API keys (Groq, Gemini, n8n) | With help | 2026-11-26 | week9-log Nov 25-26 |
+| Setting up API keys and connections (Groq, Gemini, n8n, Gmail app password, Google Sheets) | With help | 2026-12-04 | week9-log Nov 25-26; Dec 4 |
 | Pre-run check: test files against the prompt and reader | With help | 2026-11-30 | ASSISTANT_WORKING_CONTEXT Nov 30 rule |
 | Fixing a scorer and answer key | With help | 2026-11-30 | evaluation/README run 1 walk-through |
 | Building in Copilot Studio | With help | Week 7 | Bluffside; DataCamp course planned |
-| Spending cap on an AI service | Not yet | | Week 9 Block B |
-| Failure alert and no-output alert | Not yet | | Week 9 Block B |
-| Excel output from a workflow | Not yet | | Week 9 Block B |
-| Rebuilding a failure from the log alone | Not yet | | Week 9 Block B |
-| One-page runbook with a 30-day check | Not yet | | Week 9 Block B |
+| Spending cap on an AI service | With help | 2026-12-04 | v0.4 daily AI-read limit, two-drop test |
+| Failure alert and no-output alert | With help | 2026-12-04 | Kettle Creek - Alerts; forced error, both emails received |
+| Spreadsheet output from a workflow (Google Sheets; Excel 365 for Microsoft clients) | With help | 2026-12-04 | v0.5-v0.6 review sheet, approval kept on later appends, exceptions tab |
+| Rebuilding a failure from the log alone | With help | 2026-12-04 | evaluation/h06-incident.md |
+| One-page runbook with a 30-day check | With help | 2026-12-04 | cases/invoice-review-queue/runbook.md |
 | Explaining free Copilot vs a build to a client | With help | 2026-12-01 | copilot-session/notes.md |
-| Recording a product demo from a shot list | With help | 2026-12-01 | DEMO-05, week9-log Dec 1 evening |
-| Spotting what will mislead a viewer on screen | Alone | 2026-12-01 | week9-log Dec 1 evening (draft timestamp) |
+| Recording a product demo from a shot list | With help | 2026-12-04 | DEMO-05 (Dec 1); DEMO-06 (Dec 4) |
+| Spotting what will mislead a viewer on screen | Alone | 2026-12-04 | week9-log Dec 1 evening (draft timestamp); Dec 4 (signature off camera, unclear margin note, unreadable sheet) |
+| Checking an AI provider's data terms for client use | With help | 2026-12-04 | runbook data line (Gemini, Groq) |
