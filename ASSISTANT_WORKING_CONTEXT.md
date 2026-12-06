@@ -384,3 +384,8 @@ Josh explicitly wants browser-connected guidance to prevent bad navigation direc
 - During a recording, give only actions per shot: click this, show this, pause. No explanations mid-shot.
 - When Josh asks to do a task now because things are open, do it now.
 
+
+### Added 2026-12-06 (Josh, Week 10 planning)
+
+- Every prompt, command, path or value Josh will paste goes in a real copy box (a code block with no language tag), so he can click the copy button. Never as plain text in a sentence or paragraph. Applies to prompts for other AIs too.
+- Files Josh needs for a step are sent again right at that step, with names that say what they're for, even if sent earlier. He shouldn't have to scroll back and risk picking an older version. When a file changes, send the new version under a new name.
