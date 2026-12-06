@@ -1,0 +1,160 @@
+{
+  "name": "Bluffside - Load handbook",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "name": "Load handbook",
+      "id": "bdb08e2d-4333-446b-ab82-a8ed12ab974f",
+      "position": [
+        0,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "read",
+        "fileSelector": "C:/Users/joshu/.n8n-files/bluffside/handbook/*.md",
+        "options": {
+          "dataPropertyName": "data"
+        }
+      },
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1,
+      "name": "Read handbook files",
+      "id": "72e9e4ba-7559-4138-bda3-34f146f02ed9",
+      "position": [
+        220,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Split each handbook file into sections, and keep the file's labels (policy, version, status, sensitivity) on every section.\n// Labels let plain rules remove files before any search: replaced versions, and managers-only files when staff ask.\n// Shared by the n8n \"Split into sections\" block (pasted in by build_load.py) and the offline check below.\nfunction splitFiles(files) {   // files: [{ name, text }]\n  const parsed = files.map(({ name, text }) => {\n    const lines = text.replace(/\\r/g, '').split('\\n');\n    const cell = (label) => {\n      const row = lines.find((l) => l.startsWith(`| ${label} |`));\n      return row ? row.split('|')[2].trim() : '';\n    };\n    const title = (lines.find((l) => l.startsWith('# ')) || '# ').slice(2).replace(/^Bluffside Heating & Plumbing \u2014 /, '').trim();\n    const sections = [];\n    let heading = 'Intro', body = [];\n    const flush = () => {\n      const t = body.join('\\n').trim();\n      if (t) sections.push({ heading, body: t });\n    };\n    let afterTable = false;\n    for (const l of lines) {\n      if (l.startsWith('# ') || l.startsWith('|')) { if (l.startsWith('|')) afterTable = true; continue; }\n      if (!afterTable) continue;\n      if (/^Synthetic example for a fictitious company/.test(l)) continue;\n      if (l.startsWith('## ')) { flush(); heading = l.slice(3).trim(); body = []; continue; }\n      body.push(l);\n    }\n    flush();\n    return { name, title, policy: cell('Policy ID'), version: cell('Version'), owner: cell('Owner'),\n             status: /^REPLACED/i.test(cell('Status')) ? 'replaced' : 'current',\n             status_text: cell('Status'), effective: cell('Effective date'),\n             sensitivity: /managers only/i.test(cell('Sensitivity')) ? 'managers' : 'staff', sections };\n  });\n  const count = {};\n  parsed.forEach((f) => { count[f.policy] = (count[f.policy] || 0) + 1; });\n  const chunks = [];\n  for (const f of parsed) {\n    const file_key = count[f.policy] > 1 ? `${f.policy}v${f.version}` : f.policy;   // HB-03v1, HB-03v2, HB-01 ...\n    f.sections.forEach((s, i) => chunks.push({\n      chunk_id: `${file_key}-${i + 1}`, file_key, file_name: f.name, policy: f.policy, version: f.version,\n      title: f.title, heading: s.heading, status: f.status, status_text: f.status_text, effective: f.effective,\n      sensitivity: f.sensitivity, owner: f.owner,\n      text: `${f.title} (${f.policy}, version ${f.version}). ${s.heading}: ${s.body}`,\n    }));\n  }\n  return chunks;\n}\n\n// n8n: each input item is one handbook file (binary \"data\").\nconst files = [];\nfor (let i = 0; i < $input.all().length; i++) {\n  const item = $input.all()[i];\n  const buf = await this.helpers.getBinaryDataBuffer(i, 'data');\n  files.push({ name: item.binary.data.fileName, text: buf.toString('utf8') });\n}\nconst chunks = splitFiles(files);\nreturn chunks.map((c) => ({ json: c }));"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "name": "Split into sections",
+      "id": "a9d3abb7-13db-407f-bfeb-756cefcdf36c",
+      "position": [
+        440,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://localhost:11434/api/embed",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ model: 'nomic-embed-text', input: 'search_document: ' + $json.text }) }}",
+        "options": {
+          "timeout": 60000
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "name": "Meaning numbers (Ollama)",
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000,
+      "id": "ef381a85-4d4d-4288-95f6-50de0d04019d",
+      "position": [
+        660,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Put each section's meaning numbers (from Ollama) next to its text and labels, then save one index file.\nconst sections = $('Split into sections').all().map((i) => i.json);\nconst answers = $input.all().map((i) => i.json);\nif (answers.length !== sections.length) throw new Error(`Got ${answers.length} answers from Ollama for ${sections.length} sections`);\nconst chunks = sections.map((s, i) => {\n  const v = answers[i].embeddings?.[0];\n  if (!Array.isArray(v) || !v.length) throw new Error(`No meaning numbers for ${s.chunk_id}`);\n  return { ...s, vector: v };\n});\nconst index = {\n  built_at: new Date().toISOString(), embed_model: 'nomic-embed-text',\n  files: [...new Set(chunks.map((c) => c.file_key))].length, sections: chunks.length,\n  dimensions: chunks[0].vector.length, chunks,\n};\nconst bin = await this.helpers.prepareBinaryData(Buffer.from(JSON.stringify(index)), 'index.json', 'application/json');\nreturn [{ json: { files: index.files, sections: index.sections, dimensions: index.dimensions,\n  first_section: chunks[0].chunk_id, first_numbers: chunks[0].vector.slice(0, 5) }, binary: { data: bin } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "name": "Build index",
+      "id": "ea972e4b-846a-495a-a872-beb7a8053e68",
+      "position": [
+        880,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "write",
+        "fileName": "C:/Users/joshu/.n8n-files/bluffside/index.json",
+        "dataPropertyName": "data",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1,
+      "name": "Save index file",
+      "id": "73604cb6-ed77-4dec-a5b0-9717691c70b6",
+      "position": [
+        1100,
+        300
+      ]
+    }
+  ],
+  "connections": {
+    "Load handbook": {
+      "main": [
+        [
+          {
+            "node": "Read handbook files",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read handbook files": {
+      "main": [
+        [
+          {
+            "node": "Split into sections",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split into sections": {
+      "main": [
+        [
+          {
+            "node": "Meaning numbers (Ollama)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Meaning numbers (Ollama)": {
+      "main": [
+        [
+          {
+            "node": "Build index",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build index": {
+      "main": [
+        [
+          {
+            "node": "Save index file",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "America/Chicago"
+  },
+  "pinData": {}
+}
