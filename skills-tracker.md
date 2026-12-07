@@ -8,12 +8,12 @@ Alone = Josh did it without step-by-step help. With help = done together with Cl
 |---|---|---|---|
 | Predicting where test files will land before a run | Alone | 2026-11-30 | week9-log Nov 25-26 (4 of 4), Nov 30 (24 of 24 "right" calls) |
 | Explaining a workflow to a manager, using the walk-through | Alone | 2026-12-04 | v0.3 walk-through (Dec 1); v0.6 new pieces: daily limit, review sheet, exceptions tab, alerts (Dec 4) |
-| Judging whether a test or task has a real-client reason | Alone | 2026-12-04 | week9-log Dec 1 (full rerun); Dec 4 (online sheet instead of a laptop script; approval where the office works; runbook written for the office) |
-| Building an n8n workflow from a drafted JSON | With help | 2026-11-30 | v0.2 and v0.3 builds |
-| Debugging an n8n workflow | With help | 2026-11-26 | week9-log Nov 25-26 (Restore file bug) |
+| Judging whether a test or task has a real-client reason | Alone | 2026-12-06 | week9-log Dec 1 (full rerun); Dec 4 (online sheet instead of a laptop script; approval where the office works; runbook written for the office); week10-log Dec 6 (rebuild vs new company; paying for Groq only out of habit; what $5 should buy) |
+| Building an n8n workflow from a drafted JSON | With help | 2026-12-06 | v0.2 and v0.3 builds; Bluffside loader, assistant, form and test bench (Dec 6) |
+| Debugging an n8n workflow | With help | 2026-12-06 | week9-log Nov 25-26 (Restore file bug); Dec 6 (localhost vs 127.0.0.1, batching, dropped tables, apostrophe) |
 | Reading and supervising Python scripts | With help | 2026-11-26 | python/ (first call, failure tests, scorer) |
-| Setting up API keys and connections (Groq, Gemini, n8n, Gmail app password, Google Sheets) | With help | 2026-12-04 | week9-log Nov 25-26; Dec 4 |
-| Pre-run check: test files against the prompt and reader | With help | 2026-11-30 | ASSISTANT_WORKING_CONTEXT Nov 30 rule |
+| Setting up API keys and connections (Groq, Gemini, n8n, Gmail app password, Google Sheets, Ollama) | With help | 2026-12-06 | week9-log Nov 25-26; Dec 4; week10-log Dec 6 (Ollama install, Sheets sign-in renewal) |
+| Pre-run check: test files against the prompt and reader | With help | 2026-12-06 | ASSISTANT_WORKING_CONTEXT Nov 30 rule; bluffside-knowledge-search/evaluation/pre-run-check-2026-12-06.md (both misses predicted) |
 | Fixing a scorer and answer key | With help | 2026-11-30 | evaluation/README run 1 walk-through |
 | Building in Copilot Studio | With help | Week 7 | Bluffside; DataCamp course planned |
 | Spending cap on an AI service | With help | 2026-12-04 | v0.4 daily AI-read limit, two-drop test |
@@ -24,4 +24,9 @@ Alone = Josh did it without step-by-step help. With help = done together with Cl
 | Explaining free Copilot vs a build to a client | With help | 2026-12-01 | copilot-session/notes.md |
 | Recording a product demo from a shot list | With help | 2026-12-04 | DEMO-05 (Dec 1); DEMO-06 (Dec 4) |
 | Spotting what will mislead a viewer on screen | Alone | 2026-12-04 | week9-log Dec 1 evening (draft timestamp); Dec 4 (signature off camera, unclear margin note, unreadable sheet) |
-| Checking an AI provider's data terms for client use | With help | 2026-12-04 | runbook data line (Gemini, Groq) |
+| Checking an AI provider's data terms for client use | With help | 2026-12-06 | runbook data line (Gemini, Groq); Dec 6 (Gemini free plan used only because the data is made up) |
+| Getting an outside AI to review work (laugh test, answer-key check) | With help | 2026-12-06 | week10-log Dec 6: Josh ran both in Gemini and ChatGPT with prompts Claude wrote |
+| Choosing an AI service by limits, price and data terms, using published comparisons | With help | 2026-12-06 | decisions 18 and 20; evaluation/model-literature-2026-12-06.md |
+| Knowledge search: splitting a handbook into sections, meaning search vs keyword search | With help | 2026-12-06 | Bluffside loader and smoke checks; run 1 (39 of 41 right files) |
+| Keeping a private file away from the wrong people (filter before search, not instructions) | With help | 2026-12-06 | decisions 4 and 16; run 1 (managers-only file never reached staff) |
+| Running a local AI model on the laptop (Ollama) | With help | 2026-12-06 | nomic-embed-text install and use (decisions 12-13) |
