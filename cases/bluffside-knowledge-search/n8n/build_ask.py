@@ -10,7 +10,7 @@ Two ways in: a form for people, and a webhook for the test bench. One path:
    keyword search, or the whole handbook.
 4. Groq answers from the found sections only (instructions-v3.md), as JSON.
 5. Check answer: a bad or missing answer becomes a safe hand-off; cited files must be among those found.
-6. Log every question (Data Table "bs ask log"); needs_follow_up = yes lists what Dana should look at.
+6. Log every question (Data Table "bluffside ask log"); needs_follow_up = yes lists what Dana should look at.
 7. Reply: the form shows the answer; the test bench gets JSON.
 """
 import json, os, uuid, re
@@ -20,7 +20,7 @@ OLLAMA = "http://127.0.0.1:11434/api/embed"     # 127.0.0.1, not localhost (deci
 GROQ = "https://api.groq.com/openai/v1/chat/completions"
 CREDS = {"groqApi": {"id": "LXrfCFEVvItUzLgJ", "name": "Groq account"}}
 PROJECT = "tROV5LmWfFMPE6X7"
-LOG_TABLE_ID = os.environ.get("LOG_TABLE_ID", "PASTE-TABLE-ID")
+LOG_TABLE_ID = os.environ.get("LOG_TABLE_ID", "md1b1BQxN3Y4YJiE")   # "bluffside ask log", created by Josh 12/6/26
 FORM_WEBHOOK_ID = "5b3c2f1e-8d4a-4c6b-9e21-b1a5f1d3a5c0"
 HOOK_WEBHOOK_ID = "7f0e9a2c-3b5d-4e8f-a1c6-d2e4f6a8b0c1"
 def nid(): return str(uuid.uuid4())
@@ -207,7 +207,7 @@ add(code("Filter and find", FIND, [2640, 500]))
 add(code("Build answer request", BUILD_ANSWER, [2880, 500]))
 add(groq("Answer (Groq)", [3120, 500]))
 add(code("Check answer", CHECK, [3360, 500]))
-add({"parameters": {"dataTableId": {"__rl": True, "value": LOG_TABLE_ID, "mode": "list", "cachedResultName": "bs ask log",
+add({"parameters": {"dataTableId": {"__rl": True, "value": LOG_TABLE_ID, "mode": "list", "cachedResultName": "bluffside ask log",
                                     "cachedResultUrl": f"/projects/{PROJECT}/datatables/{LOG_TABLE_ID}"},
                     "columns": {"mappingMode": "defineBelow", "value": {c: "={{ $json.%s }}" % c for c in LOG_COLS},
                                 "matchingColumns": [],
@@ -244,6 +244,6 @@ for a, out, b in links:
 wf = {"name": "Bluffside - Ask the handbook", "nodes": nodes, "connections": conns,
       "settings": {"executionOrder": "v1", "timezone": "America/Chicago"}, "pinData": {}}
 json.dump(wf, open(os.path.join(HERE, "ask-handbook.json"), "w"), indent=2)
-with open(os.path.join(HERE, "table-bs_ask_log.csv"), "w") as f:
+with open(os.path.join(HERE, "table-bluffside_ask_log.csv"), "w") as f:
     f.write(",".join(LOG_COLS) + "\n" + ",".join("0" if c == "tokens" else "SEED-delete-me" for c in LOG_COLS) + "\n")
 print(len(nodes), "nodes; log table id:", LOG_TABLE_ID)

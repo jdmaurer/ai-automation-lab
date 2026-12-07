@@ -55,7 +55,7 @@
         0,
         200
       ],
-      "id": "2fc3ec6a-ab43-4a34-86aa-c375ab73d76c",
+      "id": "c023fccb-de42-4ef9-8a4b-7b7be1f5db05",
       "name": "Question form",
       "webhookId": "5b3c2f1e-8d4a-4c6b-9e21-b1a5f1d3a5c0"
     },
@@ -72,7 +72,7 @@
         0,
         420
       ],
-      "id": "a8c3401d-c48e-4300-a606-2816bc350d55",
+      "id": "ce02d2cb-e00a-4cb6-ba69-ccee4b61c9e7",
       "name": "Test bench webhook",
       "webhookId": "7f0e9a2c-3b5d-4e8f-a1c6-d2e4f6a8b0c1"
     },
@@ -86,7 +86,7 @@
         240,
         300
       ],
-      "id": "2d0f5fa8-f4bb-4fe6-a4f6-0763fc0f9b64",
+      "id": "5c80e5f8-f06a-4a12-a528-67516b2986b4",
       "name": "Prepare question"
     },
     {
@@ -99,7 +99,7 @@
         480,
         300
       ],
-      "id": "c4d7ed98-02dd-404f-adc3-70b9355bcbc2",
+      "id": "a6c2d008-0fd5-4f9a-af88-596e049fa7a7",
       "name": "Emergency phrase check"
     },
     {
@@ -113,7 +113,7 @@
           },
           "conditions": [
             {
-              "id": "33dfd5d4-9ba4-465c-bdfe-4c7dedaa0437",
+              "id": "2c599925-c52e-4eea-a369-0c0a7a1f64f0",
               "leftValue": "={{ $json.emergency_phrase }}",
               "rightValue": "",
               "operator": {
@@ -133,7 +133,7 @@
         720,
         300
       ],
-      "id": "80626b90-78fe-4f34-a2d1-6c9ebe8654c0",
+      "id": "c458d189-7cfa-4d04-84e1-be77ecb81352",
       "name": "Emergency phrase found?"
     },
     {
@@ -146,7 +146,7 @@
         960,
         400
       ],
-      "id": "5fbd8391-4284-4fe0-af58-62b5a3990a9e",
+      "id": "00c524c3-b615-45b6-a754-08d02e2178d6",
       "name": "Build emergency check"
     },
     {
@@ -174,7 +174,7 @@
         1200,
         400
       ],
-      "id": "ce89d38b-8010-4f85-b2b0-8e3a3a77fd57",
+      "id": "2ca11c04-562c-4e98-b611-3b2338c0e559",
       "name": "Emergency check (Groq)",
       "retryOnFail": true,
       "maxTries": 3,
@@ -191,7 +191,7 @@
         1440,
         400
       ],
-      "id": "956ff7a1-673b-4d30-bc88-64b560fa394f",
+      "id": "d62cbfae-dc7b-45cd-a88d-6c70b0b1e44f",
       "name": "Read emergency check"
     },
     {
@@ -205,7 +205,7 @@
           },
           "conditions": [
             {
-              "id": "54176ead-5d20-4441-9198-e778630687b4",
+              "id": "a435e8f8-5aa3-4a84-9d4b-dd2d55f0d554",
               "leftValue": "={{ $json.emergency }}",
               "rightValue": "",
               "operator": {
@@ -225,7 +225,7 @@
         1680,
         400
       ],
-      "id": "1d9f02ac-fdb1-4902-8cf0-5d1824547b46",
+      "id": "50a8552e-f133-47d9-98d7-1da0d9821eca",
       "name": "AI says emergency?"
     },
     {
@@ -238,7 +238,7 @@
         1920,
         120
       ],
-      "id": "ae4f06b7-9bb5-45d6-94a6-5c6e37d45bcc",
+      "id": "6bf7765c-63a5-4571-b31a-b9ffc661a824",
       "name": "Emergency reply"
     },
     {
@@ -252,7 +252,7 @@
           },
           "conditions": [
             {
-              "id": "e530f0bf-669a-4126-85c2-4c4a80ad50a1",
+              "id": "63202e98-863d-43eb-9b74-37c40558c27d",
               "leftValue": "={{ $json.method }}",
               "rightValue": "meaning",
               "operator": {
@@ -271,7 +271,7 @@
         1920,
         500
       ],
-      "id": "a7ebda2e-557f-4fa2-bd2a-8f2920904062",
+      "id": "f94d7f5a-a33d-491e-962d-6f5f72818d54",
       "name": "Meaning search?"
     },
     {
@@ -291,7 +291,7 @@
         2160,
         420
       ],
-      "id": "5ab1a6ff-e368-4cc2-9d57-b5c915711082",
+      "id": "8bf842f8-d9e1-4f86-8f72-e2512fe469da",
       "name": "Question meaning numbers (Ollama)",
       "retryOnFail": true,
       "maxTries": 2,
@@ -311,7 +311,7 @@
         2400,
         500
       ],
-      "id": "fe95a345-62a3-4175-8f25-d3e8ca692391",
+      "id": "76046d9f-07e1-46e0-936f-7d50e27ec393",
       "name": "Read index"
     },
     {
@@ -324,7 +324,7 @@
         2640,
         500
       ],
-      "id": "5093d99c-bed2-43cb-9d5f-622475d60c39",
+      "id": "371e8576-007d-448e-87e5-e2529e465ca3",
       "name": "Filter and find"
     },
     {
@@ -337,7 +337,7 @@
         2880,
         500
       ],
-      "id": "63734011-b54f-493d-8cdd-53517ac6472e",
+      "id": "7cadf29a-4966-403a-b75e-ac7225bd2d9b",
       "name": "Build answer request"
     },
     {
@@ -365,7 +365,7 @@
         3120,
         500
       ],
-      "id": "d4bba258-a2d5-4d21-a52f-d48a8a2a5ea0",
+      "id": "e9162566-6453-4cae-ab36-34c3fffa857b",
       "name": "Answer (Groq)",
       "retryOnFail": true,
       "maxTries": 3,
@@ -382,17 +382,17 @@
         3360,
         500
       ],
-      "id": "3d518e33-5dda-4f2a-9bbd-c7b5448ab8c0",
+      "id": "96fd759e-71f5-4b71-944e-66f480fe6a9e",
       "name": "Check answer"
     },
     {
       "parameters": {
         "dataTableId": {
           "__rl": true,
-          "value": "PASTE-TABLE-ID",
+          "value": "md1b1BQxN3Y4YJiE",
           "mode": "list",
-          "cachedResultName": "bs ask log",
-          "cachedResultUrl": "/projects/tROV5LmWfFMPE6X7/datatables/PASTE-TABLE-ID"
+          "cachedResultName": "bluffside ask log",
+          "cachedResultUrl": "/projects/tROV5LmWfFMPE6X7/datatables/md1b1BQxN3Y4YJiE"
         },
         "columns": {
           "mappingMode": "defineBelow",
@@ -608,7 +608,7 @@
         3600,
         300
       ],
-      "id": "51ae849e-9926-45ad-ad60-97afa219e42c",
+      "id": "897d96b4-17ce-4300-a26d-64eb14eabd5b",
       "name": "Write log"
     },
     {
@@ -622,7 +622,7 @@
           },
           "conditions": [
             {
-              "id": "c8e63c4a-d50e-49d4-b7f8-0e3f3e7d6a9f",
+              "id": "2e68be1b-cbfa-4754-88ec-36068a6775c1",
               "leftValue": "={{ $json.source }}",
               "rightValue": "form",
               "operator": {
@@ -641,7 +641,7 @@
         3840,
         300
       ],
-      "id": "75116c6b-00d1-435c-b6ba-c95319f57c8b",
+      "id": "6f65ecd0-eef4-47e7-8dae-1792af2981f0",
       "name": "From the form?"
     },
     {
@@ -658,7 +658,7 @@
         4080,
         200
       ],
-      "id": "919f22dd-5102-4d78-96ba-efd436ea9556",
+      "id": "d91b59f4-3c54-4650-a3bb-bd62aca4abcc",
       "name": "Show answer"
     },
     {
@@ -673,7 +673,7 @@
         4080,
         420
       ],
-      "id": "d7c0f517-5fdd-480a-9066-b1c31a9fde3c",
+      "id": "cc88921c-d86f-4b87-a7a0-7646959aa893",
       "name": "Send answer to test bench"
     }
   ],
