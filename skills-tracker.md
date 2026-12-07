@@ -2,7 +2,7 @@
 
 What Josh can do alone, with help, or not yet. Claude updates it at every session close from the day's log; Josh checks only the rows that changed. Started 2026-12-01 from the Week 9 logs (the old "With help" lines; weeks 5, 7 and 8 can be added later).
 
-Alone = Josh did it without step-by-step help. With help = done together with Claude. Not yet = no evidence yet.
+Alone = Josh decided the step was needed, ran it or asked for it, and made the call on the result. Research and pieces Claude made for him (searches, prompts, files, code, the cheat sheet for an explain-back) count as tools, like a Google search. With help = Claude decided what to do next, walked him through it step by step, or found the problems, even if Josh asked for the work. Not yet = no evidence yet. (Definition revised 2026-12-07 by Josh; replaces "Alone = Josh did it without step-by-step help. With help = done together with Claude.")
 
 | Skill | Status | Last seen | Evidence |
 |---|---|---|---|
@@ -24,9 +24,9 @@ Alone = Josh did it without step-by-step help. With help = done together with Cl
 | Explaining free Copilot vs a build to a client | With help | 2026-12-01 | copilot-session/notes.md |
 | Recording a product demo from a shot list | With help | 2026-12-04 | DEMO-05 (Dec 1); DEMO-06 (Dec 4) |
 | Spotting what will mislead a viewer on screen | Alone | 2026-12-04 | week9-log Dec 1 evening (draft timestamp); Dec 4 (signature off camera, unclear margin note, unreadable sheet) |
-| Checking an AI provider's data terms for client use | With help | 2026-12-06 | runbook data line (Gemini, Groq); Dec 6 (Gemini free plan used only because the data is made up) |
+| Checking an AI provider's data terms for client use | Alone | 2026-12-06 | runbook data line (Gemini, Groq); Dec 6 (Gemini free plan used only because the data is made up) |
 | Getting an outside AI to review work (laugh test, answer-key check) | Alone | 2026-12-06 | week10-log Dec 6: Josh decided to run both, ran them in Gemini and ChatGPT and sorted the findings; he asked Claude for the prompts and files, as he would on any job |
-| Choosing an AI service by limits, price and data terms, using published comparisons | With help | 2026-12-06 | decisions 18 and 20; evaluation/model-literature-2026-12-06.md |
+| Choosing an AI service by limits, price and data terms, using published comparisons | Alone | 2026-12-06 | decisions 18 and 20; evaluation/model-literature-2026-12-06.md |
 | Knowledge search: splitting a handbook into sections, meaning search vs keyword search | With help | 2026-12-06 | Bluffside loader and smoke checks; run 1 (39 of 41 right files) |
 | Keeping a private file away from the wrong people (filter before search, not instructions) | With help | 2026-12-06 | decisions 4 and 16; run 1 (managers-only file never reached staff) |
 | Running a local AI model on the laptop (Ollama) | With help | 2026-12-06 | nomic-embed-text install and use (decisions 12-13) |
