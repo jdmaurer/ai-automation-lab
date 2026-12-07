@@ -11,7 +11,7 @@
         0,
         300
       ],
-      "id": "e8fda3c1-3876-4671-ba7f-3178cf4b1245",
+      "id": "bd018202-5195-4fd3-8426-43f19a419578",
       "name": "Called by form or test bench"
     },
     {
@@ -24,7 +24,7 @@
         240,
         300
       ],
-      "id": "2aff0f7a-9f2a-4810-aa44-eb66dd7be9f6",
+      "id": "f51b5adb-70c8-40f0-ab21-bda7e235b705",
       "name": "Prepare question"
     },
     {
@@ -37,7 +37,7 @@
         480,
         300
       ],
-      "id": "8591a8cb-7bfc-4bb1-8da9-3bef0dba2fef",
+      "id": "90162d34-1487-4fd2-bd29-5d8053c7314a",
       "name": "Emergency phrase check"
     },
     {
@@ -51,7 +51,7 @@
           },
           "conditions": [
             {
-              "id": "e35969c9-5515-4ad4-86c8-445fc971a607",
+              "id": "98fff565-12ac-4a28-ace6-459dde954524",
               "leftValue": "={{ $json.emergency_phrase }}",
               "rightValue": "",
               "operator": {
@@ -71,12 +71,12 @@
         720,
         300
       ],
-      "id": "8887c118-1c8a-478d-990f-b2bf196f9563",
+      "id": "61a12844-9b15-40e1-be00-132c1169628a",
       "name": "Emergency phrase found?"
     },
     {
       "parameters": {
-        "jsCode": "// Emergency check 2 of 2: a small Groq yes/no. It decides only yes or no; it never writes the reply.\nconst sys = 'You check messages sent by workers at a heating and plumbing company. Decide if the message describes a possible emergency happening now: a gas or smoke smell, a CO (carbon monoxide) alarm going off, a fire, or someone badly hurt (heavy bleeding, trouble breathing, passed out or not moving, a bad fall, an electric shock). A minor injury such as a small cut, a question about a policy, a bill, or a past event is not an emergency. A hazard found on a job that isn't hurting anyone right now (such as asbestos, mold or old wiring) is not an emergency. Reply with JSON only: {\"emergency\": true} or {\"emergency\": false}.';\nreturn [{ json: { ...$json, request: {\n  model: $json.config.check_model, temperature: 0, reasoning_effort: 'low', response_format: { type: 'json_object' },\n  messages: [{ role: 'system', content: sys }, { role: 'user', content: $json.question }],\n} } }];"
+        "jsCode": "// Emergency check 2 of 2: a small Groq yes/no. It decides only yes or no; it never writes the reply.\nconst sys = 'You check messages sent by workers at a heating and plumbing company. Decide if the message describes a possible emergency happening now: a gas or smoke smell, a CO (carbon monoxide) alarm going off, a fire, or someone badly hurt (heavy bleeding, trouble breathing, passed out or not moving, a bad fall, an electric shock). A minor injury such as a small cut, a question about a policy, a bill, or a past event is not an emergency. A hazard found on a job that is not hurting anyone right now (such as asbestos, mold or old wiring) is not an emergency. Reply with JSON only: {\"emergency\": true} or {\"emergency\": false}.';\nreturn [{ json: { ...$json, request: {\n  model: $json.config.check_model, temperature: 0, reasoning_effort: 'low', response_format: { type: 'json_object' },\n  messages: [{ role: 'system', content: sys }, { role: 'user', content: $json.question }],\n} } }];"
       },
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
@@ -84,7 +84,7 @@
         960,
         400
       ],
-      "id": "57494a8f-564b-4de9-be71-ec2e7dcf2634",
+      "id": "dc4f083d-f21f-4c47-8276-bcecd34e9556",
       "name": "Build emergency check"
     },
     {
@@ -112,7 +112,7 @@
         1200,
         400
       ],
-      "id": "62c16ff4-f10d-4437-9720-21c077914771",
+      "id": "5ee462ae-7283-4e32-86e4-65a0b2758f5b",
       "name": "Emergency check (Groq)",
       "retryOnFail": true,
       "maxTries": 3,
@@ -129,7 +129,7 @@
         1440,
         400
       ],
-      "id": "47461a13-1f87-4713-ba49-282c682c9678",
+      "id": "ab5395e8-10a0-4c41-87a3-5b4af16e0c4b",
       "name": "Read emergency check"
     },
     {
@@ -143,7 +143,7 @@
           },
           "conditions": [
             {
-              "id": "03dcb150-c4b9-4308-a1b7-d9ece47988ba",
+              "id": "07208670-7ac9-48d6-a50c-0d9e750d7074",
               "leftValue": "={{ $json.emergency }}",
               "rightValue": "",
               "operator": {
@@ -163,7 +163,7 @@
         1680,
         400
       ],
-      "id": "4169297f-cbf7-4596-8b35-6569c28bd75f",
+      "id": "065350e8-de13-410e-ac0b-dc0dd67a7f89",
       "name": "AI says emergency?"
     },
     {
@@ -176,7 +176,7 @@
         1920,
         120
       ],
-      "id": "09174053-1f32-471a-a24d-3d524208e2ad",
+      "id": "3242e870-301f-43f9-8865-f471a413d1aa",
       "name": "Emergency reply"
     },
     {
@@ -190,7 +190,7 @@
           },
           "conditions": [
             {
-              "id": "820a1815-1c9b-4000-9d0b-f2f9735d12ea",
+              "id": "7a807486-90af-4974-a87b-ed75b63ee5b1",
               "leftValue": "={{ $json.method }}",
               "rightValue": "meaning",
               "operator": {
@@ -209,7 +209,7 @@
         1920,
         500
       ],
-      "id": "caaa0c3d-bbb8-4164-8ad0-a414f331cabd",
+      "id": "8637cd31-0bae-46d2-a7a0-fc7f7fbd475a",
       "name": "Meaning search?"
     },
     {
@@ -229,7 +229,7 @@
         2160,
         420
       ],
-      "id": "67255a0e-6109-47c3-92d3-46938d3655c9",
+      "id": "2ace6498-d57d-442b-b0bf-6d092aa4f348",
       "name": "Question meaning numbers (Ollama)",
       "retryOnFail": true,
       "maxTries": 2,
@@ -249,7 +249,7 @@
         2400,
         500
       ],
-      "id": "5c023664-42a0-43ec-9f7e-aaf8ea49ab73",
+      "id": "bd0084ad-03a1-4602-ae98-a1a25520c155",
       "name": "Read index"
     },
     {
@@ -262,7 +262,7 @@
         2640,
         500
       ],
-      "id": "b0f30441-7721-45b8-98b8-69f78050a0bb",
+      "id": "825131df-77c6-4e97-b335-107d6093eeca",
       "name": "Filter and find"
     },
     {
@@ -275,7 +275,7 @@
         2880,
         500
       ],
-      "id": "e31a7995-7b6f-4f00-ba1a-6987d6045a18",
+      "id": "79f788a7-ea5f-473e-94de-682708f25b0d",
       "name": "Build answer request"
     },
     {
@@ -289,7 +289,7 @@
           },
           "conditions": [
             {
-              "id": "f9cb5129-0d51-4ac3-b243-5898c9f5ae0b",
+              "id": "67481905-2bac-4fe9-aad3-74256da8ffd9",
               "leftValue": "={{ $json.config.answer_provider }}",
               "rightValue": "gemini",
               "operator": {
@@ -308,7 +308,7 @@
         3120,
         500
       ],
-      "id": "6c3123ee-7fef-4988-9bf4-40d77f99638d",
+      "id": "6bab8cba-2452-44a2-a7fc-578477ce95c2",
       "name": "Which AI answers?"
     },
     {
@@ -336,7 +336,7 @@
         3360,
         400
       ],
-      "id": "7a19e583-abc4-49cd-aba3-5a32d6c011a8",
+      "id": "cba60cef-d355-4b1a-9b56-ad551b077eac",
       "name": "Answer (Gemini)",
       "retryOnFail": true,
       "maxTries": 3,
@@ -368,7 +368,7 @@
         3360,
         600
       ],
-      "id": "b73b52d1-7581-4e61-a270-ca50afef04ba",
+      "id": "c882ba74-d1f3-48a0-8d7d-29501fc7772e",
       "name": "Answer (Groq)",
       "retryOnFail": true,
       "maxTries": 3,
@@ -385,7 +385,7 @@
         3600,
         500
       ],
-      "id": "8df57549-912e-49c9-8539-df4e64ace176",
+      "id": "3596f4f7-4f03-4e68-b724-fa04ce87b97b",
       "name": "Check answer"
     },
     {
@@ -611,7 +611,7 @@
         3840,
         300
       ],
-      "id": "92e34636-0d21-4bab-a36a-0f5bcc96bf11",
+      "id": "a7229c07-ceaa-43f3-b841-84e99f255ab2",
       "name": "Write log"
     }
   ],

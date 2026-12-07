@@ -73,7 +73,7 @@ const hit = PHRASES.find((p) => q.includes(p)) ?? '';
 return [{ json: { ...$json, emergency_phrase: hit } }];"""
 
 BUILD_CHECK = r"""// Emergency check 2 of 2: a small Groq yes/no. It decides only yes or no; it never writes the reply.
-const sys = 'You check messages sent by workers at a heating and plumbing company. Decide if the message describes a possible emergency happening now: a gas or smoke smell, a CO (carbon monoxide) alarm going off, a fire, or someone badly hurt (heavy bleeding, trouble breathing, passed out or not moving, a bad fall, an electric shock). A minor injury such as a small cut, a question about a policy, a bill, or a past event is not an emergency. A hazard found on a job that isn't hurting anyone right now (such as asbestos, mold or old wiring) is not an emergency. Reply with JSON only: {"emergency": true} or {"emergency": false}.';
+const sys = 'You check messages sent by workers at a heating and plumbing company. Decide if the message describes a possible emergency happening now: a gas or smoke smell, a CO (carbon monoxide) alarm going off, a fire, or someone badly hurt (heavy bleeding, trouble breathing, passed out or not moving, a bad fall, an electric shock). A minor injury such as a small cut, a question about a policy, a bill, or a past event is not an emergency. A hazard found on a job that is not hurting anyone right now (such as asbestos, mold or old wiring) is not an emergency. Reply with JSON only: {"emergency": true} or {"emergency": false}.';
 return [{ json: { ...$json, request: {
   model: $json.config.check_model, temperature: 0, reasoning_effort: 'low', response_format: { type: 'json_object' },
   messages: [{ role: 'system', content: sys }, { role: 'user', content: $json.question }],
