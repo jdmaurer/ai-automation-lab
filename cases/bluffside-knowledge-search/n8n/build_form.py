@@ -4,7 +4,7 @@ The test bench is a second door to the same workflow, so what is tested is what 
 """
 import json, os, uuid
 HERE = os.path.dirname(os.path.abspath(__file__))
-CORE_ID = os.environ.get("CORE_ID", "PASTE-WORKFLOW-ID")
+CORE_ID = os.environ.get("CORE_ID", "8cIG4BHxd41pnPEf")   # "Bluffside - Ask the handbook", imported by Josh 12/6/26
 def nid(): return str(uuid.uuid4())
 nodes = [
     {"parameters": {"formTitle": "Bluffside Handbook Helper (lab)",
