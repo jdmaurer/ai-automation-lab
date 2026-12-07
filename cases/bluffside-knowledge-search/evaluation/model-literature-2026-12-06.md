@@ -23,3 +23,11 @@ What this means for our model comparison (hypothesis to test, not a conclusion):
 - Expect gpt-5.4 nano and a Flash-Lite model to stay closest to the handbook, and gpt-oss-120b (Groq) to add more that isn't there. Our silent-handbook cases (U01, U04, N5) and the answer rubric are where that would show.
 - Candidates: Gemini Flash-Lite (free), Groq gpt-oss-120b (free, one run a day), OpenAI gpt-5.4 nano ($5 cap), a local model through Ollama (Qwen3 8B is the community pick; slow on the laptop). Possibly Claude Haiku 5.5 if the cap allows.
 - Public leaderboards test other people's documents and prompts. Our 60 cases are the test that counts for Bluffside.
+
+## Open-weight models (added 12/6/26, Josh's question)
+
+- gpt-oss-120b (our Groq model) is OpenAI's open-weight model; Groq hosts it.
+- Qwen3 8B: Vectara 4.8% (codingfleet.com); n8n community's local pick for JSON and document answers on consumer hardware. Chosen as the local candidate (Ollama on the laptop; expect slow answers without a strong graphics card).
+- Bigger open models with low rates (Gemma 4 26B A4B 5.2%, Llama 3.3 70B 4.1%, per vdf.ai) need a 24 GB+ graphics card: a client-server option, not a laptop one.
+
+Model comparison candidates: Gemini Flash-Lite (free, hosted), Groq gpt-oss-120b (open, hosted free), OpenAI gpt-5.4 nano ($5 cap), Qwen3 8B (open, local).
