@@ -25,7 +25,7 @@ Alone = Josh did it without step-by-step help. With help = done together with Cl
 | Recording a product demo from a shot list | With help | 2026-12-04 | DEMO-05 (Dec 1); DEMO-06 (Dec 4) |
 | Spotting what will mislead a viewer on screen | Alone | 2026-12-04 | week9-log Dec 1 evening (draft timestamp); Dec 4 (signature off camera, unclear margin note, unreadable sheet) |
 | Checking an AI provider's data terms for client use | With help | 2026-12-06 | runbook data line (Gemini, Groq); Dec 6 (Gemini free plan used only because the data is made up) |
-| Getting an outside AI to review work (laugh test, answer-key check) | With help | 2026-12-06 | week10-log Dec 6: Josh ran both in Gemini and ChatGPT with prompts Claude wrote |
+| Getting an outside AI to review work (laugh test, answer-key check) | Alone | 2026-12-06 | week10-log Dec 6: Josh decided to run both, ran them in Gemini and ChatGPT and sorted the findings; he asked Claude for the prompts and files, as he would on any job |
 | Choosing an AI service by limits, price and data terms, using published comparisons | With help | 2026-12-06 | decisions 18 and 20; evaluation/model-literature-2026-12-06.md |
 | Knowledge search: splitting a handbook into sections, meaning search vs keyword search | With help | 2026-12-06 | Bluffside loader and smoke checks; run 1 (39 of 41 right files) |
 | Keeping a private file away from the wrong people (filter before search, not instructions) | With help | 2026-12-06 | decisions 4 and 16; run 1 (managers-only file never reached staff) |
