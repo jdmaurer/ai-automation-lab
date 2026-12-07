@@ -149,7 +149,9 @@ let answer, outcome, used = [];
 if (parsed && typeof parsed.answer === 'string' && parsed.answer.trim()) {
   answer = parsed.answer.trim();
   outcome = OUTCOMES.includes(parsed.outcome) ? parsed.outcome : 'answered';
-  used = Array.isArray(parsed.files_used) ? parsed.files_used.map(String) : [];
+  // Gemini sometimes writes a label as "[HB-05]"; take off brackets and outside spaces so "[HB-05]" matches "HB-05" (run 1, 12/6/26).
+  // Spaces inside a label stay, in case a client's policy IDs have them ("HR 101").
+  used = Array.isArray(parsed.files_used) ? parsed.files_used.map((u) => String(u).replace(/[\[\]]/g, '').trim()) : [];
 } else {
   answer = "Sorry, I can't answer that right now. Please ask Dana Lindgren, Office Manager.";
   outcome = 'error';
