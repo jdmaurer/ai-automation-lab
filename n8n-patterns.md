@@ -294,3 +294,9 @@ JSON payload.
 - The test form only listens while the editor tab that started the run stays open. Open the form in a second tab.
 - Files copied to the laptop through Claude's device bridge came out with the two phone JPGs re-encoded (each about 6 KB bigger, new fingerprint). PDFs arrived byte-identical. For files whose fingerprint matters, send them as base64 text and decode on the laptop, then compare SHA-256.
 - n8n 2.0 only lets Read/Write Files from Disk use `~/.n8n-files` (C:\Users\joshu\.n8n-files) unless N8N_RESTRICT_FILE_ACCESS_TO says otherwise. The Week 9 test files live in `.n8n-files\kc-test`.
+
+
+## Local AI (Ollama) from n8n (2026-12-06)
+
+- Use http://127.0.0.1:11434, not http://localhost:11434. n8n tries localhost the IPv6 way first and Ollama only answers IPv4, so the HTTP Request fails with "The service refused the connection". A browser check of localhost can still pass, because the browser tries both.
+- Send many texts in one call (Ollama's /api/embed accepts a list). One call per item was ~6 seconds each on the laptop and one timed out; batches of 10 finished all 69 in about a minute. Give the call a long timeout (5 minutes).
