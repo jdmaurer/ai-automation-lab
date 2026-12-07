@@ -144,6 +144,14 @@ if (parsed && typeof parsed.answer === 'string' && parsed.answer.trim()) {
 const found = base.found.map((c) => c.file_key);
 const stray = used.filter((u) => !found.includes(u));
 if (stray.length) note += `Cited a file that wasn't found: ${stray.join(', ')}. `;
+// Every answer names its policy (a rule does this, not a hope): if the AI used a file but didn't name it,
+// add the name. First seen 12/6/26: a manager answer gave the pay range without "MG-01, version 1".
+const missing = used.filter((u) => found.includes(u)).map((u) => base.found.find((c) => c.file_key === u))
+  .filter((c) => !answer.includes(c.policy));
+if (outcome === 'answered' && missing.length) {
+  answer += ` (${missing.map((c) => `${c.policy}, version ${c.version}`).join('; ')})`;
+  note += 'Policy name added by the workflow. ';
+}
 const { found: _f, request: _r, config, ...rest } = base;
 return [{ json: { ...rest, emergency_by: '', outcome, answer, files_used: used.join(', '),
   model: r.model ?? config.answer_model, tokens: r.usage?.total_tokens ?? 0, note: note.trim(),

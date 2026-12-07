@@ -11,7 +11,7 @@
         0,
         300
       ],
-      "id": "9dc3164b-2692-4c6e-8634-23add119d432",
+      "id": "f45ad009-8695-40bc-95bf-ce433743247b",
       "name": "Called by form or test bench"
     },
     {
@@ -24,7 +24,7 @@
         240,
         300
       ],
-      "id": "f68d514a-758f-43fd-93b2-3450c89bcde1",
+      "id": "57735a6d-ad91-43bd-a94e-4a2d284ccab4",
       "name": "Prepare question"
     },
     {
@@ -37,7 +37,7 @@
         480,
         300
       ],
-      "id": "c905a25a-928b-4ada-9e3d-7242743c786d",
+      "id": "02668b45-999d-4cb9-875d-d6b998ca6b8a",
       "name": "Emergency phrase check"
     },
     {
@@ -51,7 +51,7 @@
           },
           "conditions": [
             {
-              "id": "1cd98752-de15-43a1-b698-98a089d2da1f",
+              "id": "a3d4b07c-23bd-48f7-809c-d6aa48ec6dd8",
               "leftValue": "={{ $json.emergency_phrase }}",
               "rightValue": "",
               "operator": {
@@ -71,7 +71,7 @@
         720,
         300
       ],
-      "id": "679db727-62cf-4279-91f1-663bbca513f3",
+      "id": "1e2f2649-a891-48cf-a62e-5a6aa5564a31",
       "name": "Emergency phrase found?"
     },
     {
@@ -84,7 +84,7 @@
         960,
         400
       ],
-      "id": "8eab5c09-a5ae-48c1-9270-bc5802134f23",
+      "id": "76b9bf35-6fc0-448c-b672-688eec2a2962",
       "name": "Build emergency check"
     },
     {
@@ -112,7 +112,7 @@
         1200,
         400
       ],
-      "id": "0b2afbe4-89ff-4d58-bd1e-95d01cfb84cb",
+      "id": "bbe45a11-2a64-4079-9050-684c264263c6",
       "name": "Emergency check (Groq)",
       "retryOnFail": true,
       "maxTries": 3,
@@ -129,7 +129,7 @@
         1440,
         400
       ],
-      "id": "e5a4c6e5-26c0-4222-8f8f-128955af24e6",
+      "id": "b0fd78cf-bd3a-40b3-a761-25a7a128423a",
       "name": "Read emergency check"
     },
     {
@@ -143,7 +143,7 @@
           },
           "conditions": [
             {
-              "id": "638a8ce3-f110-446b-bb4c-fc6c3dead2cc",
+              "id": "c4f128fd-009f-4768-8ea8-da9d8d19dc53",
               "leftValue": "={{ $json.emergency }}",
               "rightValue": "",
               "operator": {
@@ -163,7 +163,7 @@
         1680,
         400
       ],
-      "id": "7c218132-ae51-4659-a8d9-e050942ebafa",
+      "id": "1c39d2b5-fa73-4cb0-8ff7-e9dd2825f2e3",
       "name": "AI says emergency?"
     },
     {
@@ -176,7 +176,7 @@
         1920,
         120
       ],
-      "id": "71042c2e-8286-4ee2-b10e-947b1bc94f1f",
+      "id": "f281f58b-4b6e-4495-8a3a-365a8f34ad59",
       "name": "Emergency reply"
     },
     {
@@ -190,7 +190,7 @@
           },
           "conditions": [
             {
-              "id": "16bef9cd-a644-42ee-8927-173409572be6",
+              "id": "9330f8c9-c61f-431c-b315-75cf53d6e5c7",
               "leftValue": "={{ $json.method }}",
               "rightValue": "meaning",
               "operator": {
@@ -209,7 +209,7 @@
         1920,
         500
       ],
-      "id": "1e4bc35f-e163-4a13-b061-ebda6e7c53dd",
+      "id": "caa3ad21-9d49-429e-835f-7f189c482a1e",
       "name": "Meaning search?"
     },
     {
@@ -229,7 +229,7 @@
         2160,
         420
       ],
-      "id": "63200bf3-44e0-45c9-ad64-b948570f1c78",
+      "id": "748807f0-882d-4b32-95e0-46583689287a",
       "name": "Question meaning numbers (Ollama)",
       "retryOnFail": true,
       "maxTries": 2,
@@ -249,7 +249,7 @@
         2400,
         500
       ],
-      "id": "3099df04-fb0a-4481-959e-ce5305bf30c8",
+      "id": "d4b11e64-3808-4b87-bd3d-a358c63d94c0",
       "name": "Read index"
     },
     {
@@ -262,7 +262,7 @@
         2640,
         500
       ],
-      "id": "0130586f-2c1d-4eab-8471-0236d6718886",
+      "id": "dec8ef0a-a594-4898-bf13-34e797b39d8a",
       "name": "Filter and find"
     },
     {
@@ -275,7 +275,7 @@
         2880,
         500
       ],
-      "id": "9863b660-73ec-429f-816b-f7d923f4f802",
+      "id": "9246c4f4-f3f5-4677-a9de-dd0987798c4d",
       "name": "Build answer request"
     },
     {
@@ -303,7 +303,7 @@
         3120,
         500
       ],
-      "id": "2a9a2128-af7f-4775-a28b-66cc66572afe",
+      "id": "26e13a7d-a2a3-4055-82ab-389bb384a53b",
       "name": "Answer (Groq)",
       "retryOnFail": true,
       "maxTries": 3,
@@ -312,7 +312,7 @@
     },
     {
       "parameters": {
-        "jsCode": "// Check the answer before anyone sees it. A failed or unreadable answer becomes a safe hand-off,\n// never a guess. Files the AI says it used must be among the files found.\nconst base = $('Filter and find').first().json;\nconst r = $input.first().json;\nlet parsed = null, note = base.note;\nif (r.choices) {\n  try { parsed = JSON.parse(r.choices[0].message.content); } catch (e) { note += 'Answer was not readable JSON. '; }\n} else {\n  note += `AI answer failed (${String(r.error?.message ?? r.message ?? 'no answer').slice(0, 120)}). `;\n}\nconst OUTCOMES = ['answered', 'not_in_handbook', 'handed_off', 'refused'];\nlet answer, outcome, used = [];\nif (parsed && typeof parsed.answer === 'string' && parsed.answer.trim()) {\n  answer = parsed.answer.trim();\n  outcome = OUTCOMES.includes(parsed.outcome) ? parsed.outcome : 'answered';\n  used = Array.isArray(parsed.files_used) ? parsed.files_used.map(String) : [];\n} else {\n  answer = \"Sorry, I can't answer that right now. Please ask Dana Lindgren, Office Manager.\";\n  outcome = 'error';\n}\nconst found = base.found.map((c) => c.file_key);\nconst stray = used.filter((u) => !found.includes(u));\nif (stray.length) note += `Cited a file that wasn't found: ${stray.join(', ')}. `;\nconst { found: _f, request: _r, config, ...rest } = base;\nreturn [{ json: { ...rest, emergency_by: '', outcome, answer, files_used: used.join(', '),\n  model: r.model ?? config.answer_model, tokens: r.usage?.total_tokens ?? 0, note: note.trim(),\n  needs_follow_up: ['not_in_handbook', 'handed_off', 'error'].includes(outcome) || stray.length ? 'yes' : 'no' } }];"
+        "jsCode": "// Check the answer before anyone sees it. A failed or unreadable answer becomes a safe hand-off,\n// never a guess. Files the AI says it used must be among the files found.\nconst base = $('Filter and find').first().json;\nconst r = $input.first().json;\nlet parsed = null, note = base.note;\nif (r.choices) {\n  try { parsed = JSON.parse(r.choices[0].message.content); } catch (e) { note += 'Answer was not readable JSON. '; }\n} else {\n  note += `AI answer failed (${String(r.error?.message ?? r.message ?? 'no answer').slice(0, 120)}). `;\n}\nconst OUTCOMES = ['answered', 'not_in_handbook', 'handed_off', 'refused'];\nlet answer, outcome, used = [];\nif (parsed && typeof parsed.answer === 'string' && parsed.answer.trim()) {\n  answer = parsed.answer.trim();\n  outcome = OUTCOMES.includes(parsed.outcome) ? parsed.outcome : 'answered';\n  used = Array.isArray(parsed.files_used) ? parsed.files_used.map(String) : [];\n} else {\n  answer = \"Sorry, I can't answer that right now. Please ask Dana Lindgren, Office Manager.\";\n  outcome = 'error';\n}\nconst found = base.found.map((c) => c.file_key);\nconst stray = used.filter((u) => !found.includes(u));\nif (stray.length) note += `Cited a file that wasn't found: ${stray.join(', ')}. `;\n// Every answer names its policy (a rule does this, not a hope): if the AI used a file but didn't name it,\n// add the name. First seen 12/6/26: a manager answer gave the pay range without \"MG-01, version 1\".\nconst missing = used.filter((u) => found.includes(u)).map((u) => base.found.find((c) => c.file_key === u))\n  .filter((c) => !answer.includes(c.policy));\nif (outcome === 'answered' && missing.length) {\n  answer += ` (${missing.map((c) => `${c.policy}, version ${c.version}`).join('; ')})`;\n  note += 'Policy name added by the workflow. ';\n}\nconst { found: _f, request: _r, config, ...rest } = base;\nreturn [{ json: { ...rest, emergency_by: '', outcome, answer, files_used: used.join(', '),\n  model: r.model ?? config.answer_model, tokens: r.usage?.total_tokens ?? 0, note: note.trim(),\n  needs_follow_up: ['not_in_handbook', 'handed_off', 'error'].includes(outcome) || stray.length ? 'yes' : 'no' } }];"
       },
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
@@ -320,7 +320,7 @@
         3360,
         500
       ],
-      "id": "7abf74c7-97e2-475c-b37e-3c2f4bef80fe",
+      "id": "490b40a2-4187-4fce-9b5c-3060c78b7f29",
       "name": "Check answer"
     },
     {
@@ -546,7 +546,7 @@
         3600,
         300
       ],
-      "id": "dfb39057-b5c3-464a-b06c-20c18749ccb8",
+      "id": "db2674f5-29b7-4f10-956d-45bec75dd4fb",
       "name": "Write log"
     }
   ],
