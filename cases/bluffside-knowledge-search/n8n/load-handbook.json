@@ -6,7 +6,7 @@
       "type": "n8n-nodes-base.manualTrigger",
       "typeVersion": 1,
       "name": "Load handbook",
-      "id": "bdb08e2d-4333-446b-ab82-a8ed12ab974f",
+      "id": "52e69162-edfe-4bbd-b4d1-a2e3aba6ba43",
       "position": [
         0,
         300
@@ -23,7 +23,7 @@
       "type": "n8n-nodes-base.readWriteFile",
       "typeVersion": 1,
       "name": "Read handbook files",
-      "id": "72e9e4ba-7559-4138-bda3-34f146f02ed9",
+      "id": "6952caad-06b8-4ff0-b235-6ba9181d525d",
       "position": [
         220,
         300
@@ -36,7 +36,7 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "name": "Split into sections",
-      "id": "a9d3abb7-13db-407f-bfeb-756cefcdf36c",
+      "id": "71c2d98a-4a0c-49e7-8ff5-fb7cb9f85e00",
       "position": [
         440,
         300
@@ -45,7 +45,7 @@
     {
       "parameters": {
         "method": "POST",
-        "url": "http://localhost:11434/api/embed",
+        "url": "http://127.0.0.1:11434/api/embed",
         "sendBody": true,
         "specifyBody": "json",
         "jsonBody": "={{ JSON.stringify({ model: 'nomic-embed-text', input: 'search_document: ' + $json.text }) }}",
@@ -59,7 +59,7 @@
       "retryOnFail": true,
       "maxTries": 3,
       "waitBetweenTries": 2000,
-      "id": "ef381a85-4d4d-4288-95f6-50de0d04019d",
+      "id": "54d82813-6ac4-4af3-9e6c-7d62013e0f04",
       "position": [
         660,
         300
@@ -72,7 +72,7 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "name": "Build index",
-      "id": "ea972e4b-846a-495a-a872-beb7a8053e68",
+      "id": "842fe928-286d-47d7-9856-9e5403692b49",
       "position": [
         880,
         300
@@ -88,7 +88,7 @@
       "type": "n8n-nodes-base.readWriteFile",
       "typeVersion": 1,
       "name": "Save index file",
-      "id": "73604cb6-ed77-4dec-a5b0-9717691c70b6",
+      "id": "5ed24155-2b54-4074-b28c-06ea08c48a62",
       "position": [
         1100,
         300

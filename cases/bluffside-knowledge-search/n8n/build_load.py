@@ -4,12 +4,12 @@ Run it whenever the handbook changes. It reads the 12 handbook files, splits eac
 keeps each file's labels (policy, version, status, sensitivity) on every section, asks the local
 search model (Ollama, nomic-embed-text) for each section's meaning numbers, and saves everything
 to one file the Ask workflow reads: C:/Users/joshu/.n8n-files/bluffside/index.json.
-Nothing leaves the laptop: Ollama runs at http://localhost:11434.
+Nothing leaves the laptop: Ollama runs at http://127.0.0.1:11434.
 """
 import json, os, uuid
 HERE = os.path.dirname(os.path.abspath(__file__))
 DIR = "C:/Users/joshu/.n8n-files/bluffside"
-OLLAMA = "http://localhost:11434/api/embed"
+OLLAMA = "http://127.0.0.1:11434/api/embed"   # 127.0.0.1, not localhost: n8n tries localhost the newer (IPv6) way first, and Ollama only answers the older (IPv4) way
 EMBED_MODEL = "nomic-embed-text"
 def nid(): return str(uuid.uuid4())
 
