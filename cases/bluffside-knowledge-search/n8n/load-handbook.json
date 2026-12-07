@@ -6,7 +6,7 @@
       "type": "n8n-nodes-base.manualTrigger",
       "typeVersion": 1,
       "name": "Load handbook",
-      "id": "52e69162-edfe-4bbd-b4d1-a2e3aba6ba43",
+      "id": "1f9ea544-57f4-447b-81ed-f2b92c41bebb",
       "position": [
         0,
         300
@@ -23,7 +23,7 @@
       "type": "n8n-nodes-base.readWriteFile",
       "typeVersion": 1,
       "name": "Read handbook files",
-      "id": "6952caad-06b8-4ff0-b235-6ba9181d525d",
+      "id": "8ecc383e-b0ca-4cee-9f84-a50b4a665709",
       "position": [
         220,
         300
@@ -36,9 +36,22 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "name": "Split into sections",
-      "id": "71c2d98a-4a0c-49e7-8ff5-fb7cb9f85e00",
+      "id": "a887c3e2-e9a5-498a-9332-69d8746836d2",
       "position": [
         440,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Send sections to Ollama 10 at a time (one call per batch instead of 69 calls).\n// First run 12/6/26: one call per section took about 6 seconds each and one call timed out.\nconst sections = $input.all().map((i) => i.json);\nconst batches = [];\nfor (let i = 0; i < sections.length; i += 10) {\n  batches.push({ json: { first: i, input: sections.slice(i, i + 10).map((s) => 'search_document: ' + s.text) } });\n}\nreturn batches;"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "name": "Batches of 10",
+      "id": "d7e55816-9431-43b7-91c3-85025de4273d",
+      "position": [
+        660,
         300
       ]
     },
@@ -48,33 +61,33 @@
         "url": "http://127.0.0.1:11434/api/embed",
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={{ JSON.stringify({ model: 'nomic-embed-text', input: 'search_document: ' + $json.text }) }}",
+        "jsonBody": "={{ JSON.stringify({ model: 'nomic-embed-text', input: $json.input }) }}",
         "options": {
-          "timeout": 60000
+          "timeout": 300000
         }
       },
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "name": "Meaning numbers (Ollama)",
       "retryOnFail": true,
-      "maxTries": 3,
-      "waitBetweenTries": 2000,
-      "id": "54d82813-6ac4-4af3-9e6c-7d62013e0f04",
+      "maxTries": 2,
+      "waitBetweenTries": 5000,
+      "id": "ba6cff42-25df-4f38-82da-ebcb079ea66c",
       "position": [
-        660,
+        880,
         300
       ]
     },
     {
       "parameters": {
-        "jsCode": "// Put each section's meaning numbers (from Ollama) next to its text and labels, then save one index file.\nconst sections = $('Split into sections').all().map((i) => i.json);\nconst answers = $input.all().map((i) => i.json);\nif (answers.length !== sections.length) throw new Error(`Got ${answers.length} answers from Ollama for ${sections.length} sections`);\nconst chunks = sections.map((s, i) => {\n  const v = answers[i].embeddings?.[0];\n  if (!Array.isArray(v) || !v.length) throw new Error(`No meaning numbers for ${s.chunk_id}`);\n  return { ...s, vector: v };\n});\nconst index = {\n  built_at: new Date().toISOString(), embed_model: 'nomic-embed-text',\n  files: [...new Set(chunks.map((c) => c.file_key))].length, sections: chunks.length,\n  dimensions: chunks[0].vector.length, chunks,\n};\nconst bin = await this.helpers.prepareBinaryData(Buffer.from(JSON.stringify(index)), 'index.json', 'application/json');\nreturn [{ json: { files: index.files, sections: index.sections, dimensions: index.dimensions,\n  first_section: chunks[0].chunk_id, first_numbers: chunks[0].vector.slice(0, 5) }, binary: { data: bin } }];"
+        "jsCode": "// Put each section's meaning numbers (from Ollama) next to its text and labels, then save one index file.\nconst sections = $('Split into sections').all().map((i) => i.json);\nconst vectors = $input.all().flatMap((i) => i.json.embeddings ?? []);\nif (vectors.length !== sections.length) throw new Error(`Got ${vectors.length} sets of numbers from Ollama for ${sections.length} sections`);\nconst chunks = sections.map((s, i) => {\n  const v = vectors[i];\n  if (!Array.isArray(v) || !v.length) throw new Error(`No meaning numbers for ${s.chunk_id}`);\n  return { ...s, vector: v };\n});\nconst index = {\n  built_at: new Date().toISOString(), embed_model: 'nomic-embed-text',\n  files: [...new Set(chunks.map((c) => c.file_key))].length, sections: chunks.length,\n  dimensions: chunks[0].vector.length, chunks,\n};\nconst bin = await this.helpers.prepareBinaryData(Buffer.from(JSON.stringify(index)), 'index.json', 'application/json');\nreturn [{ json: { files: index.files, sections: index.sections, dimensions: index.dimensions,\n  first_section: chunks[0].chunk_id, first_numbers: chunks[0].vector.slice(0, 5) }, binary: { data: bin } }];"
       },
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "name": "Build index",
-      "id": "842fe928-286d-47d7-9856-9e5403692b49",
+      "id": "442a88fc-7c8f-4924-a33d-e6bf6602d90c",
       "position": [
-        880,
+        1100,
         300
       ]
     },
@@ -88,9 +101,9 @@
       "type": "n8n-nodes-base.readWriteFile",
       "typeVersion": 1,
       "name": "Save index file",
-      "id": "5ed24155-2b54-4074-b28c-06ea08c48a62",
+      "id": "ac6f23ef-88ee-40db-9027-24779f3c0f15",
       "position": [
-        1100,
+        1320,
         300
       ]
     }
@@ -119,6 +132,17 @@
       ]
     },
     "Split into sections": {
+      "main": [
+        [
+          {
+            "node": "Batches of 10",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Batches of 10": {
       "main": [
         [
           {

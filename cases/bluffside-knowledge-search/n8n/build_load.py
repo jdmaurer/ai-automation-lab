@@ -25,12 +25,21 @@ for (let i = 0; i < $input.all().length; i++) {
 const chunks = splitFiles(files);
 return chunks.map((c) => ({ json: c }));"""
 
+BATCH = r"""// Send sections to Ollama 10 at a time (one call per batch instead of 69 calls).
+// First run 12/6/26: one call per section took about 6 seconds each and one call timed out.
+const sections = $input.all().map((i) => i.json);
+const batches = [];
+for (let i = 0; i < sections.length; i += 10) {
+  batches.push({ json: { first: i, input: sections.slice(i, i + 10).map((s) => 'search_document: ' + s.text) } });
+}
+return batches;"""
+
 ATTACH = r"""// Put each section's meaning numbers (from Ollama) next to its text and labels, then save one index file.
 const sections = $('Split into sections').all().map((i) => i.json);
-const answers = $input.all().map((i) => i.json);
-if (answers.length !== sections.length) throw new Error(`Got ${answers.length} answers from Ollama for ${sections.length} sections`);
+const vectors = $input.all().flatMap((i) => i.json.embeddings ?? []);
+if (vectors.length !== sections.length) throw new Error(`Got ${vectors.length} sets of numbers from Ollama for ${sections.length} sections`);
 const chunks = sections.map((s, i) => {
-  const v = answers[i].embeddings?.[0];
+  const v = vectors[i];
   if (!Array.isArray(v) || !v.length) throw new Error(`No meaning numbers for ${s.chunk_id}`);
   return { ...s, vector: v };
 });
@@ -52,16 +61,17 @@ add({"parameters": {}, "type": "n8n-nodes-base.manualTrigger", "typeVersion": 1,
 add({"parameters": {"operation": "read", "fileSelector": DIR + "/handbook/*.md", "options": {"dataPropertyName": "data"}},
      "type": "n8n-nodes-base.readWriteFile", "typeVersion": 1, "name": "Read handbook files"}, [220, 300])
 add({"parameters": {"jsCode": SPLIT}, "type": "n8n-nodes-base.code", "typeVersion": 2, "name": "Split into sections"}, [440, 300])
+add({"parameters": {"jsCode": BATCH}, "type": "n8n-nodes-base.code", "typeVersion": 2, "name": "Batches of 10"}, [660, 300])
 add({"parameters": {"method": "POST", "url": OLLAMA, "sendBody": True, "specifyBody": "json",
-                    "jsonBody": "={{ JSON.stringify({ model: '" + EMBED_MODEL + "', input: 'search_document: ' + $json.text }) }}",
-                    "options": {"timeout": 60000}},
+                    "jsonBody": "={{ JSON.stringify({ model: '" + EMBED_MODEL + "', input: $json.input }) }}",
+                    "options": {"timeout": 300000}},
      "type": "n8n-nodes-base.httpRequest", "typeVersion": 4.2, "name": "Meaning numbers (Ollama)",
-     "retryOnFail": True, "maxTries": 3, "waitBetweenTries": 2000}, [660, 300])
-add({"parameters": {"jsCode": ATTACH}, "type": "n8n-nodes-base.code", "typeVersion": 2, "name": "Build index"}, [880, 300])
+     "retryOnFail": True, "maxTries": 2, "waitBetweenTries": 5000}, [880, 300])
+add({"parameters": {"jsCode": ATTACH}, "type": "n8n-nodes-base.code", "typeVersion": 2, "name": "Build index"}, [1100, 300])
 add({"parameters": {"operation": "write", "fileName": DIR + "/index.json", "dataPropertyName": "data", "options": {}},
-     "type": "n8n-nodes-base.readWriteFile", "typeVersion": 1, "name": "Save index file"}, [1100, 300])
+     "type": "n8n-nodes-base.readWriteFile", "typeVersion": 1, "name": "Save index file"}, [1320, 300])
 for a, b in [("Load handbook", "Read handbook files"), ("Read handbook files", "Split into sections"),
-             ("Split into sections", "Meaning numbers (Ollama)"), ("Meaning numbers (Ollama)", "Build index"),
+             ("Split into sections", "Batches of 10"), ("Batches of 10", "Meaning numbers (Ollama)"), ("Meaning numbers (Ollama)", "Build index"),
              ("Build index", "Save index file")]:
     link(a, b)
 conns = {}
