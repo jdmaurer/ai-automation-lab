@@ -389,3 +389,8 @@ Josh explicitly wants browser-connected guidance to prevent bad navigation direc
 
 - Every prompt, command, path or value Josh will paste goes in a real copy box (a code block with no language tag), so he can click the copy button. Never as plain text in a sentence or paragraph. Applies to prompts for other AIs too.
 - Files Josh needs for a step are sent again right at that step, with names that say what they're for, even if sent earlier. He shouldn't have to scroll back and risk picking an older version. When a file changes, send the new version under a new name.
+
+### Added 2026-12-07 (closeout format, Josh)
+
+- At closeout Josh only does two things: run the git pull and copy the next kickoff prompt. The closeout reply is just: one line saying it's done, the git pull copy box, the kickoff copy box. No summaries or lists to read.
+- Anything that needs Josh's answer (lines Claude is unsure of, open questions) goes inside the next kickoff prompt as the first item of Block 0, so the next chat asks them one at a time. Never leave questions at the end of a closeout reply.
