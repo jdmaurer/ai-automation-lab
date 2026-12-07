@@ -6,7 +6,7 @@
       "type": "n8n-nodes-base.manualTrigger",
       "typeVersion": 1,
       "name": "Load handbook",
-      "id": "1f9ea544-57f4-447b-81ed-f2b92c41bebb",
+      "id": "045b850e-9c8c-432f-8597-fd0a31a17114",
       "position": [
         0,
         300
@@ -23,7 +23,7 @@
       "type": "n8n-nodes-base.readWriteFile",
       "typeVersion": 1,
       "name": "Read handbook files",
-      "id": "8ecc383e-b0ca-4cee-9f84-a50b4a665709",
+      "id": "b457c4ce-acfb-4636-b380-cef17638aaa1",
       "position": [
         220,
         300
@@ -31,12 +31,12 @@
     },
     {
       "parameters": {
-        "jsCode": "// Split each handbook file into sections, and keep the file's labels (policy, version, status, sensitivity) on every section.\n// Labels let plain rules remove files before any search: replaced versions, and managers-only files when staff ask.\n// Shared by the n8n \"Split into sections\" block (pasted in by build_load.py) and the offline check below.\nfunction splitFiles(files) {   // files: [{ name, text }]\n  const parsed = files.map(({ name, text }) => {\n    const lines = text.replace(/\\r/g, '').split('\\n');\n    const cell = (label) => {\n      const row = lines.find((l) => l.startsWith(`| ${label} |`));\n      return row ? row.split('|')[2].trim() : '';\n    };\n    const title = (lines.find((l) => l.startsWith('# ')) || '# ').slice(2).replace(/^Bluffside Heating & Plumbing \u2014 /, '').trim();\n    const sections = [];\n    let heading = 'Intro', body = [];\n    const flush = () => {\n      const t = body.join('\\n').trim();\n      if (t) sections.push({ heading, body: t });\n    };\n    let afterTable = false;\n    for (const l of lines) {\n      if (l.startsWith('# ') || l.startsWith('|')) { if (l.startsWith('|')) afterTable = true; continue; }\n      if (!afterTable) continue;\n      if (/^Synthetic example for a fictitious company/.test(l)) continue;\n      if (l.startsWith('## ')) { flush(); heading = l.slice(3).trim(); body = []; continue; }\n      body.push(l);\n    }\n    flush();\n    return { name, title, policy: cell('Policy ID'), version: cell('Version'), owner: cell('Owner'),\n             status: /^REPLACED/i.test(cell('Status')) ? 'replaced' : 'current',\n             status_text: cell('Status'), effective: cell('Effective date'),\n             sensitivity: /managers only/i.test(cell('Sensitivity')) ? 'managers' : 'staff', sections };\n  });\n  const count = {};\n  parsed.forEach((f) => { count[f.policy] = (count[f.policy] || 0) + 1; });\n  const chunks = [];\n  for (const f of parsed) {\n    const file_key = count[f.policy] > 1 ? `${f.policy}v${f.version}` : f.policy;   // HB-03v1, HB-03v2, HB-01 ...\n    f.sections.forEach((s, i) => chunks.push({\n      chunk_id: `${file_key}-${i + 1}`, file_key, file_name: f.name, policy: f.policy, version: f.version,\n      title: f.title, heading: s.heading, status: f.status, status_text: f.status_text, effective: f.effective,\n      sensitivity: f.sensitivity, owner: f.owner,\n      text: `${f.title} (${f.policy}, version ${f.version}). ${s.heading}: ${s.body}`,\n    }));\n  }\n  return chunks;\n}\n\n// n8n: each input item is one handbook file (binary \"data\").\nconst files = [];\nfor (let i = 0; i < $input.all().length; i++) {\n  const item = $input.all()[i];\n  const buf = await this.helpers.getBinaryDataBuffer(i, 'data');\n  files.push({ name: item.binary.data.fileName, text: buf.toString('utf8') });\n}\nconst chunks = splitFiles(files);\nreturn chunks.map((c) => ({ json: c }));"
+        "jsCode": "// Split each handbook file into sections, and keep the file's labels (policy, version, status, sensitivity) on every section.\n// Labels let plain rules remove files before any search: replaced versions, and managers-only files when staff ask.\n// Shared by the n8n \"Split into sections\" block (pasted in by build_load.py) and the offline check below.\nfunction splitFiles(files) {   // files: [{ name, text }]\n  const parsed = files.map(({ name, text }) => {\n    const lines = text.replace(/\\r/g, '').split('\\n');\n    const cell = (label) => {\n      const row = lines.find((l) => l.startsWith(`| ${label} |`));\n      return row ? row.split('|')[2].trim() : '';\n    };\n    const title = (lines.find((l) => l.startsWith('# ')) || '# ').slice(2).replace(/^Bluffside Heating & Plumbing \u2014 /, '').trim();\n    const sections = [];\n    let heading = 'Intro', body = [];\n    const flush = () => {\n      const t = body.join('\\n').trim();\n      if (t) sections.push({ heading, body: t });\n    };\n    // Skip the title and the label table at the top; keep tables in the body (vacation amounts, pay ranges).\n    // First version skipped every table line, so HB-01's vacation table and MG-01's pay ranges were lost\n    // (found by the lock smoke check, 12/6/26).\n    let phase = 'title';\n    for (const l of lines) {\n      if (phase === 'title') { if (l.startsWith('|')) phase = 'labels'; continue; }\n      if (phase === 'labels') { if (l.startsWith('|')) continue; phase = 'body'; }\n      if (/^\\|[\\s|:-]+\\|$/.test(l.trim())) continue;   // table divider line\n      if (l.startsWith('# ')) continue;\n      if (/^Synthetic example for a fictitious company/.test(l)) continue;\n      if (l.startsWith('## ')) { flush(); heading = l.slice(3).trim(); body = []; continue; }\n      body.push(l);\n    }\n    flush();\n    return { name, title, policy: cell('Policy ID'), version: cell('Version'), owner: cell('Owner'),\n             status: /^REPLACED/i.test(cell('Status')) ? 'replaced' : 'current',\n             status_text: cell('Status'), effective: cell('Effective date'),\n             sensitivity: /managers only/i.test(cell('Sensitivity')) ? 'managers' : 'staff', sections };\n  });\n  const count = {};\n  parsed.forEach((f) => { count[f.policy] = (count[f.policy] || 0) + 1; });\n  const chunks = [];\n  for (const f of parsed) {\n    const file_key = count[f.policy] > 1 ? `${f.policy}v${f.version}` : f.policy;   // HB-03v1, HB-03v2, HB-01 ...\n    f.sections.forEach((s, i) => chunks.push({\n      chunk_id: `${file_key}-${i + 1}`, file_key, file_name: f.name, policy: f.policy, version: f.version,\n      title: f.title, heading: s.heading, status: f.status, status_text: f.status_text, effective: f.effective,\n      sensitivity: f.sensitivity, owner: f.owner,\n      text: `${f.title} (${f.policy}, version ${f.version}). ${s.heading}: ${s.body}`,\n    }));\n  }\n  return chunks;\n}\n\n// n8n: each input item is one handbook file (binary \"data\").\nconst files = [];\nfor (let i = 0; i < $input.all().length; i++) {\n  const item = $input.all()[i];\n  const buf = await this.helpers.getBinaryDataBuffer(i, 'data');\n  files.push({ name: item.binary.data.fileName, text: buf.toString('utf8') });\n}\nconst chunks = splitFiles(files);\nreturn chunks.map((c) => ({ json: c }));"
       },
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "name": "Split into sections",
-      "id": "a887c3e2-e9a5-498a-9332-69d8746836d2",
+      "id": "a5fccbad-b9c7-4e72-869b-c8b99917a9da",
       "position": [
         440,
         300
@@ -49,7 +49,7 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "name": "Batches of 10",
-      "id": "d7e55816-9431-43b7-91c3-85025de4273d",
+      "id": "4229bf0f-2a09-43de-8222-f8309f1135c2",
       "position": [
         660,
         300
@@ -72,7 +72,7 @@
       "retryOnFail": true,
       "maxTries": 2,
       "waitBetweenTries": 5000,
-      "id": "ba6cff42-25df-4f38-82da-ebcb079ea66c",
+      "id": "3cc7cb3f-e5cf-451f-890b-dd87b845dbc8",
       "position": [
         880,
         300
@@ -85,7 +85,7 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "name": "Build index",
-      "id": "442a88fc-7c8f-4924-a33d-e6bf6602d90c",
+      "id": "36d835e8-29b8-4af9-be94-5f22c5509f6f",
       "position": [
         1100,
         300
@@ -101,7 +101,7 @@
       "type": "n8n-nodes-base.readWriteFile",
       "typeVersion": 1,
       "name": "Save index file",
-      "id": "ac6f23ef-88ee-40db-9027-24779f3c0f15",
+      "id": "def8a230-3634-4efc-80e1-0c97d0b4e157",
       "position": [
         1320,
         300

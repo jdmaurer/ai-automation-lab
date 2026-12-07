@@ -5,3 +5,4 @@
 - Who approves what (office manager vs service manager vs dispatch), backup contacts when the office manager is out, and where each form lives are client decisions for discovery; this handbook routes almost everything to the office manager.
 - No transition rule between policy versions (an expense from before a new version's effective date).
 - The handbook can't see anyone's own records (balances, approvals, schedules).
+- Who is asking is self-declared in this lab: anyone can choose Manager on the form. A real deployment takes the role from the person's sign-in (for example their Microsoft or Google work account) and never from a dropdown or from the question.

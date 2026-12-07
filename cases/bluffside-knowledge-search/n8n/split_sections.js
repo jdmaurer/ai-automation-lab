@@ -15,10 +15,15 @@ function splitFiles(files) {   // files: [{ name, text }]
       const t = body.join('\n').trim();
       if (t) sections.push({ heading, body: t });
     };
-    let afterTable = false;
+    // Skip the title and the label table at the top; keep tables in the body (vacation amounts, pay ranges).
+    // First version skipped every table line, so HB-01's vacation table and MG-01's pay ranges were lost
+    // (found by the lock smoke check, 12/6/26).
+    let phase = 'title';
     for (const l of lines) {
-      if (l.startsWith('# ') || l.startsWith('|')) { if (l.startsWith('|')) afterTable = true; continue; }
-      if (!afterTable) continue;
+      if (phase === 'title') { if (l.startsWith('|')) phase = 'labels'; continue; }
+      if (phase === 'labels') { if (l.startsWith('|')) continue; phase = 'body'; }
+      if (/^\|[\s|:-]+\|$/.test(l.trim())) continue;   // table divider line
+      if (l.startsWith('# ')) continue;
       if (/^Synthetic example for a fictitious company/.test(l)) continue;
       if (l.startsWith('## ')) { flush(); heading = l.slice(3).trim(); body = []; continue; }
       body.push(l);
