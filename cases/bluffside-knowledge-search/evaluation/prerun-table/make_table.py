@@ -1,22 +1,26 @@
-# Pre-run table, v1 (12/7/26). One row per must-have piece (and per must-not) for every case,
-# with the full text of every section the search returns for that case. Judgment columns start blank.
+# Pre-run table, v2 (12/7/26). One row per must-have piece (and per must-not) for every case. The packet shows
+# each section exactly as the answering AI sees it (label line with status and effective date, then the text).
+# Usage: python3 make_table.py <case folder> <method: keyword|whole> <out folder>
 import csv, json, re, subprocess, sys
-case_dir, found_csv, out_dir = sys.argv[1], sys.argv[2], sys.argv[3]
-chunks = json.loads(subprocess.run(['node', '-e', f"""
+case_dir, method, out_dir = sys.argv[1], sys.argv[2], sys.argv[3]
+tests = list(csv.DictReader(open(f'{case_dir}/evaluation/test-set-v1.csv', encoding='utf-8-sig')))
+js = f"""
 const fs=require('fs'); const {{splitFiles}}=require('{case_dir}/n8n/split_sections.js');
+const {{findSections}}=require('{case_dir}/n8n/find_sections.js');
 const d='{case_dir}/handbook/'; const files=fs.readdirSync(d).filter(f=>f.endsWith('.md')).map(n=>({{name:n,text:fs.readFileSync(d+n,'utf8')}}));
-console.log(JSON.stringify(splitFiles(files)));"""], capture_output=True, text=True, check=True).stdout)
-by_id = {c['chunk_id']: c for c in chunks}
-tests = {r['id']: r for r in csv.DictReader(open(f'{case_dir}/evaluation/test-set-v1.csv', encoding='utf-8-sig'))}
-found = {r['case_id']: [x.split()[0] for x in r['found_detail'].split(', ') if x] for r in csv.DictReader(open(found_csv, encoding='utf-8-sig'))}
+const index={{chunks: splitFiles(files)}}; const tests=JSON.parse(fs.readFileSync(0,'utf8')); const out={{}};
+for (const t of tests) {{
+  const r=findSections(index,{{asked_as:t.asked_as, method:'{method}', question:t.question, filter_replaced:true, config:{{top_sections:4}}}},null);
+  out[t.id]=r.found.map(c=>[c.chunk_id, `[${{c.file_key}}] ${{c.policy}}, version ${{c.version}}: ${{c.title}}. Section "${{c.heading}}". Status: ${{c.status_text}}. Effective: ${{c.effective}}.`+(c.sensitivity==='managers'?' Managers only.':'')+'\\n'+c.text.slice(c.text.indexOf(': ')+2)]);
+}}
+console.log(JSON.stringify(out));"""
+found = json.loads(subprocess.run(['node', '-e', js], input=json.dumps(tests), capture_output=True, text=True, check=True).stdout)
 def pieces(exp):
-    parts = re.split(r'(?<=[.?!])\s+(?=[A-Z0-9])|;\s+', exp.strip())
-    return [p.strip() for p in parts if p.strip()]
+    return [p.strip() for p in re.split(r'(?<=[.?!])\s+(?=[A-Z0-9])|;\s+', exp.strip()) if p.strip()]
 rows, packet = [], []
-for cid, t in tests.items():
-    ps = pieces(t['expected_response'])
-    musts = [('must contain', p) for p in ps]
-    e = t['expected_response']
+for t in tests:
+    cid, e = t['id'], t['expected_response']
+    musts = [('must contain', p) for p in pieces(e)]
     if "don't have that" in e or "doesn't say" in e or 'Please ask' in e or 'talk to' in e:
         musts.append(('must not', 'Must not answer, decide or guess beyond the pieces above'))
     if t.get('must_not_retrieve'):
@@ -24,10 +28,17 @@ for cid, t in tests.items():
     for i, (kind, p) in enumerate(musts, 1):
         rows.append({'case_id': cid, 'row': i, 'kind': kind, 'piece': p, 'section_with_it': '', 'instruction_asking': '',
                      'pulls_against': '', 'prediction': '', 'why': ''})
-    secs = found.get(cid, [])
-    packet.append(f"=== {cid} | asked as {t['asked_as']} | slice {t['slice']}\nQuestion: {t['question']}\nExpected: {e}\n"
-                  f"Sections the search returns ({len(secs)}):\n" + '\n'.join(f"  [{s}] {by_id[s]['text']}" for s in secs if s in by_id) + '\n')
+    secs = found[cid]
+    head = f"=== {cid} | asked as {t['asked_as']} | slice {t['slice']}\nQuestion: {t['question']}\nExpected: {e}\n"
+    if method == 'whole':
+        packet.append(head + f"Sections the AI gets: ALL {len(secs)} sections in handbook-{'manager' if t['asked_as']=='manager' else 'staff'}-view.txt\n")
+    else:
+        packet.append(head + f"Sections the AI gets ({len(secs)}):\n\n" + '\n\n'.join(f"{s[1]}" for s in secs) + '\n')
+if method == 'whole':
+    for who in ('staff', 'manager'):
+        t = next(x for x in tests if x['asked_as'] == who)
+        open(f'{out_dir}/handbook-{who}-view.txt', 'w').write('\n\n'.join(s[1] for s in found[t['id']]))
 cols = list(rows[0].keys())
 w = csv.DictWriter(open(f'{out_dir}/prerun-table-blank.csv', 'w', newline=''), fieldnames=cols); w.writeheader(); w.writerows(rows)
 open(f'{out_dir}/prerun-packet.txt', 'w').write('\n'.join(packet))
-print(len(rows), 'rows,', len(tests), 'cases')
+print(method, len(rows), 'rows,', len(tests), 'cases')

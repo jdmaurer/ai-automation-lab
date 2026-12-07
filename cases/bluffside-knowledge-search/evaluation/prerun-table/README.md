@@ -6,3 +6,9 @@ Proof on run 1 (filled blind, then compared with the 14 real fails): caught 11 o
 
 Files: make_table.py (builds the blank table and the packet), check_table.py, how-the-assistant-works.md (pipeline facts given to the checker), prerun-table-filled.csv (the run 1 proof).
 Run: python3 make_table.py <case folder> <results csv with found_detail> <out folder>
+
+## Instructions v4 tables (12/7/26, before the targeted run)
+Packet v2 shows each section exactly as the AI sees it (label line with status and effective date); the checkers got only the prompt text of instructions-v4, not its change notes. Meaning search got no table of its own: its misses are what run 2 measures, and the sections it can return are covered by the whole-handbook table.
+- v4-keyword-table.csv: miss A9, H5, K03 (search didn't return the section: what the comparison measures, no fix). Unsure: A3, E2, E5, H3, H9, L01, N2, N6, U01, U04, U05.
+- v4-whole-table.csv: no misses. Unsure: H3, H5, H9, K06, N4, N6, U01, U02, U04.
+- Claude's own read alongside (the personal-records pattern the first checker missed): nothing new. No unsure item is a "we never told the AI" gap; each is covered by an instruction and left for the test to show.
