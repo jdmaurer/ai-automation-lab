@@ -40,7 +40,7 @@ const run = async (name, input, refs = {}, ctx = {}) => {
     console.log(method, who, '->', f.found.length, 'sections; files:', f.files_found.slice(0, 60), '| removed:', f.removed || 'nothing');
     if (method === 'keyword') {
       const req = await run('Build answer request', f);
-      console.log('request user msg starts:', JSON.stringify(req.request.messages[1].content.slice(0, 230)));
+      console.log('request user msg starts:', JSON.stringify((req.request.messages ? req.request.messages[1].content : req.request.contents[0].parts[0].text).slice(0, 120)));
       const good = await run('Check answer', { choices: [{ message: { content: '{"answer":"Pay is reviewed every March. HB-07, version 1.","files_used":["HB-07"],"outcome":"answered"}' } }], model: 'openai/gpt-oss-120b', usage: { total_tokens: 900 } }, { 'Filter and find': f });
       const stray = await run('Check answer', { choices: [{ message: { content: '{"answer":"x","files_used":["MG-01"],"outcome":"answered"}' } }] }, { 'Filter and find': f });
       const broken = await run('Check answer', { error: { message: 'timeout' } }, { 'Filter and find': f });

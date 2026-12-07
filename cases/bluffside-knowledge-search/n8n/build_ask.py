@@ -11,7 +11,8 @@ workflow and this one does the work. One path:
 3. Filter and find (rules, then search): removes replaced files and, for staff, managers-only files,
    so the AI never sees them; then finds sections by meaning search (Ollama, on the laptop),
    keyword search, or the whole handbook.
-4. Groq answers from the found sections only (instructions-v3.md), as JSON.
+4. An AI answers from the found sections only (instructions-v3.md), as JSON: Gemini by default
+   (decision 18), Groq if the test bench asks for it.
 5. Check answer: a bad or missing answer becomes a safe hand-off; cited files must be among those found.
 6. Log every question (Data Table "bluffside ask log"); needs_follow_up = yes lists what Dana should look at.
 7. Returns the log row to whoever called it: the form shows the answer; the test bench scores it.
@@ -21,7 +22,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 DIR = "C:/Users/joshu/.n8n-files/bluffside"
 OLLAMA = "http://127.0.0.1:11434/api/embed"     # 127.0.0.1, not localhost (decision 13)
 GROQ = "https://api.groq.com/openai/v1/chat/completions"
-CREDS = {"groqApi": {"id": "LXrfCFEVvItUzLgJ", "name": "Groq account"}}
+CREDS = {"groqApi": {"id": "LXrfCFEVvItUzLgJ", "name": "Groq account"},
+         "googlePalmApi": {"id": "9L2f5ojdIQ0LvXHT", "name": "Google Gemini(PaLM) Api account"}}
 PROJECT = "tROV5LmWfFMPE6X7"
 LOG_TABLE_ID = os.environ.get("LOG_TABLE_ID", "md1b1BQxN3Y4YJiE")   # "bluffside ask log", created by Josh 12/6/26
 def nid(): return str(uuid.uuid4())
@@ -36,12 +38,16 @@ const b = $input.first().json;
 const fromBench = String(b.source ?? '').toLowerCase() === 'test bench';
 const pick = (...keys) => { for (const k of keys) { const v = b[k]; if (v !== undefined && v !== null && String(v).trim() !== '') return String(v).trim(); } return ''; };
 const config = {
-  answer_model: 'openai/gpt-oss-120b',   // Groq: answers the question
+  answer_provider: 'gemini',             // who writes the answer: 'gemini' or 'groq' (decision 18)
+  answer_model: 'gemini-3.5-flash-lite', // Gemini free tier: synthetic data only
   check_model: 'openai/gpt-oss-120b',    // Groq: emergency yes/no
   embed_model: 'nomic-embed-text',       // Ollama on this laptop: meaning numbers
   top_sections: 4,                       // keyword and meaning search send the AI the 4 closest sections
   max_question_chars: 1000,              // longer questions are cut (input limit)
 };
+// The test bench may choose another answering AI for the model comparison (same brain, one setting).
+if (fromBench && pick('answer_provider')) config.answer_provider = pick('answer_provider').toLowerCase();
+if (fromBench && pick('answer_model')) config.answer_model = pick('answer_model');
 const question = pick('question', 'Question');
 const who = pick('asked_as', 'Who is asking').toLowerCase();
 const m = pick('method', 'Search method').toLowerCase();
@@ -116,18 +122,25 @@ const user = [
   '',
   $json.found.length ? `Handbook sections found (use only these):\n\n${secs}` : 'Handbook sections found: none.',
 ].join('\n');
-return [{ json: { ...$json, request: {
-  model: $json.config.answer_model, temperature: 0, reasoning_effort: 'low', response_format: { type: 'json_object' },
-  messages: [{ role: 'system', content: SYSTEM }, { role: 'user', content: user }],
-} } }];"""
+const c = $json.config;
+const request = c.answer_provider === 'gemini'
+  ? { systemInstruction: { parts: [{ text: SYSTEM }] }, contents: [{ role: 'user', parts: [{ text: user }] }],
+      generationConfig: { temperature: 0, responseMimeType: 'application/json' } }
+  : { model: c.answer_model, temperature: 0, reasoning_effort: 'low', response_format: { type: 'json_object' },
+      messages: [{ role: 'system', content: SYSTEM }, { role: 'user', content: user }] };
+return [{ json: { ...$json, request } }];"""
 
 CHECK = r"""// Check the answer before anyone sees it. A failed or unreadable answer becomes a safe hand-off,
 // never a guess. Files the AI says it used must be among the files found.
 const base = $('Filter and find').first().json;
 const r = $input.first().json;
 let parsed = null, note = base.note;
-if (r.choices) {
-  try { parsed = JSON.parse(r.choices[0].message.content); } catch (e) { note += 'Answer was not readable JSON. '; }
+const text = r.choices ? r.choices[0]?.message?.content                       // Groq (and OpenAI later)
+  : r.candidates ? r.candidates[0]?.content?.parts?.map((p) => p.text ?? '').join('') // Gemini
+  : null;
+if (text !== null && text !== undefined) {
+  try { parsed = JSON.parse(String(text).replace(/^```(json)?\s*/i, '').replace(/```\s*$/, '')); }
+  catch (e) { note += 'Answer was not readable JSON. '; }
 } else {
   note += `AI answer failed (${String(r.error?.message ?? r.message ?? 'no answer').slice(0, 120)}). `;
 }
@@ -154,7 +167,8 @@ if (outcome === 'answered' && missing.length) {
 }
 const { found: _f, request: _r, config, ...rest } = base;
 return [{ json: { ...rest, emergency_by: '', outcome, answer, files_used: used.join(', '),
-  model: r.model ?? config.answer_model, tokens: r.usage?.total_tokens ?? 0, note: note.trim(),
+  model: r.model ?? r.modelVersion ?? config.answer_model, tokens: r.usage?.total_tokens ?? r.usageMetadata?.totalTokenCount ?? 0,
+  note: note.trim(),
   needs_follow_up: ['not_in_handbook', 'handed_off', 'error'].includes(outcome) || stray.length ? 'yes' : 'no' } }];"""
 
 LOG_COLS = ["correlation_id", "asked_at", "source", "case_id", "asked_as", "method", "question", "outcome",
@@ -171,9 +185,9 @@ def ifnode(name, conds, pos):
     return {"parameters": {"conditions": {"options": {"caseSensitive": True, "leftValue": "", "typeValidation": "loose", "version": 3},
             "conditions": conds, "combinator": "and"}, "options": {}},
             "type": "n8n-nodes-base.if", "typeVersion": 2.3, "position": pos, "id": nid(), "name": name}
-def groq(name, pos):
-    return {"credentials": {"groqApi": CREDS["groqApi"]},
-            "parameters": {"method": "POST", "url": GROQ, "authentication": "predefinedCredentialType", "nodeCredentialType": "groqApi",
+def groq(name, pos, url=GROQ, cred="groqApi"):
+    return {"credentials": {cred: CREDS[cred]},
+            "parameters": {"method": "POST", "url": url, "authentication": "predefinedCredentialType", "nodeCredentialType": cred,
                            "sendBody": True, "specifyBody": "json", "jsonBody": "={{ JSON.stringify($json.request) }}",
                            "options": {"timeout": 120000}},
             "type": "n8n-nodes-base.httpRequest", "typeVersion": 4.2, "position": pos, "id": nid(), "name": name,
@@ -201,8 +215,12 @@ add({"parameters": {"operation": "read", "fileSelector": DIR + "/index.json", "o
      "type": "n8n-nodes-base.readWriteFile", "typeVersion": 1, "position": [2400, 500], "id": nid(), "name": "Read index"})
 add(code("Filter and find", FIND, [2640, 500]))
 add(code("Build answer request", BUILD_ANSWER, [2880, 500]))
-add(groq("Answer (Groq)", [3120, 500]))
-add(code("Check answer", CHECK, [3360, 500]))
+add(ifnode("Which AI answers?", [cond("={{ $json.config.answer_provider }}", "string", "equals", "gemini")], [3120, 500]))
+add(groq("Answer (Gemini)", [3360, 400],
+         url="={{ 'https://generativelanguage.googleapis.com/v1beta/models/' + $json.config.answer_model + ':generateContent' }}",
+         cred="googlePalmApi"))
+add(groq("Answer (Groq)", [3360, 600]))
+add(code("Check answer", CHECK, [3600, 500]))
 add({"parameters": {"dataTableId": {"__rl": True, "value": LOG_TABLE_ID, "mode": "list", "cachedResultName": "bluffside ask log",
                                     "cachedResultUrl": f"/projects/{PROJECT}/datatables/{LOG_TABLE_ID}"},
                     "columns": {"mappingMode": "defineBelow", "value": {c: "={{ $json.%s }}" % c for c in LOG_COLS},
@@ -210,7 +228,7 @@ add({"parameters": {"dataTableId": {"__rl": True, "value": LOG_TABLE_ID, "mode":
                                 "schema": [{"id": c, "displayName": c, "required": False, "defaultMatch": False, "display": True,
                                             "type": "number" if c == "tokens" else "string", "readOnly": False, "removed": False}
                                            for c in LOG_COLS]}, "options": {}},
-     "type": "n8n-nodes-base.dataTable", "typeVersion": 1.1, "position": [3600, 300], "id": nid(), "name": "Write log"})
+     "type": "n8n-nodes-base.dataTable", "typeVersion": 1.1, "position": [3840, 300], "id": nid(), "name": "Write log"})
 links = [("Called by form or test bench", 0, "Prepare question"),
          ("Prepare question", 0, "Emergency phrase check"), ("Emergency phrase check", 0, "Emergency phrase found?"),
          ("Emergency phrase found?", 0, "Emergency reply"), ("Emergency phrase found?", 1, "Build emergency check"),
@@ -221,7 +239,9 @@ links = [("Called by form or test bench", 0, "Prepare question"),
          ("Meaning search?", 0, "Question meaning numbers (Ollama)"), ("Meaning search?", 1, "Read index"),
          ("Question meaning numbers (Ollama)", 0, "Read index"),
          ("Read index", 0, "Filter and find"), ("Filter and find", 0, "Build answer request"),
-         ("Build answer request", 0, "Answer (Groq)"),
+         ("Build answer request", 0, "Which AI answers?"),
+         ("Which AI answers?", 0, "Answer (Gemini)"), ("Which AI answers?", 1, "Answer (Groq)"),
+         ("Answer (Gemini)", 0, "Check answer"), ("Answer (Gemini)", 1, "Check answer"),
          ("Answer (Groq)", 0, "Check answer"), ("Answer (Groq)", 1, "Check answer"),
          ("Emergency reply", 0, "Write log"), ("Check answer", 0, "Write log")]
 conns = {}
