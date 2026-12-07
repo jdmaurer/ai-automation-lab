@@ -31,3 +31,10 @@ What this means for our model comparison (hypothesis to test, not a conclusion):
 - Bigger open models with low rates (Gemma 4 26B A4B 5.2%, Llama 3.3 70B 4.1%, per vdf.ai) need a 24 GB+ graphics card: a client-server option, not a laptop one.
 
 Model comparison candidates: Gemini Flash-Lite (free, hosted), Groq gpt-oss-120b (open, hosted free), OpenAI gpt-5.4 nano ($5 cap), Qwen3 8B (open, local).
+
+## n8n's own benchmark and practitioner sources (added 12/6/26)
+
+- n8n publishes an official AI benchmark (n8n.io/ai-benchmark) that scores models on n8n-style tasks, including hallucination and structured output (JSON), with cost per run. The page found was about 10 months old, so the newest models may be missing. Best single source for "what works in n8n"; check it again before the model comparison.
+- Example rows from it: Qwen3 VL 8B Instruct scored 86 on hallucination and 75 on structured output at about $0.00065 a run; Gemini 3 Flash Preview 91 hallucination, 83 structured output.
+- Reddit: the web search didn't return Reddit threads directly. If Josh finds threads (r/n8n, r/LocalLLaMA), paste them in and Claude adds what they report here, marked as practitioner opinion.
+- Rule for this file: leaderboards and n8n's benchmark are evidence from other people's tasks; marketing lists are leads only; our 60 cases decide for Bluffside.
