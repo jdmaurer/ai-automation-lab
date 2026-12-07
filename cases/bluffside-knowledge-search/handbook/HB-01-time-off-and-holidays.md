@@ -15,7 +15,7 @@ Synthetic example for a fictitious company. Not legal advice.
 ## Paid holidays
 Bluffside closes the shop on these days: New Year's Day, Memorial Day, Independence Day, Labor Day, Thanksgiving Day, the Friday after Thanksgiving, and Christmas Day. Christmas Eve is a half day; the shop closes at noon.
 
-Field techs on the holiday on-call schedule may be called out on a holiday. A tech who works a call on a paid holiday gets another full day off, taken within 30 days. Ask the office manager about holiday pay.
+Field techs on the holiday on-call schedule may be called out on a holiday. A tech who works a call on a paid holiday gets another full day off, taken within 30 days.
 
 ## Vacation
 Full-time employees start earning vacation after 90 days of work.

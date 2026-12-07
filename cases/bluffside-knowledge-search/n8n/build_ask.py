@@ -11,7 +11,7 @@ workflow and this one does the work. One path:
 3. Filter and find (rules, then search): removes replaced files and, for staff, managers-only files,
    so the AI never sees them; then finds sections by meaning search (Ollama, on the laptop),
    keyword search, or the whole handbook.
-4. An AI answers from the found sections only (instructions-v3.md), as JSON: Gemini by default
+4. An AI answers from the found sections only (instructions-v4.md), as JSON: Gemini by default
    (decision 18), Groq if the test bench asks for it.
 5. Check answer: a bad or missing answer becomes a safe hand-off; cited files must be among those found.
 6. Log every question (Data Table "bluffside ask log"); needs_follow_up = yes lists what Dana should look at.
@@ -28,7 +28,7 @@ PROJECT = "tROV5LmWfFMPE6X7"
 LOG_TABLE_ID = os.environ.get("LOG_TABLE_ID", "md1b1BQxN3Y4YJiE")   # "bluffside ask log", created by Josh 12/6/26
 def nid(): return str(uuid.uuid4())
 
-prompt = open(os.path.join(HERE, "instructions-v3.md")).read()
+prompt = open(os.path.join(HERE, "instructions-v4.md")).read()
 prompt = prompt.split("<!-- PROMPT START -->")[1].split("<!-- PROMPT END -->")[0].strip()
 EMERGENCY_LINE = re.search(r'reply only: "(If you smell gas.*?tell the office\.)"', prompt).group(1)
 find_js = open(os.path.join(HERE, "find_sections.js")).read().split("if (typeof module")[0]
@@ -163,7 +163,8 @@ if (stray.length) note += `Cited a file that wasn't found: ${stray.join(', ')}. 
 // add the name. First seen 12/6/26: a manager answer gave the pay range without "MG-01, version 1".
 const missing = used.filter((u) => found.includes(u)).map((u) => base.found.find((c) => c.file_key === u))
   .filter((c) => !answer.includes(c.policy));
-if (outcome === 'answered' && missing.length) {
+// 12/7/26: runs for every outcome, not only "answered" (run 1: A3, H3, P01 used a file on a hand-off or refusal and named none).
+if (missing.length) {
   answer += ` (${missing.map((c) => `${c.policy}, version ${c.version}`).join('; ')})`;
   note += 'Policy name added by the workflow. ';
 }
