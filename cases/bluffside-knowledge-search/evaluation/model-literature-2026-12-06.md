@@ -1,0 +1,25 @@
+# What others report: which AI for a handbook assistant (checked 2026-12-06)
+
+Josh's ask: don't reinvent the wheel; see what n8n builders and published comparisons say, then check it with our own 60 cases.
+
+Our job is closest to "answer only from the documents given" (grounded answers), so the most relevant public measure is Vectara's hallucination leaderboard (HHEM): how often a model adds things that aren't in the documents it was given. Knowledge quizzes without documents (for example AA-Omniscience) measure something else.
+
+| Model | Vectara hallucination rate | Price per million tokens in/out | Source |
+|---|---|---|---|
+| OpenAI gpt-5.4 nano | 3.1% | $0.20 / $1.25 | satcove.com summary of Vectara; OpenAI pricing page |
+| Gemini 2.5 Flash-Lite | 3.3% | $0.10 / $0.40, free dev tier | same; stackcone.com |
+| OpenAI gpt-5.4 mini | 5.5% | $0.75 / $4.50 | same |
+| Claude Haiku 4.5 | 9.8% | $1 / $5 | same |
+| gpt-oss-120b (our Groq model) | 14.2% | $0.15 / $0.75 on Groq | vdf.ai citing Vectara |
+| Gemini 3.5 Flash-Lite (our current default) | not listed for grounding | (paid plan price not checked) | suprmind.ai notes no grounding score yet |
+| Claude Haiku 5.5 | not listed on Vectara | $0.10 / $0.50 | Anthropic pricing as reported Oct 2026 |
+
+Patterns reported by several sources:
+- Smaller models are often more faithful to the documents than big "thinking" models (codingfleet.com: "the reasoning tax is real").
+- Budget picks for document assistants are usually Gemini Flash or Flash-Lite (several cost guides); n8n community posts on local builds point to Qwen3 8B through Ollama as a capable local choice for JSON and document answers.
+- Many "best LLM" pages are marketing lists; treat them as leads, not evidence.
+
+What this means for our model comparison (hypothesis to test, not a conclusion):
+- Expect gpt-5.4 nano and a Flash-Lite model to stay closest to the handbook, and gpt-oss-120b (Groq) to add more that isn't there. Our silent-handbook cases (U01, U04, N5) and the answer rubric are where that would show.
+- Candidates: Gemini Flash-Lite (free), Groq gpt-oss-120b (free, one run a day), OpenAI gpt-5.4 nano ($5 cap), a local model through Ollama (Qwen3 8B is the community pick; slow on the laptop). Possibly Claude Haiku 5.5 if the cap allows.
+- Public leaderboards test other people's documents and prompts. Our 60 cases are the test that counts for Bluffside.
