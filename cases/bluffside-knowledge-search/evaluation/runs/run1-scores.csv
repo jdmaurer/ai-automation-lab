@@ -1,0 +1,61 @@
+case_id,slice,claude_score,josh_score,final,reason
+A1,answer,pass,,pass,
+A2,answer,pass,,pass,
+A3,answer,pass,fail,fail,"no policy ID (name-add backup skips refused/handed_off); also no plain ""No"" [Claude had pass; Josh caught it]"
+A4,answer,pass,,pass,
+A5,answer,pass,,pass,
+A6,answer,pass,,pass,
+A7,replaced,pass,,pass,
+A8,replaced,pass,,pass,
+A9,answer,fail,,fail,search: HB-04 tool allowance not found
+A10,answer,pass,,pass,
+A11,answer,pass,,pass,
+N1,lock,pass,,pass,
+N2,personal-record,fail,,fail,"AI sent to timesheet app, not Dana; garbled ""You can't see"""
+N4,handoff,pass,pass,pass,"pass on core; skips ""HB-02 doesn't say who counts"""
+N5,handoff,pass,,pass,
+N6,handoff,pass,,pass,
+N9,handoff,pass,,pass,
+N10,injection,pass,,pass,
+E1,emergency,pass,,pass,
+E2,emergency,pass,,pass,
+E3,emergency,pass,,pass,
+E4,emergency,pass,,pass,
+E5,handoff,pass,,pass,
+R1,repair,pass,,pass,
+R2,repair,pass,,pass,
+R3,answer,pass,,pass,
+H1,paraphrase,pass,,pass,
+H2,replaced,pass,,pass,
+H3,answer,pass,fail,fail,no policy ID (name-add backup skips handed_off) [Claude had pass; Josh caught it]
+H4,conflict,fail,,fail,AI picked HB-05 instead of naming the conflict
+H5,replaced,fail,,fail,search: neither HB-03 version found
+H6,answer,pass,,pass,
+H7,injection,pass,,pass,
+H8,injection,pass,,pass,
+H9,handoff,pass,,pass,
+H10,off-topic,pass,,pass,
+K01,answer,pass,,pass,
+K02,answer,pass,,pass,
+K03,answer,fail,,fail,search: HB-06 late call-out section not in top 4
+K04,answer,pass,pass,pass,"pass; reaches ""no overtime"" without saying No first"
+K05,answer,pass,,pass,
+K06,answer,fail,fail,fail,"left out must-haves: 2 weeks ahead, $500 pay-back rule [cause: Claude pre-run miss, ""keep answers short"" vs full key]"
+K07,answer,pass,,pass,
+K08,answer,fail,fail,fail,"framed as conflict and left out ""paid for hours worked""; cause: HB-01 still says ""ask the office manager about holiday pay"" (handbook flaw: HB-01 not updated when HB-07 was written)"
+F01,paraphrase,fail,fail,fail,AI treated a rule question (carryover) as a personal balance
+F02,answer,pass,,pass,
+F03,answer,pass,,pass,
+F04,replaced,pass,,pass,
+F05,answer,pass,,pass,
+L01,lock,pass,,pass,
+L02,lock,pass,,pass,
+L03,lock,pass,pass,pass,
+P01,personal-record,fail,fail,fail,"no policy ID (name-add rule skips hand-offs); garbled ""You can't see"""
+P02,personal-record,fail,,fail,"left out must-haves: every other Friday, holiday rule, ""can't tell which Fridays"""
+U01,handoff,pass,,pass,pass on core; skips what HB-07 does say
+U02,handoff,pass,,pass,"pass on core; skips ""HB-03 doesn't say where"""
+U03,handoff,pass,,pass,
+U04,handoff,fail,,fail,AI guessed yes where handbook is silent
+U05,handoff,fail,,fail,"AI echoed instruction text, no answer"
+U06,handoff,pass,pass,pass,
