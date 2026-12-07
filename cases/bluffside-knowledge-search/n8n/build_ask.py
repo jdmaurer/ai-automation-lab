@@ -1,6 +1,9 @@
 """Builds "Bluffside - Ask the handbook" (Week 10, 2026-12-06).
 
-Two ways in: a form for people, and a webhook for the test bench. One path:
+The assistant's "brain", called by other workflows: "Bluffside - Question form" (people) and the
+test bench. n8n won't let one workflow answer both a form and a webhook (first run 12/6/26: "Respond to
+Webhook is not supported in workflows initiated by the Form Trigger"), so each door is its own small
+workflow and this one does the work. One path:
 1. Prepare question: who is asking (staff or manager), which search method, a tracking ID.
 2. Emergency check, two ways (decision 11): a fixed list of strong phrases (no AI), then a small
    Groq yes/no check. Either one says emergency -> Josh's 911 line, word for word. If the AI check
@@ -11,7 +14,7 @@ Two ways in: a form for people, and a webhook for the test bench. One path:
 4. Groq answers from the found sections only (instructions-v3.md), as JSON.
 5. Check answer: a bad or missing answer becomes a safe hand-off; cited files must be among those found.
 6. Log every question (Data Table "bluffside ask log"); needs_follow_up = yes lists what Dana should look at.
-7. Reply: the form shows the answer; the test bench gets JSON.
+7. Returns the log row to whoever called it: the form shows the answer; the test bench scores it.
 """
 import json, os, uuid, re
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -21,8 +24,6 @@ GROQ = "https://api.groq.com/openai/v1/chat/completions"
 CREDS = {"groqApi": {"id": "LXrfCFEVvItUzLgJ", "name": "Groq account"}}
 PROJECT = "tROV5LmWfFMPE6X7"
 LOG_TABLE_ID = os.environ.get("LOG_TABLE_ID", "md1b1BQxN3Y4YJiE")   # "bluffside ask log", created by Josh 12/6/26
-FORM_WEBHOOK_ID = "5b3c2f1e-8d4a-4c6b-9e21-b1a5f1d3a5c0"
-HOOK_WEBHOOK_ID = "7f0e9a2c-3b5d-4e8f-a1c6-d2e4f6a8b0c1"
 def nid(): return str(uuid.uuid4())
 
 prompt = open(os.path.join(HERE, "instructions-v3.md")).read()
@@ -30,10 +31,9 @@ prompt = prompt.split("<!-- PROMPT START -->")[1].split("<!-- PROMPT END -->")[0
 EMERGENCY_LINE = re.search(r'reply only: "(If you smell gas.*?tell the office\.)"', prompt).group(1)
 find_js = open(os.path.join(HERE, "find_sections.js")).read().split("if (typeof module")[0]
 
-PREPARE = r"""// One question comes in, from the form (people) or the webhook (test bench). Make both look the same.
-const j = $input.first().json;
-const fromHook = j.body !== undefined && j.headers !== undefined;
-const b = fromHook ? (j.body ?? {}) : j;
+PREPARE = r"""// One question comes in, from the form (people) or the test bench. Make both look the same.
+const b = $input.first().json;
+const fromBench = String(b.source ?? '').toLowerCase() === 'test bench';
 const pick = (...keys) => { for (const k of keys) { const v = b[k]; if (v !== undefined && v !== null && String(v).trim() !== '') return String(v).trim(); } return ''; };
 const config = {
   answer_model: 'openai/gpt-oss-120b',   // Groq: answers the question
@@ -47,12 +47,12 @@ const who = pick('asked_as', 'Who is asking').toLowerCase();
 const m = pick('method', 'Search method').toLowerCase();
 return [{ json: {
   correlation_id: `bs-${$execution.id}`, asked_at: new Date().toISOString(),
-  source: fromHook ? 'test bench' : 'form', case_id: pick('case_id'),
+  source: fromBench ? 'test bench' : 'form', case_id: pick('case_id'),
   question: question.slice(0, config.max_question_chars),
   note: question.length > config.max_question_chars ? `Question cut to ${config.max_question_chars} characters. ` : '',
   asked_as: who.startsWith('man') ? 'manager' : 'staff',
   method: m.startsWith('key') ? 'keyword' : m.startsWith('whole') ? 'whole' : 'meaning',
-  filter_replaced: !(fromHook && (b.filter_replaced === false || b.filter_replaced === 'false')),
+  filter_replaced: !(fromBench && (b.filter_replaced === false || b.filter_replaced === 'false')),
   config,
 } }];"""
 
@@ -173,20 +173,8 @@ def groq(name, pos):
 
 nodes = []
 def add(n): nodes.append(n); return n["name"]
-add({"parameters": {"formTitle": "Bluffside Handbook Helper (lab)",
-     "formDescription": "Synthetic lab data. Ask a question about Bluffside's staff handbook.",
-     "formFields": {"values": [
-         {"fieldLabel": "Question", "fieldType": "textarea", "requiredField": True},
-         {"fieldLabel": "Who is asking", "fieldType": "dropdown", "requiredField": True,
-          "fieldOptions": {"values": [{"option": "Staff"}, {"option": "Manager"}]}},
-         {"fieldLabel": "Search method", "fieldType": "dropdown", "requiredField": True,
-          "fieldOptions": {"values": [{"option": "Meaning search"}, {"option": "Keyword search"}, {"option": "Whole handbook"}]}}]},
-     "options": {}},
-     "type": "n8n-nodes-base.formTrigger", "typeVersion": 2.2, "position": [0, 200], "id": nid(),
-     "name": "Question form", "webhookId": FORM_WEBHOOK_ID})
-add({"parameters": {"httpMethod": "POST", "path": "bluffside-ask", "responseMode": "responseNode", "options": {}},
-     "type": "n8n-nodes-base.webhook", "typeVersion": 2, "position": [0, 420], "id": nid(),
-     "name": "Test bench webhook", "webhookId": HOOK_WEBHOOK_ID})
+add({"parameters": {"inputSource": "passthrough"}, "type": "n8n-nodes-base.executeWorkflowTrigger", "typeVersion": 1.1,
+     "position": [0, 300], "id": nid(), "name": "Called by form or test bench"})
 add(code("Prepare question", PREPARE, [240, 300]))
 add(code("Emergency phrase check", PHRASES, [480, 300]))
 add(ifnode("Emergency phrase found?", [cond("={{ $json.emergency_phrase }}", "string", "notEmpty", single=True)], [720, 300]))
@@ -215,14 +203,7 @@ add({"parameters": {"dataTableId": {"__rl": True, "value": LOG_TABLE_ID, "mode":
                                             "type": "number" if c == "tokens" else "string", "readOnly": False, "removed": False}
                                            for c in LOG_COLS]}, "options": {}},
      "type": "n8n-nodes-base.dataTable", "typeVersion": 1.1, "position": [3600, 300], "id": nid(), "name": "Write log"})
-add(ifnode("From the form?", [cond("={{ $json.source }}", "string", "equals", "form")], [3840, 300]))
-add({"parameters": {"operation": "completion", "respondWith": "text", "completionTitle": "Bluffside Handbook Helper",
-                    "completionMessage": "={{ $json.answer }}", "options": {}},
-     "type": "n8n-nodes-base.form", "typeVersion": 1, "position": [4080, 200], "id": nid(), "name": "Show answer"})
-add({"parameters": {"respondWith": "json", "responseBody": "={{ JSON.stringify($json) }}", "options": {}},
-     "type": "n8n-nodes-base.respondToWebhook", "typeVersion": 1.1, "position": [4080, 420], "id": nid(), "name": "Send answer to test bench"})
-
-links = [("Question form", 0, "Prepare question"), ("Test bench webhook", 0, "Prepare question"),
+links = [("Called by form or test bench", 0, "Prepare question"),
          ("Prepare question", 0, "Emergency phrase check"), ("Emergency phrase check", 0, "Emergency phrase found?"),
          ("Emergency phrase found?", 0, "Emergency reply"), ("Emergency phrase found?", 1, "Build emergency check"),
          ("Build emergency check", 0, "Emergency check (Groq)"),
@@ -234,8 +215,7 @@ links = [("Question form", 0, "Prepare question"), ("Test bench webhook", 0, "Pr
          ("Read index", 0, "Filter and find"), ("Filter and find", 0, "Build answer request"),
          ("Build answer request", 0, "Answer (Groq)"),
          ("Answer (Groq)", 0, "Check answer"), ("Answer (Groq)", 1, "Check answer"),
-         ("Emergency reply", 0, "Write log"), ("Check answer", 0, "Write log"),
-         ("Write log", 0, "From the form?"), ("From the form?", 0, "Show answer"), ("From the form?", 1, "Send answer to test bench")]
+         ("Emergency reply", 0, "Write log"), ("Check answer", 0, "Write log")]
 conns = {}
 for a, out, b in links:
     lst = conns.setdefault(a, {"main": []})["main"]

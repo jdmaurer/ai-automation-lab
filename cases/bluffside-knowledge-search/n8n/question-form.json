@@ -1,0 +1,137 @@
+{
+  "name": "Bluffside - Question form",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "Bluffside Handbook Helper (lab)",
+        "formDescription": "Synthetic lab data. Ask a question about Bluffside's staff handbook.",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Question",
+              "fieldType": "textarea",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Who is asking",
+              "fieldType": "dropdown",
+              "requiredField": true,
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Staff"
+                  },
+                  {
+                    "option": "Manager"
+                  }
+                ]
+              }
+            },
+            {
+              "fieldLabel": "Search method",
+              "fieldType": "dropdown",
+              "requiredField": true,
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Meaning search"
+                  },
+                  {
+                    "option": "Keyword search"
+                  },
+                  {
+                    "option": "Whole handbook"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.2,
+      "position": [
+        0,
+        300
+      ],
+      "id": "83ccc91e-28cf-4b19-bae1-d8aff4b4dba5",
+      "name": "Question form",
+      "webhookId": "5b3c2f1e-8d4a-4c6b-9e21-b1a5f1d3a5c0"
+    },
+    {
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "PASTE-WORKFLOW-ID",
+          "mode": "id"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      },
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "position": [
+        240,
+        300
+      ],
+      "id": "23e5b2e2-a7f9-46c5-962c-ff1dbeab64d9",
+      "name": "Ask the handbook"
+    },
+    {
+      "parameters": {
+        "operation": "completion",
+        "respondWith": "text",
+        "completionTitle": "Bluffside Handbook Helper",
+        "completionMessage": "={{ $json.answer }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.form",
+      "typeVersion": 1,
+      "position": [
+        480,
+        300
+      ],
+      "id": "d82d3390-fc24-49c8-ae46-9138dc8001a3",
+      "name": "Show answer"
+    }
+  ],
+  "connections": {
+    "Question form": {
+      "main": [
+        [
+          {
+            "node": "Ask the handbook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ask the handbook": {
+      "main": [
+        [
+          {
+            "node": "Show answer",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "America/Chicago"
+  },
+  "pinData": {}
+}

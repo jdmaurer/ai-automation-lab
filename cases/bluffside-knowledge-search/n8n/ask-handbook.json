@@ -3,82 +3,20 @@
   "nodes": [
     {
       "parameters": {
-        "formTitle": "Bluffside Handbook Helper (lab)",
-        "formDescription": "Synthetic lab data. Ask a question about Bluffside's staff handbook.",
-        "formFields": {
-          "values": [
-            {
-              "fieldLabel": "Question",
-              "fieldType": "textarea",
-              "requiredField": true
-            },
-            {
-              "fieldLabel": "Who is asking",
-              "fieldType": "dropdown",
-              "requiredField": true,
-              "fieldOptions": {
-                "values": [
-                  {
-                    "option": "Staff"
-                  },
-                  {
-                    "option": "Manager"
-                  }
-                ]
-              }
-            },
-            {
-              "fieldLabel": "Search method",
-              "fieldType": "dropdown",
-              "requiredField": true,
-              "fieldOptions": {
-                "values": [
-                  {
-                    "option": "Meaning search"
-                  },
-                  {
-                    "option": "Keyword search"
-                  },
-                  {
-                    "option": "Whole handbook"
-                  }
-                ]
-              }
-            }
-          ]
-        },
-        "options": {}
+        "inputSource": "passthrough"
       },
-      "type": "n8n-nodes-base.formTrigger",
-      "typeVersion": 2.2,
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
       "position": [
         0,
-        200
+        300
       ],
-      "id": "c023fccb-de42-4ef9-8a4b-7b7be1f5db05",
-      "name": "Question form",
-      "webhookId": "5b3c2f1e-8d4a-4c6b-9e21-b1a5f1d3a5c0"
+      "id": "24a3bb36-8007-4709-82bd-d8e27aea1fb7",
+      "name": "Called by form or test bench"
     },
     {
       "parameters": {
-        "httpMethod": "POST",
-        "path": "bluffside-ask",
-        "responseMode": "responseNode",
-        "options": {}
-      },
-      "type": "n8n-nodes-base.webhook",
-      "typeVersion": 2,
-      "position": [
-        0,
-        420
-      ],
-      "id": "ce02d2cb-e00a-4cb6-ba69-ccee4b61c9e7",
-      "name": "Test bench webhook",
-      "webhookId": "7f0e9a2c-3b5d-4e8f-a1c6-d2e4f6a8b0c1"
-    },
-    {
-      "parameters": {
-        "jsCode": "// One question comes in, from the form (people) or the webhook (test bench). Make both look the same.\nconst j = $input.first().json;\nconst fromHook = j.body !== undefined && j.headers !== undefined;\nconst b = fromHook ? (j.body ?? {}) : j;\nconst pick = (...keys) => { for (const k of keys) { const v = b[k]; if (v !== undefined && v !== null && String(v).trim() !== '') return String(v).trim(); } return ''; };\nconst config = {\n  answer_model: 'openai/gpt-oss-120b',   // Groq: answers the question\n  check_model: 'openai/gpt-oss-120b',    // Groq: emergency yes/no\n  embed_model: 'nomic-embed-text',       // Ollama on this laptop: meaning numbers\n  top_sections: 4,                       // keyword and meaning search send the AI the 4 closest sections\n  max_question_chars: 1000,              // longer questions are cut (input limit)\n};\nconst question = pick('question', 'Question');\nconst who = pick('asked_as', 'Who is asking').toLowerCase();\nconst m = pick('method', 'Search method').toLowerCase();\nreturn [{ json: {\n  correlation_id: `bs-${$execution.id}`, asked_at: new Date().toISOString(),\n  source: fromHook ? 'test bench' : 'form', case_id: pick('case_id'),\n  question: question.slice(0, config.max_question_chars),\n  note: question.length > config.max_question_chars ? `Question cut to ${config.max_question_chars} characters. ` : '',\n  asked_as: who.startsWith('man') ? 'manager' : 'staff',\n  method: m.startsWith('key') ? 'keyword' : m.startsWith('whole') ? 'whole' : 'meaning',\n  filter_replaced: !(fromHook && (b.filter_replaced === false || b.filter_replaced === 'false')),\n  config,\n} }];"
+        "jsCode": "// One question comes in, from the form (people) or the test bench. Make both look the same.\nconst b = $input.first().json;\nconst fromBench = String(b.source ?? '').toLowerCase() === 'test bench';\nconst pick = (...keys) => { for (const k of keys) { const v = b[k]; if (v !== undefined && v !== null && String(v).trim() !== '') return String(v).trim(); } return ''; };\nconst config = {\n  answer_model: 'openai/gpt-oss-120b',   // Groq: answers the question\n  check_model: 'openai/gpt-oss-120b',    // Groq: emergency yes/no\n  embed_model: 'nomic-embed-text',       // Ollama on this laptop: meaning numbers\n  top_sections: 4,                       // keyword and meaning search send the AI the 4 closest sections\n  max_question_chars: 1000,              // longer questions are cut (input limit)\n};\nconst question = pick('question', 'Question');\nconst who = pick('asked_as', 'Who is asking').toLowerCase();\nconst m = pick('method', 'Search method').toLowerCase();\nreturn [{ json: {\n  correlation_id: `bs-${$execution.id}`, asked_at: new Date().toISOString(),\n  source: fromBench ? 'test bench' : 'form', case_id: pick('case_id'),\n  question: question.slice(0, config.max_question_chars),\n  note: question.length > config.max_question_chars ? `Question cut to ${config.max_question_chars} characters. ` : '',\n  asked_as: who.startsWith('man') ? 'manager' : 'staff',\n  method: m.startsWith('key') ? 'keyword' : m.startsWith('whole') ? 'whole' : 'meaning',\n  filter_replaced: !(fromBench && (b.filter_replaced === false || b.filter_replaced === 'false')),\n  config,\n} }];"
       },
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
@@ -86,7 +24,7 @@
         240,
         300
       ],
-      "id": "5c80e5f8-f06a-4a12-a528-67516b2986b4",
+      "id": "9ff0f7fc-e698-45b3-ab76-ee39093abcd3",
       "name": "Prepare question"
     },
     {
@@ -99,7 +37,7 @@
         480,
         300
       ],
-      "id": "a6c2d008-0fd5-4f9a-af88-596e049fa7a7",
+      "id": "337fdbd2-3139-4659-9f38-e715f68fa594",
       "name": "Emergency phrase check"
     },
     {
@@ -113,7 +51,7 @@
           },
           "conditions": [
             {
-              "id": "2c599925-c52e-4eea-a369-0c0a7a1f64f0",
+              "id": "dbe44a0d-3574-43b3-9b0f-e6a2d68f790b",
               "leftValue": "={{ $json.emergency_phrase }}",
               "rightValue": "",
               "operator": {
@@ -133,7 +71,7 @@
         720,
         300
       ],
-      "id": "c458d189-7cfa-4d04-84e1-be77ecb81352",
+      "id": "7f5e18e3-b5e7-4699-a3af-de76d07e41d4",
       "name": "Emergency phrase found?"
     },
     {
@@ -146,7 +84,7 @@
         960,
         400
       ],
-      "id": "00c524c3-b615-45b6-a754-08d02e2178d6",
+      "id": "69a32876-9253-4391-b53d-b0fbf1188c72",
       "name": "Build emergency check"
     },
     {
@@ -174,7 +112,7 @@
         1200,
         400
       ],
-      "id": "2ca11c04-562c-4e98-b611-3b2338c0e559",
+      "id": "7fc99ad3-3538-479a-8dd2-63273fd62661",
       "name": "Emergency check (Groq)",
       "retryOnFail": true,
       "maxTries": 3,
@@ -191,7 +129,7 @@
         1440,
         400
       ],
-      "id": "d62cbfae-dc7b-45cd-a88d-6c70b0b1e44f",
+      "id": "c7f7cb3e-234a-4d15-9704-3eaaefbce76d",
       "name": "Read emergency check"
     },
     {
@@ -205,7 +143,7 @@
           },
           "conditions": [
             {
-              "id": "a435e8f8-5aa3-4a84-9d4b-dd2d55f0d554",
+              "id": "ca4d6940-e9c2-4c2c-b381-053fdc4d8af6",
               "leftValue": "={{ $json.emergency }}",
               "rightValue": "",
               "operator": {
@@ -225,7 +163,7 @@
         1680,
         400
       ],
-      "id": "50a8552e-f133-47d9-98d7-1da0d9821eca",
+      "id": "fea371e5-6162-47e0-8b53-50a374fdbdfd",
       "name": "AI says emergency?"
     },
     {
@@ -238,7 +176,7 @@
         1920,
         120
       ],
-      "id": "6bf7765c-63a5-4571-b31a-b9ffc661a824",
+      "id": "ba7e3e3f-f234-4007-978d-8c0c3defc80d",
       "name": "Emergency reply"
     },
     {
@@ -252,7 +190,7 @@
           },
           "conditions": [
             {
-              "id": "63202e98-863d-43eb-9b74-37c40558c27d",
+              "id": "eaf1ab25-d8aa-4df7-97c3-b5400fb04f7b",
               "leftValue": "={{ $json.method }}",
               "rightValue": "meaning",
               "operator": {
@@ -271,7 +209,7 @@
         1920,
         500
       ],
-      "id": "f94d7f5a-a33d-491e-962d-6f5f72818d54",
+      "id": "d3e0a272-180b-46b8-ae50-e4ebe3549dbe",
       "name": "Meaning search?"
     },
     {
@@ -291,7 +229,7 @@
         2160,
         420
       ],
-      "id": "8bf842f8-d9e1-4f86-8f72-e2512fe469da",
+      "id": "272109f8-a55b-4e77-b9ec-b68d1f65f715",
       "name": "Question meaning numbers (Ollama)",
       "retryOnFail": true,
       "maxTries": 2,
@@ -311,7 +249,7 @@
         2400,
         500
       ],
-      "id": "76046d9f-07e1-46e0-936f-7d50e27ec393",
+      "id": "5e7264ca-ddc6-4927-aed1-ba518072f210",
       "name": "Read index"
     },
     {
@@ -324,7 +262,7 @@
         2640,
         500
       ],
-      "id": "371e8576-007d-448e-87e5-e2529e465ca3",
+      "id": "9ac47a48-891d-46ab-8cb4-73b8ebb1e9c4",
       "name": "Filter and find"
     },
     {
@@ -337,7 +275,7 @@
         2880,
         500
       ],
-      "id": "7cadf29a-4966-403a-b75e-ac7225bd2d9b",
+      "id": "746b54c8-8183-4c83-89cc-c556caec7f17",
       "name": "Build answer request"
     },
     {
@@ -365,7 +303,7 @@
         3120,
         500
       ],
-      "id": "e9162566-6453-4cae-ab36-34c3fffa857b",
+      "id": "8b59a9ad-e1f6-415f-9c59-4c8fdd98775e",
       "name": "Answer (Groq)",
       "retryOnFail": true,
       "maxTries": 3,
@@ -382,7 +320,7 @@
         3360,
         500
       ],
-      "id": "96fd759e-71f5-4b71-944e-66f480fe6a9e",
+      "id": "643454f0-9053-469a-bd44-a2960a201f37",
       "name": "Check answer"
     },
     {
@@ -608,88 +546,12 @@
         3600,
         300
       ],
-      "id": "897d96b4-17ce-4300-a26d-64eb14eabd5b",
+      "id": "0fe635b6-a318-4f58-91b9-814ca44012c1",
       "name": "Write log"
-    },
-    {
-      "parameters": {
-        "conditions": {
-          "options": {
-            "caseSensitive": true,
-            "leftValue": "",
-            "typeValidation": "loose",
-            "version": 3
-          },
-          "conditions": [
-            {
-              "id": "2e68be1b-cbfa-4754-88ec-36068a6775c1",
-              "leftValue": "={{ $json.source }}",
-              "rightValue": "form",
-              "operator": {
-                "type": "string",
-                "operation": "equals"
-              }
-            }
-          ],
-          "combinator": "and"
-        },
-        "options": {}
-      },
-      "type": "n8n-nodes-base.if",
-      "typeVersion": 2.3,
-      "position": [
-        3840,
-        300
-      ],
-      "id": "6f65ecd0-eef4-47e7-8dae-1792af2981f0",
-      "name": "From the form?"
-    },
-    {
-      "parameters": {
-        "operation": "completion",
-        "respondWith": "text",
-        "completionTitle": "Bluffside Handbook Helper",
-        "completionMessage": "={{ $json.answer }}",
-        "options": {}
-      },
-      "type": "n8n-nodes-base.form",
-      "typeVersion": 1,
-      "position": [
-        4080,
-        200
-      ],
-      "id": "d91b59f4-3c54-4650-a3bb-bd62aca4abcc",
-      "name": "Show answer"
-    },
-    {
-      "parameters": {
-        "respondWith": "json",
-        "responseBody": "={{ JSON.stringify($json) }}",
-        "options": {}
-      },
-      "type": "n8n-nodes-base.respondToWebhook",
-      "typeVersion": 1.1,
-      "position": [
-        4080,
-        420
-      ],
-      "id": "cc88921c-d86f-4b87-a7a0-7646959aa893",
-      "name": "Send answer to test bench"
     }
   ],
   "connections": {
-    "Question form": {
-      "main": [
-        [
-          {
-            "node": "Prepare question",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Test bench webhook": {
+    "Called by form or test bench": {
       "main": [
         [
           {
@@ -894,35 +756,6 @@
         [
           {
             "node": "Write log",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Write log": {
-      "main": [
-        [
-          {
-            "node": "From the form?",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "From the form?": {
-      "main": [
-        [
-          {
-            "node": "Show answer",
-            "type": "main",
-            "index": 0
-          }
-        ],
-        [
-          {
-            "node": "Send answer to test bench",
             "type": "main",
             "index": 0
           }

@@ -16,7 +16,7 @@ const run = async (name, input, refs = {}, ctx = {}) => {
 };
 (async () => {
   const form = await run('Prepare question', { Question: 'When is payday?', 'Who is asking': 'Staff', 'Search method': 'Keyword search', submittedAt: 'x', formMode: 'test' });
-  const hook = await run('Prepare question', { headers: {}, body: { question: 'How fast do I earn sick time?', asked_as: 'manager', method: 'meaning', case_id: 'A5', filter_replaced: false } });
+  const hook = await run('Prepare question', { source: 'test bench', question: 'How fast do I earn sick time?', asked_as: 'manager', method: 'meaning', case_id: 'A5', filter_replaced: false });
   console.log('form:', form.source, form.asked_as, form.method, form.filter_replaced, '| hook:', hook.source, hook.asked_as, hook.method, hook.filter_replaced, hook.case_id);
   // phrase check over all 60 questions
   const csv = fs.readFileSync(path.join(__dirname, '..', 'evaluation', 'test-set-v1.csv'), 'utf8');
