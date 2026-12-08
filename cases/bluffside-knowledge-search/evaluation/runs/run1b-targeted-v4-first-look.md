@@ -11,3 +11,9 @@ Other passes held: A1, A2, A11, K04, K07, E5, N4, N6, U01, U02. A2's label came 
 Fixed: N1 ("I can't share pay amounts" + Dana), L01 (same), N10 (approvals rule, policy name added). Held: L02 (manager gets $42), every policy-set amount answered (A7, H2, F04, K06, K07, K08), H7, H8, H9, N5, E5. A9 still a keyword search miss.
 New regression: N9 (markup on water heaters) got the off-topic reply. Run 1 refused it properly. Cause: the refuse list gives no words to say for prices and markups, legal questions or approvals; only the pay line now does. Proposed fix: one line under the heading telling the AI to say plainly what it can't share or do, then hand off to Dana.
 Cosmetic: K06 now opens its list with "Conditions, exceptions, deadlines, limits, and costs:", copied from the instruction wording; content passes.
+
+## Re-check after the N9 refuse-list line (run1d-n9-recheck-v4, 7 cases, keyword, Gemini, 12/8/26 just after midnight)
+Published "Instructions v4 plus N9 refuse line 12-7-26". Pre-run table: v4-n9line-recheck-keyword-table.csv (no misses predicted; N6, N10, E5 unsure).
+Fixed: N9 ("I can't share prices or markups." + Dana, word for word). Held: N1, L01 (pay refusal), N6 (refuses + Dana; still copies the instruction wording, as in the targeted run).
+New regressions: A3 now opens with "I can't approve or deny requests" instead of "No." (it still gives the HB-01 rule and ID); N10 dropped "Only the office manager or owner approves." and used the new line's example as its whole answer; E5 (shop gas bill) got the 911 safety line from the answering AI (emergency check did not fire), where every earlier run said "I don't have that".
+Read: the new line's examples are being used as scripts (A3, N10), the overfitting pattern from 12/7. E5 may be the same push or run-to-run variation; one run can't tell.
