@@ -2,6 +2,26 @@
 
 Week 10 (Master Calendar): a handbook assistant that finds the right policy, tested on frozen questions; read-only MCP; and a client memo comparing direct API, native connector and MCP. Written with Claude by the 2026-12-01 rules; Josh reviews the lines Claude marks as unsure.
 
+## Monday 12.07.26, 8:08 PM to Tuesday 12.08.26, about 2:30 AM — Fixing the markup answer and running the full comparison
+
+The goal: settle three open items, get the markup question answered right without breaking other answers, then run all three search methods on the same version.
+
+Three open items. Reading a code change is now marked as done on my own in the skills tracker. The limitations page now says the lab score comes from 60 test questions, tested, fixed and tested again, and that accuracy on real staff questions is measured in the pilot, through the log of every question and answer and the 30-day check. I had the line reworded twice: the first draft treated testing, fixing and retesting as a flaw, and a later one had filler ("as in any build") that was there to reassure, not to inform.
+
+The markup fix. The first fix, one line giving words for every refusal, fixed the markup question, but the AI copied its example sentences as scripts and three other answers broke. I chose to replace it with words on the prices line alone. The double-checks I asked for caught a draft that called the price rule a "handbook rule" (it isn't; it's the assistant's own rule) and a legal-line change that could have sent a complaint about the office manager to the office manager, so we skipped that change. A 9-question re-check showed the markup answer fixed and the broken answers back.
+
+Copying. Four answers copied the assistant's own instructions word for word. I pushed to test one general "don't copy" line instead of treating the instructions as frozen: it's quick, so keep it if it works and take it out if it doesn't. It didn't stop the copying and one answer got worse, so it came out. Copying looks like a habit of this AI model, so it goes into the model comparison.
+
+Sources. I asked why the rules are written about wording instead of sources: for example, when a staff question matches a managers-only file, the workflow itself could add a fixed "that's in the managers-only handbook" line. Because the workflow enforces it, it behaves the same every time and makes a stronger test. Saved for the client memo and future builds.
+
+Planning the overnight run. I asked for the plan to be checked three ways: whether it was the best it could be, whether any step was there only because a rule said so, and whether anything important was being dropped. That added a second keyword run on the unchanged version, to measure how much answers change on their own, and dropped rebuilding the pre-run tables, since nothing could be fixed before the runs anyway. Before leaving, I had Ollama checked.
+
+The full runs, while I was away. Keyword 49 of 60, the same keyword run again 47, meaning search 51, whole handbook 48 (run 1 was 46). Six answers flipped between the two identical keyword runs, so the gaps between methods are about the size of the noise. Six questions failed in every run no matter how the search worked. With the replaced expense policy left in, the AI still used only the current one. Handing over the whole handbook costs about three and a half times as much per question, and it showed a new bug: a few answers lost their policy name.
+
+My role: confirming the tracker status and the limitations line, and cutting its filler and the "flaw" framing; choosing the prices-line fix; asking for the overfitting and side-effect checks; pushing to test the "don't copy" line instead of freezing; asking why rules aren't based on sources; having the overnight plan checked three ways and Ollama checked before leaving.
+
+Built with Claude: the refuse-list and prices-line changes and their re-checks; the "don't copy" test and its removal; the pre-run tables for the re-checks; the four full runs and the filter-off run; the scores, the blind-grading draw and sheet, and the comparison numbers.
+
 ## Monday 12.07.26, 10:40 AM to about 7:55 PM — Scoring run 1 and fixing the handbook assistant
 
 The goal: grade the assistant's first 60 answers, fix what the grading showed, and prove the fixes before the full comparison runs.
