@@ -2,6 +2,26 @@
 
 Week 10 (Master Calendar): a handbook assistant that finds the right policy, tested on frozen questions; read-only MCP; and a client memo comparing direct API, native connector and MCP. Written with Claude by the 2026-12-01 rules; Josh reviews the lines Claude marks as unsure.
 
+## Monday 12.07.26, 10:40 AM to about 7:55 PM — Scoring run 1 and fixing the handbook assistant
+
+The goal: grade the assistant's first 60 answers, fix what the grading showed, and prove the fixes before the full comparison runs.
+
+Housekeeping. The frozen-test label is on GitHub, so the 60 questions are provably unchanged. The Google Sheets sign-in renewal from Saturday held; the next one is due by 12/13/26. I dropped the Copilot Studio extension check, since we'd already settled that the offer only shows up after the trial ends and nothing left in the plan needs Microsoft. I also set a rule for the skills tracker: when I decide a step is needed, run it and make the call, the prompts, files and research an AI makes for me count as tools, the way a Google search does.
+
+Scoring run 1. I graded 10 answers without seeing Claude's grades. We agreed on 8, and on both disagreements I was right: two answers were missing the policy name and version. The final score was 46 of 60. When K06 failed for leaving out the pay-back rule, I asked whether anyone could have expected it to pass. Nobody had checked the instructions against that answer key, and it was the third week in a row a pre-run check had missed something like it. So the check changed: a script now lists every piece each answer needs, a separate Claude that hasn't seen the build fills in a table, and a blank cell blocks the run. Tried on run 1 after the fact, it caught 11 of the 14 failures; the old read-through caught 7.
+
+Reading code. I read my first real code change before it went in, a one-line fix for file labels written with brackets. I caught that it also erased spaces, which would break a client whose policy IDs have spaces in them, so it was changed to keep them.
+
+Fix first, then run. I questioned the rule of no fixes until all three search methods had run. Fixing first and then running all three on the same version is just as fair and saves a run, so that's the plan now; run 1 stays as the before score. I also questioned holding back 8 "blind" questions from the fixes. On a real job, that's what the pilot and the log of unanswered questions are for, so we dropped them.
+
+The fixes. I read every instruction change before it went in. Answers now keep every condition, deadline and cost, start with Yes or No when they can, and answer rule questions instead of treating them as personal records. I caught that one rule was written around a single example (when raises happen) instead of the principle, a person's pay is private but how pay works is policy, and had it rewritten. When a handbook sentence went out of date, I pushed back on a plan to call the fix "version 2"; the handbook hasn't launched, so it's a draft correction. I asked whether the conflict rule only applies when both policies are current; it does, because replaced versions never reach the assistant. And I had a "never copy the instructions" rule dropped once it was clear each case was already fixed by its own rule.
+
+Targeted run. 27 questions on the fixed version: 9 of the 14 run 1 failures now pass, and the three keyword-search misses failed as predicted. Running a small batch first caught three answers the new wording had broken. I asked whether managers still get pay ranges (they do, under their own rule) and had both fixes double-checked for side effects. A re-check of 17 questions showed all three repaired and every policy amount (mileage, meals, the $500 pay-back, holiday pay) still answered. One new problem: the markup question got the off-topic reply. Its fix is written and double-checked, not yet in. I asked when the off-topic reply is ever right: only when the question has nothing to do with working at Bluffside.
+
+My role: grading 10 answers blind and catching the 2 Claude missed; asking whether K06 could ever have passed, which led to the new pre-run table; setting the tracker rule that directing an AI still counts as my work; reading the code change and catching the spaces problem; questioning the no-fixes rule and the blind questions; reading every instruction change, catching the single-example rule, the "version 2" note and the copy rule; asking about managers' pay ranges and when the off-topic reply is right.
+
+Built with Claude: the run 1 scores; the pre-run table and its proof; the label fix; instructions version 4 and the two regression fixes; the updated handbook and search index; the targeted run and the re-check.
+
 ## Sunday 12.06.26, 10 AM to about 10:40 PM — Planning Week 10 and building the handbook assistant
 
 The goal: plan Week 10, then build a handbook assistant in n8n that finds the right policy, keeps a manager-only file away from staff, and is tested on questions frozen before any build.

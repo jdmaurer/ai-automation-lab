@@ -394,3 +394,13 @@ Josh explicitly wants browser-connected guidance to prevent bad navigation direc
 
 - At closeout Josh only does two things: run the git pull and copy the next kickoff prompt. The closeout reply is just: one line saying it's done, the git pull copy box, the kickoff copy box. No summaries or lists to read.
 - Anything that needs Josh's answer (lines Claude is unsure of, open questions) goes inside the next kickoff prompt as the first item of Block 0, so the next chat asks them one at a time. Never leave questions at the end of a closeout reply.
+
+### Added 2026-12-07
+
+- Pre-run check is now the pre-run table (cases/bluffside-knowledge-search/evaluation/prerun-table/): a script makes one row per must-have piece with the sections exactly as the AI sees them; a separate Claude that hasn't seen the build or results fills it in; check_table.py blocks a run with blank cells. Claude also does its own read alongside (the checker missed rule questions worded like personal-record questions). Josh's kickoff line: "Before any test, show me the pre-run table."
+- Skills tracker: the Alone/With help definition at the top of skills-tracker.md is the one rule (revised by Josh today); apply it at every closeout.
+- Assume n8n is asleep at the start of every new chat: the first step is starting n8n.cmd.
+- When Josh says time or usage is short, do the step yourself in the built-in browser instead of writing directions.
+- n8n in the built-in browser: never call n8n's /rest API from page JavaScript (it ends Josh's sign-in). To replace a Code block: open it, focus the editor, Ctrl+A, paste the new code with a synthetic ClipboardEvent (code fetched from raw.githubusercontent.com, the repo is public), then verify line by line by scrolling and pairing gutter numbers with lines (the editor only renders visible lines). Close the panel with a click at the top-left, publish with a version name. Test bench form: click Execute workflow on the bench, then open http://localhost:5678/form-test/f4562227-e85a-4034-a551-05b059799b21 in a second tab. Results land in .n8n-files/bluffside (device_bash can read them once the folder is granted).
+- One question or one change per message, even when the changes are related; a block of several changes loses Josh.
+- When writing a rule, state the principle first and use examples only to illustrate it (Josh's overfitting catch).

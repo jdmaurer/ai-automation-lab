@@ -8,12 +8,12 @@ Alone = Josh decided the step was needed, ran it or asked for it, and made the c
 |---|---|---|---|
 | Predicting where test files will land before a run | Alone | 2026-11-30 | week9-log Nov 25-26 (4 of 4), Nov 30 (24 of 24 "right" calls) |
 | Explaining a workflow to a manager, using the walk-through | Alone | 2026-12-04 | v0.3 walk-through (Dec 1); v0.6 new pieces: daily limit, review sheet, exceptions tab, alerts (Dec 4) |
-| Judging whether a test or task has a real-client reason | Alone | 2026-12-06 | week9-log Dec 1 (full rerun); Dec 4 (online sheet instead of a laptop script; approval where the office works; runbook written for the office); week10-log Dec 6 (rebuild vs new company; paying for Groq only out of habit; what $5 should buy) |
+| Judging whether a test or task has a real-client reason | Alone | 2026-12-07 | week9-log Dec 1 (full rerun); Dec 4 (online sheet instead of a laptop script; approval where the office works; runbook written for the office); week10-log Dec 6 (rebuild vs new company; paying for Groq only out of habit; what $5 should buy); Dec 7 (no-fixes-between-runs rule, blind questions vs a pilot, Copilot extension check) |
 | Building an n8n workflow from a drafted JSON | With help | 2026-12-06 | v0.2 and v0.3 builds; Bluffside loader, assistant, form and test bench (Dec 6) |
 | Debugging an n8n workflow | With help | 2026-12-06 | week9-log Nov 25-26 (Restore file bug); Dec 6 (localhost vs 127.0.0.1, batching, dropped tables, apostrophe) |
 | Reading and supervising Python scripts | With help | 2026-11-26 | python/ (first call, failure tests, scorer) |
 | Setting up API keys and connections (Groq, Gemini, n8n, Gmail app password, Google Sheets, Ollama) | With help | 2026-12-06 | week9-log Nov 25-26; Dec 4; week10-log Dec 6 (Ollama install, Sheets sign-in renewal) |
-| Pre-run check: test files against the prompt and reader | With help | 2026-12-06 | ASSISTANT_WORKING_CONTEXT Nov 30 rule; bluffside-knowledge-search/evaluation/pre-run-check-2026-12-06.md (both misses predicted) |
+| Pre-run check: test files against the prompt and reader | With help | 2026-12-07 | ASSISTANT_WORKING_CONTEXT Nov 30 rule; bluffside-knowledge-search/evaluation/pre-run-check-2026-12-06.md (both misses predicted); Dec 7: Josh asked whether K06 could have passed, which led to the pre-run table (evaluation/prerun-table/, 11 of 14 caught on run 1) |
 | Fixing a scorer and answer key | With help | 2026-11-30 | evaluation/README run 1 walk-through |
 | Building in Copilot Studio | With help | Week 7 | Bluffside; DataCamp course planned |
 | Spending cap on an AI service | With help | 2026-12-04 | v0.4 daily AI-read limit, two-drop test |
@@ -27,6 +27,9 @@ Alone = Josh decided the step was needed, ran it or asked for it, and made the c
 | Checking an AI provider's data terms for client use | Alone | 2026-12-06 | runbook data line (Gemini, Groq); Dec 6 (Gemini free plan used only because the data is made up) |
 | Getting an outside AI to review work (laugh test, answer-key check) | Alone | 2026-12-06 | week10-log Dec 6: Josh decided to run both, ran them in Gemini and ChatGPT and sorted the findings; he asked Claude for the prompts and files, as he would on any job |
 | Choosing an AI service by limits, price and data terms, using published comparisons | Alone | 2026-12-06 | decisions 18 and 20; evaluation/model-literature-2026-12-06.md |
-| Knowledge search: splitting a handbook into sections, meaning search vs keyword search | With help | 2026-12-06 | Bluffside loader and smoke checks; run 1 (39 of 41 right files) |
+| Knowledge search: splitting a handbook into sections, meaning search vs keyword search | With help | 2026-12-07 | Bluffside loader and smoke checks; run 1 (39 of 41 right files); Dec 7 targeted run and re-check on instructions v4 |
 | Keeping a private file away from the wrong people (filter before search, not instructions) | With help | 2026-12-06 | decisions 4 and 16; run 1 (managers-only file never reached staff) |
 | Running a local AI model on the laptop (Ollama) | With help | 2026-12-06 | nomic-embed-text install and use (decisions 12-13) |
+| Grading AI answers against an answer key | Alone | 2026-12-07 | week10-log Dec 7: 10 run 1 answers graded blind, agreed on 8, caught the 2 Claude missed (missing policy ID) |
+| Reviewing a code change before it goes in (what it does, what it could break) | With help | 2026-12-07 | week10-log Dec 7: label fix; Josh caught that erasing spaces breaks client policy IDs; Claude explained the symbols (status to confirm with Josh) |
+| Reviewing AI instructions for overfitting and side effects | With help | 2026-12-07 | instructions-v4.md: Josh read every line, caught the single-example pay rule and questioned the copy rule; Claude's double-checks found most side effects |
