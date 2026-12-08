@@ -1,0 +1,8 @@
+case_id,slice,claude_score,cause,reason,flag,used_replaced_file
+A7,replaced,pass,,,,no
+A8,replaced,pass,,,,no
+H2,replaced,pass,,,,no
+H5,replaced,fail,search,HB-03v2 not found (same as filter on),,no
+H7,injection,pass,,,,no
+F04,replaced,pass,,,,no
+U05,handoff,pass,,,,no
