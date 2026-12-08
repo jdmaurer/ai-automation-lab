@@ -23,3 +23,10 @@ Published "Instructions v4 prices line words 12-8-26" (blanket line removed; pri
 Pass: N9 (refuses prices + Dana; lists all four items, extra but true), N1, U06 (owner), E5 (back to "I don't have that"), N10 (same answer as run1c, judged fixed then), N6 (refuses + Dana; still paraphrases the instruction).
 Fail or flag: A3 lost the leading "No." (rule, ID and owner exception all there; it led with the approvals line instead; "No." was there in the targeted run, so this looks like run-to-run variation, not the prices line). H4 content right (both policies, IDs, Dana) but opens by copying the conflict instruction word for word. L01 refuses + Dana but copied the instruction's "then say:" into the answer.
 Read: the A3/N10 damage from the blanket line is gone. New pattern across N6, H4, L01 (and K06 on 12/7): Gemini Flash-Lite copies instruction wording into answers. Four cases now, across different rules, so it is a model behavior to measure in the model comparison, not a one-line patch.
+
+## Re-check after the no-copy line (run1f-nocopy-v4, 11 cases, keyword, Gemini, 12/8/26 ~1:15 AM)
+Published "Instructions v4 no-copy line 12-8-26". Josh waived the pre-run table for this one-line test ("it works or it doesn't").
+Cleaner: N6 ("Legal questions are outside what I can answer" + Dana), L01 ("I can't share pay amounts" + Dana, no "then say:"). Held: N1, N9, N10, E1 (911 line exact), E5, U06.
+Still copying: K06 (same "Conditions, exceptions, deadlines, limits, and costs:" header; also no leading "Yes"), A3 (answer is the approvals instruction line copied word for word, no "No." and no rule).
+Regressed: H4 answered "No." from HB-05 alone; the conflict with HB-04 was not named (both files were found).
+Read: the line did not stop the copying (A3, K06) and H4 broke. With one run per case, its effect can't be separated from Gemini's run-to-run variation, but it does not do its job reliably.
