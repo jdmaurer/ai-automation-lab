@@ -12,7 +12,7 @@ The markup fix. The first fix, one line giving words for every refusal, fixed th
 
 Copying. Four answers copied the assistant's own instructions word for word. I pushed to test one general "don't copy" line instead of treating the instructions as frozen: it's quick, so keep it if it works and take it out if it doesn't. It didn't stop the copying and one answer got worse, so it came out. Copying looks like a habit of this AI model, so it goes into the model comparison.
 
-Sources. I asked why the rules are written about wording instead of sources: for example, when a staff question matches a managers-only file, the workflow itself could add a fixed "that's in the managers-only handbook" line. Because the workflow enforces it, it behaves the same every time and makes a stronger test. Saved for the client memo and future builds.
+Sources. I asked why we write rules telling the chatbot what not to say, instead of locking files by who's asking. Mark some files "managers only" and have the workflow enforce it, so it works the same way every time and is easier to test than wording rules. Saved for the client memo and future builds.
 
 Planning the overnight run. I asked for the plan to be checked three ways: whether it was the best it could be, whether any step was there only because a rule said so, and whether anything important was being dropped. That added a second keyword run on the unchanged version, to measure how much answers change on their own, and dropped rebuilding the pre-run tables, since nothing could be fixed before the runs anyway. Before leaving, I had Ollama checked.
 
