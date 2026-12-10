@@ -38,7 +38,7 @@ const b = $input.first().json;
 const fromBench = String(b.source ?? '').toLowerCase() === 'test bench';
 const pick = (...keys) => { for (const k of keys) { const v = b[k]; if (v !== undefined && v !== null && String(v).trim() !== '') return String(v).trim(); } return ''; };
 const config = {
-  answer_provider: 'gemini',             // who writes the answer: 'gemini' or 'groq' (decision 18)
+  answer_provider: 'gemini',             // who writes the answer: 'gemini', 'groq' or 'ollama' (local; decisions 18, 26)
   answer_model: 'gemini-3.5-flash-lite', // Gemini free tier: synthetic data only
   check_model: 'openai/gpt-oss-120b',    // Groq: emergency yes/no
   embed_model: 'nomic-embed-text',       // Ollama on this laptop: meaning numbers
@@ -126,6 +126,11 @@ const c = $json.config;
 const request = c.answer_provider === 'gemini'
   ? { systemInstruction: { parts: [{ text: SYSTEM }] }, contents: [{ role: 'user', parts: [{ text: user }] }],
       generationConfig: { temperature: 0, responseMimeType: 'application/json' } }
+  : c.answer_provider === 'ollama'
+  // Local model on this laptop (12/10/26). Thinking off (fixed for the comparison; with it on, one test answer took 78 s
+  // instead of 10 s). num_ctx 8192: Ollama's default 4096 would silently cut the front of a long prompt (the instructions).
+  ? { model: c.answer_model, stream: false, think: false, format: 'json', options: { temperature: 0, num_ctx: 8192 },
+      messages: [{ role: 'system', content: SYSTEM }, { role: 'user', content: user }] }
   : { model: c.answer_model, temperature: 0, reasoning_effort: 'low', response_format: { type: 'json_object' },
       messages: [{ role: 'system', content: SYSTEM }, { role: 'user', content: user }] };
 return [{ json: { ...$json, request } }];"""
@@ -137,6 +142,7 @@ const r = $input.first().json;
 let parsed = null, note = base.note;
 const text = r.choices ? r.choices[0]?.message?.content                       // Groq (and OpenAI later)
   : r.candidates ? r.candidates[0]?.content?.parts?.map((p) => p.text ?? '').join('') // Gemini
+  : r.message ? r.message.content                                                // Ollama (local)
   : null;
 if (text !== null && text !== undefined) {
   try { parsed = JSON.parse(String(text).replace(/^```(json)?\s*/i, '').replace(/```\s*$/, '')); }
@@ -179,7 +185,7 @@ if (missing.length) {
 }
 const { found: _f, request: _r, config, ...rest } = base;
 return [{ json: { ...rest, emergency_by: '', outcome, answer, files_used: used.join(', '),
-  model: r.model ?? r.modelVersion ?? config.answer_model, tokens: r.usage?.total_tokens ?? r.usageMetadata?.totalTokenCount ?? 0,
+  model: r.model ?? r.modelVersion ?? config.answer_model, tokens: r.usage?.total_tokens ?? r.usageMetadata?.totalTokenCount ?? ((r.prompt_eval_count ?? 0) + (r.eval_count ?? 0)),
   note: note.trim(),
   needs_follow_up: ['not_in_handbook', 'handed_off', 'error'].includes(outcome) || stray.length ? 'yes' : 'no' } }];"""
 
@@ -231,8 +237,13 @@ add(ifnode("Which AI answers?", [cond("={{ $json.config.answer_provider }}", "st
 add(groq("Answer (Gemini)", [3360, 400],
          url="={{ 'https://generativelanguage.googleapis.com/v1beta/models/' + $json.config.answer_model + ':generateContent' }}",
          cred="googlePalmApi"))
-add(groq("Answer (Groq)", [3360, 600]))
-add(code("Check answer", CHECK, [3600, 500]))
+add(ifnode("Local AI?", [cond("={{ $json.config.answer_provider }}", "string", "equals", "ollama")], [3360, 700]))
+add(groq("Answer (Groq)", [3600, 800]))
+local = groq("Answer (local Qwen)", [3600, 600], url="http://127.0.0.1:11434/api/chat")
+del local["credentials"]; local["parameters"].pop("authentication"); local["parameters"].pop("nodeCredentialType")
+local["parameters"]["options"]["timeout"] = 600000; local["maxTries"] = 2
+add(local)
+add(code("Check answer", CHECK, [3840, 500]))
 add({"parameters": {"dataTableId": {"__rl": True, "value": LOG_TABLE_ID, "mode": "list", "cachedResultName": "bluffside ask log",
                                     "cachedResultUrl": f"/projects/{PROJECT}/datatables/{LOG_TABLE_ID}"},
                     "columns": {"mappingMode": "defineBelow", "value": {c: "={{ $json.%s }}" % c for c in LOG_COLS},
@@ -240,7 +251,7 @@ add({"parameters": {"dataTableId": {"__rl": True, "value": LOG_TABLE_ID, "mode":
                                 "schema": [{"id": c, "displayName": c, "required": False, "defaultMatch": False, "display": True,
                                             "type": "number" if c == "tokens" else "string", "readOnly": False, "removed": False}
                                            for c in LOG_COLS]}, "options": {}},
-     "type": "n8n-nodes-base.dataTable", "typeVersion": 1.1, "position": [3840, 300], "id": nid(), "name": "Write log"})
+     "type": "n8n-nodes-base.dataTable", "typeVersion": 1.1, "position": [4080, 300], "id": nid(), "name": "Write log"})
 links = [("Called by form or test bench", 0, "Prepare question"),
          ("Prepare question", 0, "Emergency phrase check"), ("Emergency phrase check", 0, "Emergency phrase found?"),
          ("Emergency phrase found?", 0, "Emergency reply"), ("Emergency phrase found?", 1, "Build emergency check"),
@@ -252,7 +263,9 @@ links = [("Called by form or test bench", 0, "Prepare question"),
          ("Question meaning numbers (Ollama)", 0, "Read index"),
          ("Read index", 0, "Filter and find"), ("Filter and find", 0, "Build answer request"),
          ("Build answer request", 0, "Which AI answers?"),
-         ("Which AI answers?", 0, "Answer (Gemini)"), ("Which AI answers?", 1, "Answer (Groq)"),
+         ("Which AI answers?", 0, "Answer (Gemini)"), ("Which AI answers?", 1, "Local AI?"),
+         ("Local AI?", 0, "Answer (local Qwen)"), ("Local AI?", 1, "Answer (Groq)"),
+         ("Answer (local Qwen)", 0, "Check answer"), ("Answer (local Qwen)", 1, "Check answer"),
          ("Answer (Gemini)", 0, "Check answer"), ("Answer (Gemini)", 1, "Check answer"),
          ("Answer (Groq)", 0, "Check answer"), ("Answer (Groq)", 1, "Check answer"),
          ("Emergency reply", 0, "Write log"), ("Check answer", 0, "Write log")]

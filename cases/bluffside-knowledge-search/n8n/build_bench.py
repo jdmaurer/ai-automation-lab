@@ -23,8 +23,8 @@ const only = String(f['Cases (blank = all 60)'] ?? '').split(/[\s,]+/).map((s) =
 const unknown = only.filter((id) => !KEY.some((k) => k.id === id));
 if (unknown.length) throw new Error(`Not in the test set: ${unknown.join(', ')}`);
 const ai = String(f['Answer AI'] ?? '').toLowerCase();
-const provider = ai.startsWith('groq') ? 'groq' : 'gemini';
-const model = provider === 'groq' ? 'openai/gpt-oss-120b' : 'gemini-3.5-flash-lite';
+const provider = ai.startsWith('groq') ? 'groq' : ai.startsWith('qwen') ? 'ollama' : 'gemini';
+const model = { groq: 'openai/gpt-oss-120b', ollama: 'qwen3:8b', gemini: 'gemini-3.5-flash-lite' }[provider];
 const filter = !String(f['Replaced-file filter'] ?? 'On').toLowerCase().startsWith('off');
 const wait = Math.max(0, Number(f['Seconds between cases'] ?? 5) || 0);
 return KEY.filter((k) => !only.length || only.includes(k.id)).map((k) => ({ json: {
@@ -68,11 +68,11 @@ add({"parameters": {"formTitle": "Bluffside test run",
          {"fieldLabel": "Replaced-file filter", "fieldType": "dropdown", "requiredField": True,
           "fieldOptions": {"values": [{"option": "On"}, {"option": "Off (diagnostic run only)"}]}},
          {"fieldLabel": "Answer AI", "fieldType": "dropdown", "requiredField": True,
-          "fieldOptions": {"values": [{"option": "Gemini (default)"}, {"option": "Groq"}]}},
+          "fieldOptions": {"values": [{"option": "Gemini (default)"}, {"option": "Groq"}, {"option": "Qwen (local)"}]}},
          {"fieldLabel": "Seconds between cases", "fieldType": "number", "requiredField": True, "placeholder": "5"}]},
      "options": {}},
      "type": "n8n-nodes-base.formTrigger", "typeVersion": 2.2, "name": "Start a test run",
-     "webhookId": "c3d1b2a4-6e5f-4a7b-8c9d-0e1f2a3b4c5d"}, [0, 300])
+     "webhookId": "f4562227-e85a-4034-a551-05b059799b21"}, [0, 300])
 code("Cases to run", CASES, [240, 300])
 add({"parameters": {"batchSize": 1, "options": {}}, "type": "n8n-nodes-base.splitInBatches", "typeVersion": 3,
      "name": "One case at a time"}, [480, 300])
