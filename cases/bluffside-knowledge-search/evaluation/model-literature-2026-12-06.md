@@ -38,3 +38,9 @@ Model comparison candidates: Gemini Flash-Lite (free, hosted), Groq gpt-oss-120b
 - Example rows from it: Qwen3 VL 8B Instruct scored 86 on hallucination and 75 on structured output at about $0.00065 a run; Gemini 3 Flash Preview 91 hallucination, 83 structured output.
 - Reddit: the web search didn't return Reddit threads directly. If Josh finds threads (r/n8n, r/LocalLLaMA), paste them in and Claude adds what they report here, marked as practitioner opinion.
 - Rule for this file: leaderboards and n8n's benchmark are evidence from other people's tasks; marketing lists are leads only; our 60 cases decide for Bluffside.
+
+## n8n benchmark recheck (12/9/26)
+- The live page is gone: n8n.io/ai-benchmark/ now redirects to n8n's home page (checked in the browser pane 12/9/26). Only a search-engine copy about 315 days old was readable.
+- That copy has none of our exact models: no Gemini 3.5 Flash-Lite, no GPT-5.4 nano, no plain Qwen3 8B. Nearest entries: Gemini 2.5 Flash-Lite overall 56; Qwen3 VL 8B Instruct overall 63, hallucination 86, speed 19; gpt-oss-120b overall 62, hallucination 37, structured output 25 (higher is better on every column).
+- Use: nothing to cut a candidate on. One watch item: gpt-oss-120b scored low on hallucination and structured output there, so check its JSON replies and made-up details closely in our run.
+- n8n community thread: results for reasoning models (gpt-oss-120b, Gemini Flash-Lite) swing a lot with the reasoning-effort setting, so record each model's setting and keep it fixed for the comparison.
