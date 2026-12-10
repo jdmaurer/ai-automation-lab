@@ -413,3 +413,6 @@ Josh explicitly wants browser-connected guidance to prevent bad navigation direc
 - Josh's rule for cheap changes: test it; if it works keep it, if not take it out. Don't freeze out a one-line test for the sake of "frozen."
 - Josh asks for double-checks repeatedly; each one must name real gaps or say plainly nothing changed. Check for overfitting (a rule that only fits one test question), for filler written to reassure, and for steps kept only because a rule said so.
 - Scoring: identical answers between runs carry the same score, matched by case and answer, never by answer text alone (the same "I don't have that" text is right for one case and wrong for another).
+
+## 2026-12-09
+- Josh dictates by microphone. "Grok" in his messages is voice-to-text for Groq (the company that hosts gpt-oss-120b); never correct or explain it. Read any odd spelling as transcription and answer what he meant, without comment. (He has had to raise this about five times in two days.)
