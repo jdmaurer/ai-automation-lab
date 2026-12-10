@@ -157,6 +157,15 @@ if (parsed && typeof parsed.answer === 'string' && parsed.answer.trim()) {
   outcome = 'error';
 }
 const found = base.found.map((c) => c.file_key);
+// 12/9/26 (Groq run): some AIs write a label with its version ("HB-04v1") where the file's label is "HB-04".
+// Match it only to a file the search found with that same policy and version, so a replaced version
+// ("HB-03v1" when only HB-03 version 2 was found) still counts as a file that wasn't found.
+used = used.map((u) => {
+  if (found.includes(u)) return u;
+  const m = u.match(/^(.+?)[\s,]*v(?:ersion)?\s*(\d+)$/i);   // "HB-04v1", "HB-04 v1", "HB-04, version 1"
+  const c = m && base.found.find((x) => x.policy === m[1].trim() && String(x.version) === m[2]);
+  return c ? c.file_key : u;
+}).filter((u, i, a) => a.indexOf(u) === i);
 const stray = used.filter((u) => !found.includes(u));
 if (stray.length) note += `Cited a file that wasn't found: ${stray.join(', ')}. `;
 // Every answer names its policy (a rule does this, not a hope): if the AI used a file but didn't name it,

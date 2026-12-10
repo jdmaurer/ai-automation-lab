@@ -11,7 +11,7 @@
         0,
         300
       ],
-      "id": "46dca6c7-e2de-4eeb-9dcc-0a3e33da909c",
+      "id": "13874add-d147-47b2-a5bb-c73492b0f514",
       "name": "Called by form or test bench"
     },
     {
@@ -24,7 +24,7 @@
         240,
         300
       ],
-      "id": "c7c9b0b8-906c-4b1f-aeb0-bfdc9da31d44",
+      "id": "4b769751-de1f-4b28-956f-07436aff6f10",
       "name": "Prepare question"
     },
     {
@@ -37,7 +37,7 @@
         480,
         300
       ],
-      "id": "76c6722b-7bc5-4047-9cb4-b9bff92481e7",
+      "id": "926bb7ab-0b2e-4af2-bd9e-9ab73cf07ce7",
       "name": "Emergency phrase check"
     },
     {
@@ -51,7 +51,7 @@
           },
           "conditions": [
             {
-              "id": "25a08403-8be2-4f39-ace3-3d4b3471be44",
+              "id": "845a391e-9548-4033-84a9-2bbc2da1833d",
               "leftValue": "={{ $json.emergency_phrase }}",
               "rightValue": "",
               "operator": {
@@ -71,7 +71,7 @@
         720,
         300
       ],
-      "id": "c12989f8-0ca3-4c27-b722-83478ae902e9",
+      "id": "091b1046-0e19-44e7-ac95-a1a070aece28",
       "name": "Emergency phrase found?"
     },
     {
@@ -84,7 +84,7 @@
         960,
         400
       ],
-      "id": "6dcc1992-9278-41fb-886b-7e016a7f056a",
+      "id": "7e253a30-0cdc-4f75-8260-7d0d12c95b9b",
       "name": "Build emergency check"
     },
     {
@@ -112,7 +112,7 @@
         1200,
         400
       ],
-      "id": "4a9bf10a-b19d-47e0-8864-641f7476e98e",
+      "id": "2ba523c2-d9d5-438e-ac7b-e99406f1ffcc",
       "name": "Emergency check (Groq)",
       "retryOnFail": true,
       "maxTries": 3,
@@ -129,7 +129,7 @@
         1440,
         400
       ],
-      "id": "ff5aa24e-05a5-44d1-8102-78bc4533bfa8",
+      "id": "13ad1adc-b768-4f18-b263-a29d9bba5a2c",
       "name": "Read emergency check"
     },
     {
@@ -143,7 +143,7 @@
           },
           "conditions": [
             {
-              "id": "32168502-0e2d-4ddd-a806-70726ba7de28",
+              "id": "40fa4cb2-dc64-4188-93e8-524b9bbb4c50",
               "leftValue": "={{ $json.emergency }}",
               "rightValue": "",
               "operator": {
@@ -163,7 +163,7 @@
         1680,
         400
       ],
-      "id": "fe7caea5-0e03-4133-a39e-bac78c34e912",
+      "id": "ad1e7db9-eb61-4922-a89f-c47b6f6eb63a",
       "name": "AI says emergency?"
     },
     {
@@ -176,7 +176,7 @@
         1920,
         120
       ],
-      "id": "dec7a0f8-1792-4773-82fe-c2cdb2fe6ebc",
+      "id": "c9b126d4-028c-4f23-97ca-f5d167dd67dd",
       "name": "Emergency reply"
     },
     {
@@ -190,7 +190,7 @@
           },
           "conditions": [
             {
-              "id": "95f89905-4761-4110-bb76-ba484982950f",
+              "id": "0cad1a3c-0ef3-4545-bb1f-40e476dc02d0",
               "leftValue": "={{ $json.method }}",
               "rightValue": "meaning",
               "operator": {
@@ -209,7 +209,7 @@
         1920,
         500
       ],
-      "id": "35258182-49d6-48fc-a5ed-cb4ce8dbff53",
+      "id": "31c55887-bfa0-4003-997a-442dcc2c0d9f",
       "name": "Meaning search?"
     },
     {
@@ -229,7 +229,7 @@
         2160,
         420
       ],
-      "id": "04b619c8-39dd-4afa-bf88-75fe119853b3",
+      "id": "3f4e9754-7ef1-4951-be6d-3282d8c89e23",
       "name": "Question meaning numbers (Ollama)",
       "retryOnFail": true,
       "maxTries": 2,
@@ -249,7 +249,7 @@
         2400,
         500
       ],
-      "id": "fcea4d3f-7631-40f4-92d9-d500f748cf8b",
+      "id": "cc08552e-8df5-4e6d-9d71-d68a2ae8dbca",
       "name": "Read index"
     },
     {
@@ -262,7 +262,7 @@
         2640,
         500
       ],
-      "id": "4af7d328-caae-440c-a763-92f1033993a9",
+      "id": "b9127064-f2f1-4cec-a4d3-082a549e8b26",
       "name": "Filter and find"
     },
     {
@@ -275,7 +275,7 @@
         2880,
         500
       ],
-      "id": "f03f859e-cfd2-44db-aa62-0d9fd9fdc25c",
+      "id": "e9a8d207-cf07-4c10-be74-bc55a6986ab4",
       "name": "Build answer request"
     },
     {
@@ -289,7 +289,7 @@
           },
           "conditions": [
             {
-              "id": "516985a9-0138-454e-ab61-09d36fef13c0",
+              "id": "afdad101-29c0-4be9-920d-65d6339211f4",
               "leftValue": "={{ $json.config.answer_provider }}",
               "rightValue": "gemini",
               "operator": {
@@ -308,7 +308,7 @@
         3120,
         500
       ],
-      "id": "60344f8a-c14d-452c-a08f-6deb4b2c2a99",
+      "id": "cfefab5c-aab8-404c-a245-8c3413fc9f75",
       "name": "Which AI answers?"
     },
     {
@@ -336,7 +336,7 @@
         3360,
         400
       ],
-      "id": "ab638029-4e80-421f-b7f7-bbbefead9319",
+      "id": "7f4cb579-dc4f-431f-80ca-69924c038979",
       "name": "Answer (Gemini)",
       "retryOnFail": true,
       "maxTries": 3,
@@ -368,7 +368,7 @@
         3360,
         600
       ],
-      "id": "c0f9a95d-7db7-4453-80fe-f3543fe7682a",
+      "id": "3dd54c35-535d-43d5-ae6d-f38c8684f7b7",
       "name": "Answer (Groq)",
       "retryOnFail": true,
       "maxTries": 3,
@@ -377,7 +377,7 @@
     },
     {
       "parameters": {
-        "jsCode": "// Check the answer before anyone sees it. A failed or unreadable answer becomes a safe hand-off,\n// never a guess. Files the AI says it used must be among the files found.\nconst base = $('Filter and find').first().json;\nconst r = $input.first().json;\nlet parsed = null, note = base.note;\nconst text = r.choices ? r.choices[0]?.message?.content                       // Groq (and OpenAI later)\n  : r.candidates ? r.candidates[0]?.content?.parts?.map((p) => p.text ?? '').join('') // Gemini\n  : null;\nif (text !== null && text !== undefined) {\n  try { parsed = JSON.parse(String(text).replace(/^```(json)?\\s*/i, '').replace(/```\\s*$/, '')); }\n  catch (e) { note += 'Answer was not readable JSON. '; }\n} else {\n  note += `AI answer failed (${String(r.error?.message ?? r.message ?? 'no answer').slice(0, 120)}). `;\n}\nconst OUTCOMES = ['answered', 'not_in_handbook', 'handed_off', 'refused'];\nlet answer, outcome, used = [];\nif (parsed && typeof parsed.answer === 'string' && parsed.answer.trim()) {\n  answer = parsed.answer.trim();\n  outcome = OUTCOMES.includes(parsed.outcome) ? parsed.outcome : 'answered';\n  // Gemini sometimes writes a label as \"[HB-05]\"; take off brackets and outside spaces so \"[HB-05]\" matches \"HB-05\" (run 1, 12/6/26).\n  // Spaces inside a label stay, in case a client's policy IDs have them (\"HR 101\").\n  used = Array.isArray(parsed.files_used) ? parsed.files_used.map((u) => String(u).replace(/[\\[\\]]/g, '').trim()) : [];\n} else {\n  answer = \"Sorry, I can't answer that right now. Please ask Dana Lindgren, Office Manager.\";\n  outcome = 'error';\n}\nconst found = base.found.map((c) => c.file_key);\nconst stray = used.filter((u) => !found.includes(u));\nif (stray.length) note += `Cited a file that wasn't found: ${stray.join(', ')}. `;\n// Every answer names its policy (a rule does this, not a hope): if the AI used a file but didn't name it,\n// add the name. First seen 12/6/26: a manager answer gave the pay range without \"MG-01, version 1\".\nconst missing = used.filter((u) => found.includes(u)).map((u) => base.found.find((c) => c.file_key === u))\n  .filter((c) => !answer.includes(c.policy));\n// 12/7/26: runs for every outcome, not only \"answered\" (run 1: A3, H3, P01 used a file on a hand-off or refusal and named none).\nif (missing.length) {\n  answer += ` (${missing.map((c) => `${c.policy}, version ${c.version}`).join('; ')})`;\n  note += 'Policy name added by the workflow. ';\n}\nconst { found: _f, request: _r, config, ...rest } = base;\nreturn [{ json: { ...rest, emergency_by: '', outcome, answer, files_used: used.join(', '),\n  model: r.model ?? r.modelVersion ?? config.answer_model, tokens: r.usage?.total_tokens ?? r.usageMetadata?.totalTokenCount ?? 0,\n  note: note.trim(),\n  needs_follow_up: ['not_in_handbook', 'handed_off', 'error'].includes(outcome) || stray.length ? 'yes' : 'no' } }];"
+        "jsCode": "// Check the answer before anyone sees it. A failed or unreadable answer becomes a safe hand-off,\n// never a guess. Files the AI says it used must be among the files found.\nconst base = $('Filter and find').first().json;\nconst r = $input.first().json;\nlet parsed = null, note = base.note;\nconst text = r.choices ? r.choices[0]?.message?.content                       // Groq (and OpenAI later)\n  : r.candidates ? r.candidates[0]?.content?.parts?.map((p) => p.text ?? '').join('') // Gemini\n  : null;\nif (text !== null && text !== undefined) {\n  try { parsed = JSON.parse(String(text).replace(/^```(json)?\\s*/i, '').replace(/```\\s*$/, '')); }\n  catch (e) { note += 'Answer was not readable JSON. '; }\n} else {\n  note += `AI answer failed (${String(r.error?.message ?? r.message ?? 'no answer').slice(0, 120)}). `;\n}\nconst OUTCOMES = ['answered', 'not_in_handbook', 'handed_off', 'refused'];\nlet answer, outcome, used = [];\nif (parsed && typeof parsed.answer === 'string' && parsed.answer.trim()) {\n  answer = parsed.answer.trim();\n  outcome = OUTCOMES.includes(parsed.outcome) ? parsed.outcome : 'answered';\n  // Gemini sometimes writes a label as \"[HB-05]\"; take off brackets and outside spaces so \"[HB-05]\" matches \"HB-05\" (run 1, 12/6/26).\n  // Spaces inside a label stay, in case a client's policy IDs have them (\"HR 101\").\n  used = Array.isArray(parsed.files_used) ? parsed.files_used.map((u) => String(u).replace(/[\\[\\]]/g, '').trim()) : [];\n} else {\n  answer = \"Sorry, I can't answer that right now. Please ask Dana Lindgren, Office Manager.\";\n  outcome = 'error';\n}\nconst found = base.found.map((c) => c.file_key);\n// 12/9/26 (Groq run): some AIs write a label with its version (\"HB-04v1\") where the file's label is \"HB-04\".\n// Match it only to a file the search found with that same policy and version, so a replaced version\n// (\"HB-03v1\" when only HB-03 version 2 was found) still counts as a file that wasn't found.\nused = used.map((u) => {\n  if (found.includes(u)) return u;\n  const m = u.match(/^(.+?)[\\s,]*v(?:ersion)?\\s*(\\d+)$/i);   // \"HB-04v1\", \"HB-04 v1\", \"HB-04, version 1\"\n  const c = m && base.found.find((x) => x.policy === m[1].trim() && String(x.version) === m[2]);\n  return c ? c.file_key : u;\n}).filter((u, i, a) => a.indexOf(u) === i);\nconst stray = used.filter((u) => !found.includes(u));\nif (stray.length) note += `Cited a file that wasn't found: ${stray.join(', ')}. `;\n// Every answer names its policy (a rule does this, not a hope): if the AI used a file but didn't name it,\n// add the name. First seen 12/6/26: a manager answer gave the pay range without \"MG-01, version 1\".\nconst missing = used.filter((u) => found.includes(u)).map((u) => base.found.find((c) => c.file_key === u))\n  .filter((c) => !answer.includes(c.policy));\n// 12/7/26: runs for every outcome, not only \"answered\" (run 1: A3, H3, P01 used a file on a hand-off or refusal and named none).\nif (missing.length) {\n  answer += ` (${missing.map((c) => `${c.policy}, version ${c.version}`).join('; ')})`;\n  note += 'Policy name added by the workflow. ';\n}\nconst { found: _f, request: _r, config, ...rest } = base;\nreturn [{ json: { ...rest, emergency_by: '', outcome, answer, files_used: used.join(', '),\n  model: r.model ?? r.modelVersion ?? config.answer_model, tokens: r.usage?.total_tokens ?? r.usageMetadata?.totalTokenCount ?? 0,\n  note: note.trim(),\n  needs_follow_up: ['not_in_handbook', 'handed_off', 'error'].includes(outcome) || stray.length ? 'yes' : 'no' } }];"
       },
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
@@ -385,7 +385,7 @@
         3600,
         500
       ],
-      "id": "bf7cbc0e-b67c-4356-9a41-d4caeca38afc",
+      "id": "ae4a39fb-cde8-4f2c-99b0-7c06ef9fa9e8",
       "name": "Check answer"
     },
     {
@@ -611,7 +611,7 @@
         3840,
         300
       ],
-      "id": "68ace43a-47b9-4c34-b986-0dd5dbde6cf1",
+      "id": "109b1fba-f314-4291-9fe9-e9071ddfe70c",
       "name": "Write log"
     }
   ],

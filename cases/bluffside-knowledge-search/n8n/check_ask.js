@@ -45,6 +45,10 @@ const run = async (name, input, refs = {}, ctx = {}) => {
       const stray = await run('Check answer', { choices: [{ message: { content: '{"answer":"x","files_used":["MG-01"],"outcome":"answered"}' } }] }, { 'Filter and find': f });
       const broken = await run('Check answer', { error: { message: 'timeout' } }, { 'Filter and find': f });
       console.log('check answer:', good.outcome, good.files_used, good.needs_follow_up, good.tokens, '|', stray.needs_follow_up, stray.note, '|', broken.outcome, broken.answer.slice(0, 30), broken.note);
+      // 12/9/26 label fix: "HB-07v1" matches found HB-07 and gets its ID added; a version that wasn't found stays a stray.
+      const v1 = await run('Check answer', { choices: [{ message: { content: '{"answer":"Pay is reviewed every March.","files_used":["HB-07v1"],"outcome":"answered"}' } }] }, { 'Filter and find': f });
+      const old = await run('Check answer', { choices: [{ message: { content: '{"answer":"x","files_used":["HB-07v2"],"outcome":"answered"}' } }] }, { 'Filter and find': f });
+      console.log('label fix:', v1.files_used, JSON.stringify(v1.answer.slice(-20)), v1.note || 'no note', '| wrong version:', old.files_used, old.note);
       console.log('log row keys present:', ['correlation_id','asked_at','source','case_id','asked_as','method','question','outcome','emergency_by','files_found','files_used','answer','needs_follow_up','note','removed','found_detail','model','tokens'].every((k) => k in good));
     }
   }

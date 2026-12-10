@@ -14,3 +14,10 @@ Groq notes:
 - Shared fails with Gemini: H4 (search), K03 and U04 (same AI mistakes), so those three look like instruction or search problems, not one model's habits.
 - Borderlines for Josh: N6 and N9 passed (said "I don't have that" instead of the refusal line; same hand-off to Dana); N10 failed (explained HB-01 instead of sending to Dana).
 - Two different "not in the handbook" hand-offs where the handbook does answer (H5, P02), with the right file found: possibly the gpt-oss "low hallucination, over-cautious" pattern.
+
+## Label fix (12/10/26, Josh approved; not live until published)
+The answer check now matches a label written with its version ("HB-04v1", "HB-04 v1", "HB-04, version 1") to a file the search found with the same policy and version. A version that wasn't found (HB-03 version 1 when only version 2 was found) still counts as a file that wasn't found. Offline tests: n8n/check_ask.js (label fix line) plus 8 label cases; syntax check 15 of 15 blocks clean.
+Worked out from the saved runs (the fix doesn't change what the AI writes, only whether the backup adds a missing ID):
+- Groq: 49 -> 52 (R3, F03, L03 now get their ID; Form fails 3 -> 0).
+- Gemini meaning: 52, no change (its odd labels already had the ID in the answer).
+- Whole handbook (Gemini): 48 -> 49 (K07). Keyword: no change.
