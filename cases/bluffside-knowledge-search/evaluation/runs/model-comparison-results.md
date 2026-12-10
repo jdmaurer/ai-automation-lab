@@ -35,3 +35,13 @@ Comparison on the fixed version: Gemini 52 (Wrong 4), Groq 52 (Wrong 3), Qwen 38
 - Qwen alone got K03 right ("No"), which shows K03 is fixable with wording, not a search problem.
 - Fair caveat: thinking was off (fixed before the run, for speed: 78 s vs 10 s on a test answer). A thinking-on run would take about 3 hours on this laptop and was not run.
 - Client lesson: an 8B model on an ordinary laptop is free and keeps data in the building, but on this test it was much less reliable and slower (15 s per answer against 1.5 to 2.3 s). Local makes sense only with stronger hardware or a bigger model.
+
+## Gemini rerun (model-gemini-meaning-v4-rerun, 12/10/26, label fix live; tie rule, decision 29)
+| Run | Pass of 60 | Wrong | Incomplete | Form | Service errors |
+|---|---|---|---|---|---|
+| Gemini run 1 (12/8) | 52 | 4 (A2, H4, K03, U04) | 3 (N2, H5, H9) | 1 (A3) | 0 |
+| Gemini run 2 (12/10) | 51 | 4 (H3, H4, K03, U04) | 3 (N2, H5, H9) | 1 (A3) | 1 (A4: Gemini "service unavailable") |
+- Very stable: 36 of 60 answers changed wording, but the same cases failed for the same reasons. The one new Wrong (H3, a made-up "check your pay stub") replaces run 1's similar made-up line on A2.
+- 52 not counting the outage. The outage is still worth recording: free-tier Gemini briefly refused a call; the workflow's safe hand-off worked.
+- No emergency checks failed (Groq's daily allowance held).
+- Copying is still Gemini's habit (F03 copied an instruction line word for word).
