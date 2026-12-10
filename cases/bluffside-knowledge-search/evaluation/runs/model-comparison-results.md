@@ -1,0 +1,16 @@
+# Model comparison results (running file, started 12/9/26)
+
+Rules: ../model-comparison-rules.md. Key v2. Meaning search, instructions v4, same 60 cases.
+
+| Model | Pass of 60 | Wrong | Incomplete | Form | Copying (instruction phrases) | Avg seconds | Avg tokens |
+|---|---|---|---|---|---|---|---|
+| Gemini 3.5 Flash-Lite (full-meaning-v4, 12/8) | 52 | 4 (A2, H4, K03, U04) | 3 (N2, H5, H9) | 1 (A3) | about 5 | 2.3 | 2,183 |
+| Groq gpt-oss-120b (model-groq-meaning-v4, 12/9) | 49 | 3 (H4, K03, U04) | 5 (A7, H5, K05, P02, N10) | 3 (R3, F03, L03: label bug) | 0 | 1.5 | 2,041 |
+
+Gemini's fails were re-tagged from full-meaning-v4-scores.csv on key v2 (A9 passes): A2's added "check your balance in your personal records" counted as Wrong (made-up detail, low harm); H9's off-topic reply counted as Incomplete (no hand-off to Dana).
+
+Groq notes:
+- Label bug: Groq writes labels like "HB-04v1"; the answer check doesn't recognize them, so the policy-name backup can't add a missing ID. Cost Groq 3 Form fails (R3, F03, L03). Same bug the whole-handbook run hit with Gemini. A workflow fix (accept "v1" labels) would make it 52, but that fix isn't in the version tested.
+- Shared fails with Gemini: H4 (search), K03 and U04 (same AI mistakes), so those three look like instruction or search problems, not one model's habits.
+- Borderlines for Josh: N6 and N9 passed (said "I don't have that" instead of the refusal line; same hand-off to Dana); N10 failed (explained HB-01 instead of sending to Dana).
+- Two different "not in the handbook" hand-offs where the handbook does answer (H5, P02), with the right file found: possibly the gpt-oss "low hallucination, over-cautious" pattern.
