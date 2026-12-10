@@ -416,3 +416,4 @@ Josh explicitly wants browser-connected guidance to prevent bad navigation direc
 
 ## 2026-12-09
 - Josh dictates by microphone. "Grok" in his messages is voice-to-text for Groq (the company that hosts gpt-oss-120b); never correct or explain it. Read any odd spelling as transcription and answer what he meant, without comment. (He has had to raise this about five times in two days.)
+- n8n: test-bench runs call the Ask workflow's DRAFT, not its published version. After any publish, check the draft's node count (19 for Ask the handbook) before running the bench. Never double-click on a zoomed-out canvas to open a node; use find for the node's ref first. On 12/10/26 the draft lost "Check answer" right after a publish; restored from version history (Versions > the version's ... menu > Restore version).

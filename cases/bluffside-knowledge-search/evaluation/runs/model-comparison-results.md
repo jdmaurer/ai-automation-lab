@@ -21,3 +21,5 @@ Worked out from the saved runs (the fix doesn't change what the AI writes, only 
 - Groq: 49 -> 52 (R3, F03, L03 now get their ID; Form fails 3 -> 0).
 - Gemini meaning: 52, no change (its odd labels already had the ID in the answer).
 - Whole handbook (Gemini): 48 -> 49 (K07). Keyword: no change.
+Live 12/10/26 00:49: published "Label fix 12-10-26". Live check (results-labelfix-check-groq-2.csv): R3, F03, L03 with Groq now all carry their policy ID.
+Slip, fixed: right after publishing, the draft (not the published version) lost its "Check answer" node at 00:50 during Claude's verification clicks on the zoomed-out canvas. Test-bench runs use the draft, so the first 3-case check (labelfix-check-groq) came back empty and wrote 3 near-empty rows to the "bluffside ask log" table. The published version was intact the whole time (19 nodes, checked in version history), so the question form was never affected. Draft restored from the "Label fix 12-10-26" version; second check passed.
