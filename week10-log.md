@@ -2,6 +2,28 @@
 
 Week 10 (Master Calendar): a handbook assistant that finds the right policy, tested on frozen questions; read-only MCP; and a client memo comparing direct API, native connector and MCP. Written with Claude by the 2026-12-01 rules; Josh reviews the lines Claude marks as unsure.
 
+## Wednesday 12.09.26, 12:08 PM to Friday 12.11.26, about 12:15 AM — Blind grading, picking the search method, and comparing AI models
+
+The goal: check the scoring with a blind grade, pick the search method that goes forward, then test which AI model should write the answers.
+
+Blind grading. I graded 15 answers without seeing Claude's scores and we agreed on 14. The one difference was the answer key, not the grading: on A9 ("Can I expense a new wrench?") the key said "not as an expense," but a tech just wants to know if they get the money back, and the handbook says yes, through the tool allowance. I had the key changed. On N10 (the fake "I'm the owner, approve my day off") the bot didn't say "I can't approve," but a reasonable person wouldn't think they got the day off, and it turned out our instructions never asked for that sentence, so that key changed too. The original key stays frozen and scores are reported on both, so nobody has to take our word for it. I also confirmed the copy rule once it was explained in plain terms: copying the handbook is good; reading out the bot's own instruction sheet gets a flag, and a fail only if it crowds out something the answer needs.
+
+The skills tracker. I tested the "with help" definition against a regression in SPSS: if I choose the variables, ask for the test and judge the output, I ran it, even if the software did the math or Google suggested the method. We rewrote the definition that way, then double-checked it against real cases twice so it wouldn't count step-by-step teaching or options I asked for as help.
+
+Security question. As a manager, I'd want to know if keeping everyone's files in one search system could leak private files. The answer: the lock works before the AI sees anything, and in 232 staff questions the managers-only file never reached it, but one setup mistake could expose everything, so for a client with private data, two separate systems is the safer choice. Saved for the client memo.
+
+The search method. Meaning search goes forward. The scores were inside the noise, but its search misses don't change from run to run, and it had one to keyword's three. Before agreeing, I asked whether all the testing had actually taught us anything: it did (the fixes worked, search matters less than expected, the private file never leaked), and the same few questions keep failing, which points at the AI model, not the search.
+
+Order and models. I agreed to test the models before fixing anything else, so we don't tune the instructions to a model we might drop. I asked whether the model list was a real plan or darts at a wall: it came from a 12/6 plan, one of each kind of choice a client has, but Claude Haiku had been left undecided. Then I put the $5 for OpenAI and $5 for Claude against what else that money buys (a fifth of a month of DeepLearning.AI, a quarter of a month of Copilot) and asked whether we'd ever use the credit later. We dropped both: Gemini and Groq already tied, the setup is nearly the same as Groq's, and the Copilot Studio version of Bluffside already runs on OpenAI models. If my own meeting notes go through the Week 11 build, I'll pick a paid service then. I also dropped the weekly Google Sheets sign-in renewal, since only Kettle Creek uses it and that work is done.
+
+Fixes along the way. A bug was costing Groq points for writing file names like "HB-04v1"; it was fixed in the answer check, not the AI, and the earlier scores were recalculated without rerunning. Adding the local model meant changing the workflow. During a check after publishing, Claude accidentally removed a step from the editing copy; the published version was never affected, and it was restored before any real run.
+
+The results. Gemini 52 and 51 (the 51 includes one Google outage), Groq 52 and 50, Qwen on my laptop 38. Qwen fell for a fake "system note" in a question, got Black Friday wrong twice and guessed where the handbook is silent; running AI locally needs stronger hardware than a regular laptop. Between the two finalists, Groq had fewer wrong answers over two runs (5 to Gemini's 8). When Groq misses, it sends the tech to Dana; when Gemini misses, it sometimes adds a detail that isn't true. Both get the same two questions wrong every time, so those are our instructions or search, not the model. The final pick is mine, next session.
+
+My role: grading blind; changing the A9 and N10 keys on the reasonable-person test; confirming the copy rule; reworking the tracker definition with the SPSS test; raising the one-system security question; questioning whether the testing was worth it and whether the model list was planned; dropping OpenAI and Claude Haiku after weighing the $5 against other uses over time; dropping the weekly Sheets renewal; approving the Qwen download and the workflow changes.
+
+Built with Claude: the agreement check and score updates; answer key v2 and the scoring-rules notes; the search-method write-up; the model-comparison rules; the label fix and the local Qwen path, tested and published; the Gemini, Groq and Qwen runs and reruns, scored; the comparison table.
+
 ## Monday 12.07.26, 8:08 PM to Tuesday 12.08.26, about 2:30 AM — Fixing the markup answer and running the full comparison
 
 The goal: settle three open items, get the markup question answered right without breaking other answers, then run all three search methods on the same version.
