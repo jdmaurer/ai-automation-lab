@@ -45,3 +45,19 @@ Comparison on the fixed version: Gemini 52 (Wrong 4), Groq 52 (Wrong 3), Qwen 38
 - 52 not counting the outage. The outage is still worth recording: free-tier Gemini briefly refused a call; the workflow's safe hand-off worked.
 - No emergency checks failed (Groq's daily allowance held).
 - Copying is still Gemini's habit (F03 copied an instruction line word for word).
+
+## Groq rerun (model-groq-meaning-v4-rerun, 12/10/26 11:21 PM, label fix live; tie rule, decision 29)
+| Run | Pass of 60 | Wrong | Incomplete | Form |
+|---|---|---|---|---|
+| Groq run 1 (12/9, label fix applied) | 52 | 3 (H4, K03, U04) | 5 (A7, H5, K05, P02, N10) | 0 |
+| Groq run 2 (12/10) | 50 | 2 (H4, U04) | 6 (H2, H5, K05, P02, N10, R2) | 2 (A10, K03) |
+No rate-limit or failed-answer notes.
+
+## Two runs each, under the rules (fewest Wrong, then fewest Incomplete)
+| Model | Runs | Wrong (total) | Incomplete (total) | Form (total) | Copying | Speed |
+|---|---|---|---|---|---|---|
+| Gemini 3.5 Flash-Lite | 52, 51 (52 without one outage) | 8 | 6 | 2 | yes (several per run) | 2.3 s |
+| Groq gpt-oss-120b | 52, 50 | 5 | 11 | 2 | none | 1.5 s |
+- By the rules Groq comes first: fewer Wrong answers (5 vs 8 over two runs). Gemini's extra Wrongs are small made-up details (A2 run 1, H3 run 2); Groq's extra Incompletes are over-cautious hand-offs ("not in the handbook" when it is: H5, P02 both runs). Groq errs toward "ask Dana"; Gemini errs toward filling gaps.
+- Both share H4 (search) and U04 (wording), so those are instruction or search problems, not model habits. K03 improved on Groq run 2 (no "Yes", content right).
+- Decision is Josh's.
