@@ -14,7 +14,7 @@ Alone = Josh named the goal, or it came from a plan he approved, and he made the
 | Reading and supervising Python scripts | With help | 2026-11-26 | python/ (first call, failure tests, scorer) |
 | Setting up API keys and connections (Groq, Gemini, n8n, Gmail app password, Google Sheets, Ollama) | With help | 2026-12-06 | week9-log Nov 25-26; Dec 4; week10-log Dec 6 (Ollama install, Sheets sign-in renewal) |
 | Pre-run check: test files against the prompt and reader | With help | 2026-12-07 | ASSISTANT_WORKING_CONTEXT Nov 30 rule; bluffside-knowledge-search/evaluation/pre-run-check-2026-12-06.md (both misses predicted); Dec 7: Josh asked whether K06 could have passed, which led to the pre-run table (evaluation/prerun-table/, 11 of 14 caught on run 1) |
-| Fixing a scorer and answer key | Alone | 2026-12-09 | evaluation/README run 1 walk-through (Nov 30, with help); Dec 9: Josh caught that the A9 key graded a label, not what a tech needs, and set the N10 key by the reasonable-person test; key v2 with v1 frozen (to confirm with Josh) |
+| Fixing a scorer and answer key | Alone | 2026-12-09 | evaluation/README run 1 walk-through (Nov 30, with help); Dec 9: Josh caught that the A9 key graded a label, not what a tech needs, and set the N10 key by the reasonable-person test; key v2 with v1 frozen |
 | Building in Copilot Studio | With help | Week 7 | Bluffside; DataCamp course planned |
 | Spending cap on an AI service | With help | 2026-12-04 | v0.4 daily AI-read limit, two-drop test |
 | Failure alert and no-output alert | With help | 2026-12-04 | Kettle Creek - Alerts; forced error, both emails received |
