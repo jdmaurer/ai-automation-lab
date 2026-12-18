@@ -61,4 +61,4 @@ Mostly answered and right means the assistant saves Dana time. Many hand-offs on
 
 ## Lab setup
 
-In this lab, the workflow maintainer is Josh, and everything runs on his laptop: n8n at http://localhost:5678 and Ollama. The handbook folder is C:\Users\joshu\.n8n-files\bluffside\handbook. The Question form runs in test mode, not published. A client pilot would use a hosted setup with a published form and staff sign-in (see the client memo).
+In this lab, the workflow maintainer is Josh, and everything runs on his laptop: n8n at http://localhost:5678 and Ollama. The handbook folder is C:\Users\joshu\.n8n-files\bluffside\handbook. The Question form is published (12/17/26, for DEMO-07), reachable only on that laptop. A client pilot would use a hosted setup with a published form and staff sign-in (see the client memo).

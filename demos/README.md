@@ -12,6 +12,7 @@ Every build ends with a short screen recording (decision 3 in [CURRENT_STATE.md]
 | [DEMO-04](demo-04-handbook-helper.md) | Staff get handbook answers and file time off without calling the office | [Bluffside Handbook Helper](../cases/bluffside-handbook-helper/), Copilot Studio + agent flow | 2026-11-08 | silent, MP4 | Raw recorded; editing and voice in the marketing track |
 | [DEMO-05](demo-05-inbox-triage.md) | The inbox sorts itself, drafts wait for approval, a hidden instruction and a resend change nothing | [Driftless inbox triage](../cases/driftless-inbox-triage/), Power Automate + AI Builder + Dataverse | 2026-12-01 | MP4 | Raw recorded |
 | [DEMO-06](demo-06-paperwork-intake.md) | A handwritten work order becomes a checked spreadsheet row; a resend is entered once; an unknown supplier goes to a person | [Kettle Creek paperwork intake](../cases/invoice-review-queue/), n8n + Groq and Gemini + Google Sheets | 2026-12-04 | MP4 | Raw recorded |
+| [DEMO-07](demo-07-handbook-private-files.md) | Pay ranges stay managers-only; a question the handbook can't answer is flagged for the office manager | [Bluffside knowledge search](../cases/bluffside-knowledge-search/), n8n + Groq + Ollama | Not yet | | Planned |
 
 ## New record checklist
 
