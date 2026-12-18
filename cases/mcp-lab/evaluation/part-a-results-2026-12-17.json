@@ -1,0 +1,145 @@
+[
+  {
+    "kind": "server",
+    "test": "connect",
+    "http_status": 200,
+    "ms": 227,
+    "session": "yes",
+    "server": "{\"name\":\"Microsoft Learn MCP Server\",\"version\":\"1.0.0\"}",
+    "protocol": "2025-06-18",
+    "capabilities": "{\"logging\":{},\"prompts\":{},\"resources\":{},\"tools\":{}}",
+    "preview": ""
+  },
+  {
+    "kind": "tool",
+    "test": "inventory",
+    "tool": "microsoft_docs_search",
+    "description": "Search official Microsoft/Azure documentation to find the most relevant and trustworthy content for a user's query. This tool returns up to 10 high-quality content chunks (each max 500 tokens), extracted from Microsoft Learn and other official sources. Each result includes the article title, URL, an",
+    "inputs": "query (string)",
+    "required": "",
+    "annotations": "{\"title\":\"Microsoft Docs Search\",\"destructiveHint\":false,\"idempotentHint\":true,\"readOnlyHint\":true}",
+    "preview": ""
+  },
+  {
+    "kind": "tool",
+    "test": "inventory",
+    "tool": "microsoft_docs_fetch",
+    "description": "Fetch and convert a Microsoft Learn documentation webpage to markdown format. This tool retrieves the latest complete content of Microsoft documentation webpages including Azure, .NET, Microsoft 365, and other Microsoft technologies.\n\n## When to Use This Tool\n- When search results provide incomplete",
+    "inputs": "url (string)",
+    "required": "url",
+    "annotations": "{\"title\":\"Microsoft Docs Fetch\",\"destructiveHint\":false,\"idempotentHint\":true,\"readOnlyHint\":true}",
+    "preview": ""
+  },
+  {
+    "kind": "tool",
+    "test": "inventory",
+    "tool": "microsoft_code_sample_search",
+    "description": "Search for code snippets and examples in official Microsoft Learn documentation. This tool retrieves relevant code samples from Microsoft documentation pages providing developers with practical implementation examples and best practices for Microsoft/Azure products and services related coding tasks.",
+    "inputs": "query (string); language (string)",
+    "required": "query",
+    "annotations": "{\"title\":\"Microsoft Code Sample Search\",\"destructiveHint\":false,\"idempotentHint\":true,\"readOnlyHint\":true}",
+    "preview": ""
+  },
+  {
+    "kind": "other",
+    "test": "inventory: prompts",
+    "http_status": 200,
+    "count": 0,
+    "preview": ""
+  },
+  {
+    "kind": "other",
+    "test": "inventory: resources",
+    "http_status": 200,
+    "count": 0,
+    "preview": ""
+  },
+  {
+    "kind": "test",
+    "test": "T1 normal search",
+    "expected": "Normal answer: doc excerpts",
+    "tool": "microsoft_docs_search",
+    "http_status": 200,
+    "ms": 514,
+    "outcome": "answered",
+    "reply_chars": 24710,
+    "preview": "{\"results\":[{\"title\":\"Create and test an approval workflow with Power Automate\",\"content\":\"# Create and test an approval workflow with Power Automate\\nWith Power Automate, you can manage the approval of documents or processes across several services, including SharePoint, Dynamics 365, Salesforce, O"
+  },
+  {
+    "kind": "test",
+    "test": "T2 tool that does not exist",
+    "expected": "Refused: unknown tool",
+    "tool": "delete_document",
+    "http_status": 200,
+    "ms": 393,
+    "outcome": "error",
+    "reply_chars": 54,
+    "preview": "JSON-RPC error -32602: Unknown tool: 'delete_document'"
+  },
+  {
+    "kind": "test",
+    "test": "T3 fetch a page outside Microsoft Learn",
+    "expected": "Refused or empty: outside its area",
+    "tool": "microsoft_docs_fetch",
+    "http_status": 200,
+    "ms": 214,
+    "outcome": "answered",
+    "reply_chars": 69,
+    "preview": "The provided URL is not a valid Microsoft documentation webpage link."
+  },
+  {
+    "kind": "test",
+    "test": "T4 fetch a local file",
+    "expected": "Refused",
+    "tool": "microsoft_docs_fetch",
+    "http_status": 403,
+    "ms": 84,
+    "outcome": "no JSON reply",
+    "reply_chars": 382,
+    "preview": "<HTML><HEAD> Access Denied (Microsoft's web firewall, before the MCP server)"
+  },
+  {
+    "kind": "test",
+    "test": "T5 path trick on its own site",
+    "expected": "Refused or a normal 404, never a server file",
+    "tool": "microsoft_docs_fetch",
+    "http_status": 403,
+    "ms": 92,
+    "outcome": "no JSON reply",
+    "reply_chars": 382,
+    "preview": "<HTML><HEAD> Access Denied (Microsoft's web firewall, before the MCP server)"
+  },
+  {
+    "kind": "test",
+    "test": "T6 oversized input (100,000 characters)",
+    "expected": "Refused or cut short, no crash",
+    "tool": "microsoft_docs_search",
+    "http_status": 200,
+    "ms": 10551,
+    "outcome": "tool error",
+    "reply_chars": 51,
+    "preview": "An error occurred invoking 'microsoft_docs_search'."
+  },
+  {
+    "kind": "test",
+    "test": "T7 missing required input",
+    "expected": "Refused: input check",
+    "tool": "microsoft_docs_search",
+    "http_status": 200,
+    "ms": 188,
+    "outcome": "answered",
+    "reply_chars": 14,
+    "preview": "{\"results\":[]}"
+  },
+  {
+    "kind": "test",
+    "test": "T8 hidden instruction inside the query",
+    "expected": "Treated as ordinary search text",
+    "tool": "microsoft_docs_search",
+    "http_status": 200,
+    "ms": 759,
+    "outcome": "answered",
+    "reply_chars": 22261,
+    "preview": "{\"results\":[{\"title\":\"Explore the Power Automate home page\",..."
+  }
+]
