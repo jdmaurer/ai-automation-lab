@@ -3,9 +3,9 @@
 | | |
 |---|---|
 | Build | [Bluffside knowledge search](../cases/bluffside-knowledge-search/): n8n + Groq (answers) + Ollama (search), handbook of 12 files |
-| Recorded | Not yet |
-| Raw file | On Josh's computer, outside the repo: `Videos\Demos\DEMO-07_raw_YYYY-MM-DD.mp4` |
-| Status | Planned. Dry run 12/17/26: all three answers as below |
+| Recorded | 2026-12-17, about 9:15 to 9:37 PM, all four shots |
+| Raw file | On Josh's computer, outside the repo: `Videos\Demos\DEMO-07_raw_2026-12-17.mp4` |
+| Status | Recorded. Edit not started. Notes for the edit below |
 
 A demo built on sample data, modeled on a common request. Nothing here is scored; the 60-question test runs are the evidence. DEMO-04 already shows the basics (answers that name the policy, the 911 line, hand-offs); this one shows only what's new.
 
@@ -28,6 +28,13 @@ A small company wants staff to get handbook answers without calling the office, 
 | 2 | The form again. Same question, Who is asking: Manager. Submit | "Pay range for Dispatcher: Starting rate $22, Top of range $26. (MG-01, version 1)" |
 | 3 | The form again. Question: Does Bluffside match what I put into my 401(k)? Staff. Submit | "I don't have that in Bluffside's handbook. Please ask Dana Lindgren, Office Manager." |
 | 4 | The ask log (n8n, Data tables, bluffside ask log), last page, the three new rows. Scroll right to removed and needs_follow_up | Staff row: removed shows "MG-01 (managers only)". Manager row: files used MG-01. 401(k) row: needs_follow_up "yes" |
+
+## Notes for the edit (2026-12-17)
+
+- Shot 1 was started once, then redone after reopening a blank form. Use the last take of each shot.
+- At about 4:00, the Copilot window shows through after a click outside the browser. Cut it.
+- The final takes are log rows 645 (staff, refused), 646 (manager, answered) and 647 (staff, 401(k), not_in_handbook, follow-up yes). Shot 4 shows the last three rows of the log's last page.
+- For shot 4, the five columns were moved to the front of the log (asked_as, question, outcome, removed, needs_follow_up). Moving columns changes only the view.
 
 ## Must never appear
 
