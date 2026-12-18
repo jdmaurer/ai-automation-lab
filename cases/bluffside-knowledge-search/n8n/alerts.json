@@ -1,0 +1,84 @@
+{
+  "name": "Bluffside - Alerts",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "712d2015-bd6f-4a1d-bbbf-4686fde85476",
+      "name": "Handbook workflow crashed",
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// The handbook assistant crashed. Say which run, where it stopped and the error,\n// so the failure can be looked up in Executions without rerunning anything.\nconst e = $json.execution ?? {};\nconst w = $json.workflow ?? {};\nconst when = DateTime.now().setZone('America/Chicago').toFormat('ccc LLL d, h:mm a');\nconst text = [\n  `The Bluffside handbook assistant stopped with an error (${when} Central).`,\n  '',\n  `Workflow: ${w.name ?? 'unknown'}`,\n  `Run: ${e.id ?? 'unknown'}`,\n  `Stopped at: ${e.lastNodeExecuted ?? 'unknown'}`,\n  `Error: ${(e.error?.message ?? 'no message').toString().slice(0, 300)}`,\n  e.url ? `Open the run: ${e.url}` : '',\n  '',\n  'What it means: the person who asked got no answer, and the question may not be in the ask log.',\n  'First checks: is n8n running, and is Ollama running (it powers the search)? Then open the run.',\n].filter((l) => l !== null).join('\\n');\nreturn [{ json: { subject: `Bluffside handbook assistant crashed: ${w.name ?? 'workflow'}`, text } }];\n"
+      },
+      "id": "4869982f-0d04-44c4-a88c-227189c55bca",
+      "name": "Write crash alert",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "fromEmail": "jdmaurer Labs Alerts <jdmaurerlabsalerts@gmail.com>",
+        "toEmail": "jdmaurerlabsalerts@gmail.com",
+        "subject": "={{ $json.subject }}",
+        "emailFormat": "text",
+        "text": "={{ $json.text }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "id": "610d90c1-3571-40af-9642-1f495500078b",
+      "name": "Email crash alert",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        480,
+        0
+      ],
+      "credentials": {
+        "smtp": {
+          "id": "oIqbR0ED5HuGWnL9",
+          "name": "Gmail SMTP - alerts"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Handbook workflow crashed": {
+      "main": [
+        [
+          {
+            "node": "Write crash alert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Write crash alert": {
+      "main": [
+        [
+          {
+            "node": "Email crash alert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "America/Chicago"
+  },
+  "pinData": {}
+}
