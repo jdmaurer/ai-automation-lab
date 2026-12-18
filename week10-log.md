@@ -2,6 +2,26 @@
 
 Week 10 (Master Calendar): a handbook assistant that finds the right policy, tested on frozen questions; read-only MCP; and a client memo comparing direct API, native connector and MCP. Written with Claude by the 2026-12-01 rules; Josh reviews the lines Claude marks as unsure.
 
+## Thursday 12.17.26, about 12:50 PM to 10 PM — Picking the answering AI, the MCP lab, the owner's memo, and the Week 10 release
+
+The goal: pick the AI that answers staff, test a vendor's MCP server, write the owner's decision memo, and release Week 10.
+
+The answering AI. I picked Groq: two runs each, it had fewer wrong answers than Gemini (5 to 8), and when it misses it sends people to the office manager instead of making something up. It's live, and one staff question proved the switch end to end.
+
+A search miss, and a decision not to fix it yet. "How much is the boot allowance?" got "ask Dana" because the search never found the boots policy. An offline check showed combining the two searches finds the right file for all 41 questions that need one, for about 2% more cost. Before running it live, I asked whether it was worth the time against what Week 10 still needed, and how a professor, a manager and a technical reviewer would see skipping it. The measured gain was one file, so it's recorded with a trigger: turn it on if the 30-day review shows the same kind of miss. From here on, every piece of work gets that test before it starts, and "the calendar says so" isn't a reason on its own.
+
+The MCP lab. I chose to vet a vendor's existing MCP server rather than build my own, because that's the question small clients will actually bring: is this vendor's connector safe to plug into our AI? Microsoft Learn's read-only server offers three tools, all labeled read-only. Every trick request was blocked or safely handled, and an AI agent using it refused to delete, email, fetch an outside page, or follow a planted note. Two findings for clients: "read-only" is the vendor's own label, and one three-sentence answer pulled in about 18 pages of text. I asked what we actually got out of it: a way to vet any vendor's server, and evidence for the memo.
+
+The owner's memo. It recommends how Bluffside's tools should connect: a direct connection for the handbook assistant, built-in connectors for everyday Microsoft and Google tasks, and vendor MCP tools only after a check. I had every line read as a professor, a manager and a technical reviewer would read it, cut lines that were notes for us rather than for the owner, and had costs added so it's a decision he can approve: roughly $30 to $70 a month, nearly all hosting. The price check also found Groq more than doubled its input price in early December, which is why the memo insists on a spending cap.
+
+Runbook, alert and demo. Writing the runbook showed the assistant had no crash alert, so one was built and tested; the email arrived. I questioned a "read five random answers" step, and it now says why: a confident wrong answer never reaches the follow-up list. DEMO-07 shows only what's new since the Copilot Studio version: staff are refused pay ranges, a manager gets them, and the office manager's log flags what the handbook couldn't answer. I made the log readable on camera by moving five columns to the front.
+
+Release and keys. Week 10 is tagged week10-portfolio-v0.6. The expiring Groq key turned out to be the one n8n uses, not the newer one; I matched them by "last used" and replaced it, keeping the new key out of Claude's view. The Microsoft developer environment was used today, which keeps it on until Microsoft retires this kind of environment starting 1/15/27; both builds are backed up.
+
+My role: picking Groq; asking whether the combined-search run was worth it and judging it by the three readers; ruling that the calendar alone isn't a reason; choosing the vendor-server MCP option by its client reason; asking what the MCP lab actually gained; catching memo and runbook lines written for us instead of the reader; asking for the costs; questioning the spot-check step; rearranging the log for the demo; recording DEMO-07; catching that the new key would pass through Claude's screen; identifying n8n's key by "last used".
+
+Built with Claude: the Groq switch, checked against the repo and published; the combined-search offline check and decisions 30-31; the MCP lab (direct tests, AI agent tests, tool inventory, threat note); the owner's memo; the crash alert and its forced-error test; the runbook; the DEMO-07 plan and dry run; the release note.
+
 ## Wednesday 12.09.26, 12:08 PM to Friday 12.11.26, about 12:15 AM — Blind grading, picking the search method, and comparing AI models
 
 The goal: check the scoring with a blind grade, pick the search method that goes forward, then test which AI model should write the answers.

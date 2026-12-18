@@ -418,3 +418,24 @@ Josh explicitly wants browser-connected guidance to prevent bad navigation direc
 - Josh dictates by microphone. "Grok" in his messages is voice-to-text for Groq (the company that hosts gpt-oss-120b); never correct or explain it. Read any odd spelling as transcription and answer what he meant, without comment. (He has had to raise this about five times in two days.)
 - n8n: test-bench runs call the Ask workflow's DRAFT, not its published version. After any publish, check the draft's node count (19 for Ask the handbook) before running the bench. Never double-click on a zoomed-out canvas to open a node; use find for the node's ref first. On 12/10/26 the draft lost "Check answer" right after a publish; restored from version history (Versions > the version's ... menu > Restore version).
 - 12/10/26: replacing a whole workflow in the browser works: fetch the JSON from raw.githubusercontent.com at a commit, click empty canvas, Ctrl+A, Delete, then dispatch a synthetic paste event on document with the JSON; wait for autosave, reload and count nodes (Ask 21, bench 10). Pasting gives form triggers a new test URL. Likely cause of the 12/10 lost node: clicks near a node hit its hover toolbar, which has a Delete button; click nodes only by ref from find, never by guessed coordinates.
+
+## 2026-12-17 (Josh, Week 10 finish)
+
+Working rules:
+- Worth-it test before recommending any piece of work, every time, before safety or cost checks: what it gets Josh against what the current week still needs, and whether a professor on a hiring committee, a manager or client, and a technical reviewer would expect it or miss it. "The calendar says so" is not a reason by itself; give the real-client reason. On 12/17 Claude answered safety and cost questions about a live run for several rounds before asking whether it was worth doing at all; it wasn't.
+- Don't flip a recommendation without saying what new fact changed it. Josh lost trust when Claude flipped twice in a row.
+- Never change anything Josh didn't approve, even a "correction" (12/17: Claude changed decision 28 unasked; Josh had everything reset).
+- Closeout asks Josh nothing. Write the log and tracker with best guesses; Josh corrects later if he wants. No Block 0 review items in the next kickoff.
+- Before anything written in Josh's voice or for a client is shown or committed, reread every line as a professor on a hiring committee, a manager, and a technical reviewer would. The main test: it must not make Josh look like he doesn't know what he's doing. Cut or rewrite lines that fail; don't flag them.
+- Client-facing drafts get a "for the reader, or a note for us?" pass before Josh sees them. Lab details go in one labeled "Lab setup" section, roles instead of Josh's name in the body.
+- During a screen recording, Josh keeps Claude in a third of the screen: short bullets on the left, actions only, one shot per message, the exact value in a copy box. Before each shot, name the key moment the viewer must see (Josh restarted DEMO-07 because the shot's point wasn't clear).
+- Secrets: an API key is never created or shown in Claude's browser pane. Josh creates it in his own Chrome and pastes it straight into the n8n credential.
+
+Tool knowledge:
+- Tag pushes from this session fail (connection drops), and GitHub API writes are blocked by the proxy. Commit the release note to releases/<tag>.md; Josh tags from the laptop with git tag -a <tag> -F releases/<tag>.md, then pushes the tag.
+- n8n: an Error Workflow must be published before other workflows can select it (otherwise its option is greyed out). Workflow settings changes apply without republishing. Data tables can't hide columns, but columns can be dragged into a new order (display only; the log step writes by column name).
+- n8n production forms: after a submit the page sits at /form-waiting/...; reopen the form address, F5 doesn't bring the form back.
+- The built-in browser's viewport is about 3x the 800-pixel screenshot frame; to click a canvas node, read its position from page code ([data-test-id=canvas-node], data-node-name) and divide by the ratio.
+- Microsoft Power Platform: visiting the solutions page is not activity; opening the environment's own URL (https://joshmaurersenvironment.crm.dynamics.com/) is. The admin center's environment hub page at /manage/environments/<id>/hub loads empty; /environments/environment/<id>/hub works.
+- Groq raised gpt-oss-120b to $0.33 in / $0.71 out per million tokens in early December 2026 (Groq models page).
+

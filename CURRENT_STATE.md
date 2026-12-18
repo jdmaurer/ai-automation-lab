@@ -1,6 +1,20 @@
-# CURRENT STATE — updated 2026-12-07 (Dec 6 closeout) — RESUME HERE
+# CURRENT STATE — updated 2026-12-17 (Dec 17 closeout) — RESUME HERE
 
 Canonical baton under [AI_HANDOFF_PROTOCOL.md](AI_HANDOFF_PROTOCOL.md). Active Week8 case: [Driftless Inbox Triage](cases/driftless-inbox-triage/README.md). **Scope frozen. Essential documentation complete; overall release NOT_ESTABLISHED.**
+
+## Single next action (updated Dec 17, closeout, about 10 PM) — READ THIS FIRST
+
+WEEK 10 IS COMPLETE and released: tag week10-portfolio-v0.6 (pushed from the laptop; note in releases/week10-portfolio-v0.6.md). Done Dec 17: Groq (gpt-oss-120b) is the default answering AI, published "Groq default answering AI 12-17-26" (decision 30); combined search tested offline and NOT turned on (decision 31, trigger in the runbook); MCP lab in cases/mcp-lab/ (Microsoft Learn read-only server, part A direct tests, part B Gemini agent, tool-inventory.md, NOT-PRODUCTION-READY.md); client memo cases/bluffside-knowledge-search/client-memo-connections.md (to Mark Halvorsen, owner, with costs); Bluffside - Alerts (crash alarm, published, Error Workflow on Ask the handbook and Question form, forced test email received 8:10 PM); runbook cases/bluffside-knowledge-search/runbook.md; DEMO-07 recorded (raw Videos\Demos\DEMO-07_raw_2026-12-17.mp4, edit notes in demos/demo-07-handbook-private-files.md). Dec 14 chat reviewed one log paragraph and changed nothing.
+
+NEXT, in order:
+(0) Start n8n (n8n.cmd); assume it's asleep.
+(1) Check the Microsoft developer environment's "Last activity" (Power Platform admin center > Manage > Environments, "Josh Maurer's Environment"). It should read 12/17/2026 (the environment URL was opened Dec 17). If it still reads 12/8, run any flow there by hand. The environment is unmanaged Developer type: Microsoft deletes these starting 1/15/2027 whatever the activity; keeping it past that needs paid Managed Environments licensing, so Josh is letting it go. Backups: Bluffside 1.0.0.2 and Rivertown 1.0.0.4 exports in the repo.
+(2) Plan Week 11 with Josh from the Master Calendar (consulting delivery, discovery pack, ROI, market testing; the meeting-notes build). Run the worth-it test on each piece before starting it.
+Not done and parked (run the worth-it test before any): Groq answer fixes H4 (conflict wording), U04, K03, H5, P02, N10; combined search (decision 31); instant email when the assistant gives the 911 line (runbook names the gap); "Was this right?" button for staff.
+Josh, outside sessions: edit DEMO-07 (cut the Copilot flash at about 4:00).
+
+Groq keys (console.groq.com/keys): "n8n-laptop" (created 12/17/26, expires 3/17/2027) is in n8n's credential "Groq account" (n8n listed 15 uses), so every n8n Groq step uses it. "Python Week 9" (expires 1/24/2027) is probably the Windows GROQ_API_KEY setting used by Python scripts. "n8n-local-rivertown" expires 12/20/26 and is no longer used. Gemini: n8n credential "Google Gemini(PaLM) Api account" (free tier, public or synthetic data only).
+Live pieces: Ask the handbook (8cIG4BHxd41pnPEf), Question form (Iw9ERWicyjdaddCG, PUBLISHED 12/17/26 "Published for DEMO-07 12-17-26"; production form http://localhost:5678/form/37c881ca-925f-451e-9dfc-9f12676dc420; after a submit, reopen that address, F5 doesn't), Test bench, Load handbook, Bluffside - Alerts (vATECLzY1RzaUtZH), MCP lab - Microsoft Learn (read-only) (SROnGwVCOQDhiTHW, manual only). Throwaway "Bluffside alert test (archive after)" archived. Ask log column order changed for the demo (asked_as, question, outcome, removed, needs_follow_up first; display only).
 
 ## Exact stopping point — Claude closeout, November 23
 
@@ -107,7 +121,7 @@ Source: the November "what gets built" research (marketing-track `research/what-
 2. Copilot inbox check in the lab account, 20 minutes (step 2 of copilot-chat-session-plan.md, rewritten Nov 26: the 90-minute session was replaced by three DataCamp courses plus this check). Free Copilot Chat needs an eligible Microsoft 365 subscription, which ends with the mailbox. Copilot training stays "not on the site yet" until Josh says.
 3. DROPPED Nov 25 (already done): Business Basic was set to cancel on expiration with Claude on Nov 9 (page reads "Expires on December 9, 2026", no charge), and notes show no pay-as-you-go billing attached. Only leftover: accept the Copilot Studio 30-day extension if Microsoft offers it around Dec 6. Original item: 10-minute account check: Business Basic still set to "Cancel on expiration" (a card is on file); no pay-as-you-go billing plan attached for Copilot Credits; Copilot Studio trial end date (about Dec 6; accept the 30-day extension if offered).
 4. Turn off flows that use the lab mailbox so nothing errors over the holidays.
-- Developer environment: Microsoft disables it after 30 days unused. Last opened Dec 2 (export). Josh opens it once around Dec 15 (reminder set in Claude); the next visit after that falls in mid-January. Solution exports in the repo are the backup (restore proven Nov 24).
+- Developer environment: unmanaged Developer type; Microsoft deletes these starting 1/15/2027 regardless of activity (Microsoft Learn, 'Important changes coming'). The Dec 15 solution-page visit did not count as activity; the environment URL was opened Dec 17 (counts). Josh is letting it go after 1/15; repo exports are the backup. Solution exports in the repo are the backup (restore proven Nov 24).
 - Driftless Restore Practice environment expires about Dec 24: let it go.
 - Nothing in Weeks 10-12 needs paid Microsoft: Week 10 retrieval and MCP run in n8n/Claude (calendar allows "Copilot Studio or n8n"; Bluffside already covers the Copilot Studio build, and the DataCamp Copilot Studio course in copilot-chat-session-plan.md builds Josh's own confidence in it, no Microsoft license needed); Week 11 uses saved pricing; Driftless is closed, so Week 12 uses its saved runs.
 
