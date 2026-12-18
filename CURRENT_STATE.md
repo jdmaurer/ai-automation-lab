@@ -9,7 +9,7 @@ WEEK 10 IS COMPLETE and released: tag week10-portfolio-v0.6 (pushed from the lap
 NEXT, in order:
 (0) Start n8n (n8n.cmd); assume it's asleep.
 (1) Check the Microsoft developer environment's "Last activity" (Power Platform admin center > Manage > Environments, "Josh Maurer's Environment"). It should read 12/17/2026 (the environment URL was opened Dec 17). If it still reads 12/8, run any flow there by hand. The environment is unmanaged Developer type: Microsoft deletes these starting 1/15/2027 whatever the activity; keeping it past that needs paid Managed Environments licensing, so Josh is letting it go. Backups: Bluffside 1.0.0.2 and Rivertown 1.0.0.4 exports in the repo.
-(2) Plan Week 11 with Josh from the Master Calendar (consulting delivery, discovery pack, ROI, market testing; the meeting-notes build). Run the worth-it test on each piece before starting it.
+(2) [12/18: Block 0 done, environment shows 12/17/2026. Before any Week 11 piece, read ASSISTANT_WORKING_CONTEXT 2026-12-18: the workflow review template in marketing-track already covers most of the discovery pack.] Plan Week 11 with Josh from the Master Calendar (consulting delivery, discovery pack, ROI, market testing; the meeting-notes build). Run the worth-it test on each piece before starting it.
 Not done and parked (run the worth-it test before any): Groq answer fixes H4 (conflict wording), U04, K03, H5, P02, N10; combined search (decision 31); instant email when the assistant gives the 911 line (runbook names the gap); "Was this right?" button for staff.
 Josh, outside sessions: edit DEMO-07 (cut the Copilot flash at about 4:00).
 

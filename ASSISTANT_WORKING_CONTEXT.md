@@ -439,3 +439,16 @@ Tool knowledge:
 - Microsoft Power Platform: visiting the solutions page is not activity; opening the environment's own URL (https://joshmaurersenvironment.crm.dynamics.com/) is. The admin center's environment hub page at /manage/environments/<id>/hub loads empty; /environments/environment/<id>/hub works.
 - Groq raised gpt-oss-120b to $0.33 in / $0.71 out per million tokens in early December 2026 (Groq models page).
 
+
+## 2026-12-18 (Week 11 planning): check marketing-track before planning anything
+
+Two repos, one business. jdmaurer/marketing-track (private) holds the business side: offers, prices, site guides, skills. Before recommending any Week 11-12 piece (discovery, ROI, proposal, training, offers, a skill), clone it and check decisions.md, CURRENT_STATE.md, working/open-items.md, working/workflow-review/ and site/guides/. On 12/18 Claude called a discovery skill "the stronger piece" before checking, then had to reverse when the check found the pieces below.
+
+Already built there (count it here; don't rebuild it):
+- Workflow review template, working/workflow-review/ (draft 2, 11/16/26; marked done: don't rebuild or re-review). Manager script, meeting guide, step walk (each task step by step, the as-is map), cost worksheet (client's own numbers, labeled estimates), findings, team page, follow-up, notes-prompt.txt (a transcript into a task table, themes, what people want to keep), sample team, preview.html. It covers most of Master Calendar Week 11 Monday (discovery pack) and part of Tuesday (cost). Price: $2,000 list with one workflow built included (D138); founding rate $1,000 for the first three (D139); no standing credit (D140). Never "audit" or "assessment" in public (D96). First run waits for a real client (D124).
+- Team AI Map: free, run by the manager, live at joshuadmaurer.com/guides/team-ai-map/, with skills for Claude, ChatGPT, Gemini and Copilot. It is already the free "where could AI help" tool.
+- Rollout pre-mortem guide (live); strategy scan (on hold).
+- Offer research on about 20 sellers: research/ai-consulting-offers-2026-11.md. They describe deliverables and prices; none in that file shows a sample interview or sample report (not checked beyond that file).
+- The seven most-requested builds: research/what-gets-built-2026-11.md, section 4. Six are built here (Bluffside, Rivertown, Driftless inbox, quotes and weekly report, Kettle Creek invoices); the 7th, meeting recap to action items and tasks, is not.
+
+Josh 12/18: a mock interview is not a portfolio piece (a manager wouldn't read one); a skill that tells an owner where to use AI AND how to build it would give away the paid review. The marketing track has no matching note pointing back here yet.
