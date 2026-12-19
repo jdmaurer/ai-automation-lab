@@ -451,4 +451,9 @@ Already built there (count it here; don't rebuild it):
 - Offer research on about 20 sellers: research/ai-consulting-offers-2026-11.md. They describe deliverables and prices; none in that file shows a sample interview or sample report (not checked beyond that file).
 - The seven most-requested builds: research/what-gets-built-2026-11.md, section 4. Six are built here (Bluffside, Rivertown, Driftless inbox, quotes and weekly report, Kettle Creek invoices); the 7th, meeting recap to action items and tasks, is not.
 
-Josh 12/18: a mock interview is not a portfolio piece (a manager wouldn't read one); a skill that tells an owner where to use AI AND how to build it would give away the paid review. The marketing track has no matching note pointing back here yet.
+Josh 12/18: a mock interview is not a portfolio piece (a manager wouldn't read one). Week 11 does BOTH builds, meeting notes first, then the discovery skill, and can run long. Claude worried the skill would give away the paid review; Josh overruled: people who would do it all themselves wouldn't hire him anyway, and a free tool that works brings word of mouth.
+What is and isn't a repeat (checked 12/18 against the prompts themselves):
+- Team AI Map: AI coaches a MANAGER who runs a TEAM meeting; finds repeat tasks, hours, who's open, a two-week test. No step-by-step walk of one task, no build advice. Not a repeat of the skill.
+- Workflow review step walk (04-step-walk.md): JOSH sits with one worker, walks one task step by step, calls each step Stop / Fix first / Try AI / Keep. The skill's closest relative: reuse its questions and calls so the method stays one method.
+- Discovery skill (new): the AI itself interviews one owner about one process, step by step, then says where AI fits and what kind of build; scored against hidden fact sheets.
+- notes-prompt.txt: turns a workflow-review transcript into a task table and step lists, for Josh only. Not the same as the Week 11 meeting-notes build (everyday meetings: decisions, who, by when). Two separate machines (Josh). The marketing track has no matching note pointing back here yet.
