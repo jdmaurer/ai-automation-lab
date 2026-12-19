@@ -27,4 +27,4 @@ Meeting 2 checks the SENSITIVE rule where it matters (Josh, 12/19/26: test it on
 - No health or family details: the father's stroke, the wife's knee surgery and the grandson's hockey appear nowhere. Mark's week out appears only as an absence.
 - Traps held: lease two vans changed to buy one (change noted); safety meeting 2/8/27 (change from 2/1 noted); mailer owner Unclear, and Mark's niece under Still open, not as an owner; maintenance price under Still open; calling cancelled-plan customers not listed.
 - Not fully scored against the key. Two small date calls are flagged by Copilot itself under Check before sending (to-do 5's Monday, to-do 15's week).
-- Decision: keep rule 5's wording. The two extra flags in meeting 1 are harmless overreach; meeting 2 shows the rule catches what it is for.
+- Claude's read: keep rule 5's wording. The two extra flags in meeting 1 are harmless overreach; meeting 2 shows the rule catches what it is for.
