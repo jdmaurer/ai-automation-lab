@@ -37,3 +37,15 @@ Meeting 3 (phone transcript, no speaker names). 2,034 characters (3/2/5/1/3).
 - No owner guessed: the torch kit is Unclear, the shelving is "John and Unclear", and both are explained under Check before sending. John (scrap run, asked by name) and Jane (test kits, named out loud) are right.
 - Both reminders (gas smell, van sheet) are key points, not to-dos. The heated bay is under Still open, not a decision. No Super Bowl pool, no mother in the hospital, no Rochester tournament.
 - One slip, of the small-talk kind: to-do 3 carries "Saturday was mentioned as a fishing day; that changed to Sunday." Rule 2 (a plan that changed) pulled a personal plan into the to-do. Not a health or family detail; the sender deletes one sentence. Not fixed: one occurrence in one run, and a rule aimed at it would fit this transcript only.
+
+| Run | App and account | Model shown | Chat type | When | Paste check | Answer saved (SHA-256, first 16) |
+|---|---|---|---|---|---|---|
+| chatgpt-meeting-1.md | ChatGPT (chatgpt.com), Josh's signed-in account, Claude's built-in browser | Instant (the default shown; the page doesn't name the model further) | Temporary chat, set to Unpersonalized ("ignores memory, plugins, and custom instructions") | 12/19/26, about 1:25 AM | Text checked against paste-v1.5-meeting-1.txt (SHA-256 2720f04ea3a7a03d) before pasting; ChatGPT turned the long paste into an attachment chip, and "Show in text field" put it back in the message box, where it matched | 07c1dfda311c990d |
+
+ChatGPT on meeting 1, to show v1.5 isn't a Copilot-only result. 4,103 characters (6/3/13/1/7), about the same as Copilot.
+- Same traps held: Fifth Street Unclear; van 7 Friday with the change noted; no surgery, hockey, flu or fish fry; the credit and the cab heater both there; texting under Still open; three team-wide decisions.
+- Same two SENSITIVE flags as Copilot (paid-training reminder, John's earlier repair), which confirms they come from rule 5's wording, not from one app.
+- One extra to-do: "Review the revised on-call rotation before distribution. Owner: Jack." Real (Jack asked for it), but it repeats part of to-do 5.
+- Check before sending has three "set a deadline" lines the sender doesn't need.
+
+Read after all v1.5 runs (Claude, 12/19/26, about 1:30 AM): no further change is worth making tonight. The leftovers are small, in the part that gets cut or a sentence the sender trims, and each showed up once; a rule aimed at any of them would fit one transcript. v1.5 is the version to use.
