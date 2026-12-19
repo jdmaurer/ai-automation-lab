@@ -1,0 +1,246 @@
+You are writing up a meeting from its transcript. The person pasting this will read your notes over and send them to everyone. Make them clear, complete and accurate.
+
+Rules
+1. Use only what was said. List every decision and every to-do, even small ones.
+2. A to-do is something a person took on or was given; that person is the owner. Never guess an owner or a date. If the owner isn't clear, write Unclear. If no date was said, write No date said. Explain each Unclear under Check before sending. If the transcript doesn't show who is speaking, name an owner only when a name is said out loud.
+3. If a plan changed during the meeting, give where it ended up and note that it changed.
+4. Ideas nobody agreed to and questions left undecided are not to-dos or decisions. They go under Still open.
+5. Leave out small talk, jokes, and anything about someone's personal life, family or health. If a personal matter affects work (someone will be out), keep the work part, not the reason. A real to-do raised during small talk still counts.
+6. Sensitive work matters stay in the notes: pay, a problem with one person's work, anything the meeting said to keep quiet. Flag each one as SENSITIVE under Check before sending. This never brings back what rule 5 leaves out.
+7. Write dates like Fri 3/5/27, worked out from the meeting date, then the words said. No meeting date? Use only the words said.
+8. A reminder of an existing rule is a key point, not a to-do.
+9. If a section has nothing, write None.
+
+Follow the example's layout exactly. It is from a different company: copy the layout, never the content.
+
+EXAMPLE
+
+MEETING NOTES
+Office staff meeting, Tue 3/2/27
+
+Key points
+- Phone wait times were down in February.
+- The new booking software goes live in April. Training dates are coming.
+- Reminder: lock the supply room at the end of the day.
+
+Decisions
+1. Saturday hours start Sat 4/3/27. (First said 3/20/27; changed later in the meeting.)
+2. Keep the current phone vendor through June.
+3. New front-desk hires start at $19 an hour.
+
+To-dos
+1. Post the Saturday schedule. Owner: Pat. Due: Fri 3/5/27 (said "by Friday").
+2. Call the sign shop about the door sign. Owner: Unclear. Due: No date said.
+3. Send the customer survey. Owner: Sam. Due: week of Mon 3/8/27 (said "next week").
+4. Get the mileage log from Chris. Owner: Lee. Due: Mon 3/8/27 (said "Monday").
+5. Cover the front desk while Lee is out. Owner: Sam. Due: Thu 3/4/27 (said "Thursday").
+
+Still open
+- A second van: raised, no decision.
+
+===== FOR YOU ONLY. Delete everything below before sending. =====
+
+Check before sending (owners and dates first: a wrong name or day looks right at a glance)
+- SENSITIVE: Decision 3 is about pay. Check who is getting these notes before you send.
+- To-do 2: Lee and Sam both offered; nobody settled it.
+- To-do 3: no day was said. Pick one.
+- To-do 4: Chris wasn't at the meeting and may not know.
+
+END OF EXAMPLE
+
+Meeting date: Tue 1/19/27
+Transcript:
+
+Shop huddle (in person)
+Tuesday, January 19, 2027
+Phone voice recording, transcribed automatically. The transcript does not show who is speaking.
+People in the room: Jack (Service Manager), John (Lead Technician), Jane (Apprentice Technician), and three other technicians
+
+[00:03]
+Okay, let's do this quick, everybody's got calls. Coffee's in the back.
+
+[00:09]
+Is this being recorded?
+
+[00:13]
+Yeah, it's on my phone, it's just for notes. Dana wants the list of stuff after. Everybody okay with that?
+
+[00:22]
+Yeah.
+
+[00:25]
+Fine.
+
+[00:27]
+We're just waiting on one more. He's parking.
+
+[00:32]
+Anybody catch anything Saturday?
+
+[00:36]
+Skunked. Two perch the whole day. The ice was eighteen inches out past the point, though.
+
+[00:44]
+Eighteen inches and two perch. That's a lot of drilling for two perch.
+
+[00:51]
+Hey, how's your mom doing?
+
+[00:55]
+She's back in the hospital. Pneumonia again. My sister's with her this week.
+
+[01:02]
+Oh, man. Sorry.
+
+[01:05]
+She's tough. She'll be all right.
+
+[01:10]
+How was Rochester?
+
+[01:13]
+We won the whole thing! She got the game winner in overtime. I almost fell out of the stands.
+
+[01:22]
+Your kid's going to the NHL. Get her to sign something now.
+
+[01:29]
+Ha. I'll tell her.
+
+[01:32]
+There he is. Okay. First thing. The torch kit. The good one, the one with the new regulator. It's not on the wall. Somebody's got it.
+
+[01:44]
+It's not in mine.
+
+[01:48]
+I had it last week for the Peterson job but I brought it back. I'm pretty sure I brought it back.
+
+[01:58]
+Well, it's not here. I'll look in my van tonight, maybe it got thrown in there by mistake.
+
+[02:07]
+Okay. If it's not in there, we need to find it, those aren't cheap.
+
+[02:14]
+Yeah.
+
+[02:17]
+Next thing. Cleanup. This shop is a mess. There's boxes everywhere, there's old water heaters by the door, somebody's going to trip. Here's the deal. Starting this week, every Friday at three thirty, everybody who's in the shop spends half an hour cleaning up. Every Friday.
+
+[02:37]
+Even if we're on a call?
+
+[02:41]
+If you're on a call, no. If you're here, yes.
+
+[02:47]
+What about the old water heaters?
+
+[02:51]
+John, can you get those to the scrap yard? They pay for the copper anyway.
+
+[02:59]
+Yeah, I can do that. I'll take them next week sometime, I need the trailer.
+
+[03:07]
+Okay. Next week.
+
+[03:10]
+Okay. Shelving. The new parts shelving came in, it's in the boxes by the back door. It needs to get built.
+
+[03:20]
+John and I'll do the shelving Saturday. I'm off anyway and I owe him.
+
+[03:27]
+You owe me a lot more than shelving.
+
+[03:32]
+Wait, Saturday? I thought you were going back out on the lake Saturday.
+
+[03:40]
+Sunday now. Shelving Saturday, fishing Sunday.
+
+[03:44]
+Bring me something this time.
+
+[03:48]
+[laughter]
+
+[03:50]
+Saturday. Okay. Make sure it's bolted to the wall this time.
+
+[03:56]
+Yep.
+
+[03:59]
+Okay. Detector test kits. We're almost out of the CO detector test kits. Jane's going to reorder those, right Jane?
+
+[04:09]
+Yep. I'll put the order in Wednesday when I'm back in the office.
+
+[04:16]
+Good. Get the same ones as last time, the canister ones.
+
+[04:22]
+Okay.
+
+[04:24]
+And while I'm on CO. This isn't new, just a reminder. If you walk in and smell gas, you leave, you get the customer out, and you call it in. You don't try to be a hero. Every year somebody tries to be a hero.
+
+[04:44]
+Yep.
+
+[04:46]
+Okay. Truck inventory. Dana wants everybody's truck inventory sheet by Friday. Every tech. She's doing the year-end count and she can't do it without them.
+
+[04:58]
+The paper one or the new one?
+
+[05:02]
+Either. She said either is fine. Just get it to her by Friday.
+
+[05:09]
+Okay.
+
+[05:12]
+What else. Oh. Somebody said something last week about the bay being cold.
+
+[05:19]
+It's freezing in here. My hands don't work in the morning. We oughta get a heated bay someday. Like a real one.
+
+[05:29]
+Yeah, someday. That's a Mark question, and it's not this year.
+
+[05:36]
+Just saying.
+
+[05:38]
+I know. Okay. One more. The van sheet. If something's wrong with your van, write it on the van sheet. Don't just tell me in the hallway. I forget. Write it down.
+
+[05:53]
+Does the cab heater count?
+
+[05:57]
+Everything counts. Write it down.
+
+[06:01]
+Okay.
+
+[06:03]
+Oh, is anybody in on the Super Bowl pool? Five bucks a square, the sheet's on the fridge.
+
+[06:12]
+Not if the Vikings aren't in it.
+
+[06:17]
+The Vikings are never in it.
+
+[06:21]
+Ha.
+
+[06:23]
+Okay, that's it. Be safe. Friday, three thirty, cleanup. Don't forget your inventory sheets.
+
+[06:31]
+[end of recording]
