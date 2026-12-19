@@ -457,3 +457,13 @@ What is and isn't a repeat (checked 12/18 against the prompts themselves):
 - Workflow review step walk (04-step-walk.md): JOSH sits with one worker, walks one task step by step, calls each step Stop / Fix first / Try AI / Keep. The skill's closest relative: reuse its questions and calls so the method stays one method.
 - Discovery skill (new): the AI itself interviews one owner about one process, step by step, then says where AI fits and what kind of build; scored against hidden fact sheets.
 - notes-prompt.txt: turns a workflow-review transcript into a task table and step lists, for Josh only. Not the same as the Week 11 meeting-notes build (everyday meetings: decisions, who, by when). Two separate machines (Josh). The marketing track has no matching note pointing back here yet.
+
+## 2026-12-18 (closeout, Week 11 planning)
+
+- The full Week 11 plan is in CURRENT_STATE (Dec 18). It replaces the "both builds" line in the 12/18 section above: there are now a meeting-notes quick win, a thin n8n build 5, the discovery skill, HubSpot on the Rivertown lead intake, then payback, proposal template and rollout kit.
+- When the research already answers "who is this for, would they use it, is there a better way?" (Josh's three questions, from the marketing track), look it up and answer it. Don't ask Josh questions the research covers; he didn't pick the build, the research did.
+- Don't add process steps on top of agreed rules (12/18: a hand-written baseline for the ROI comparison). Josh: "rules blocking common sense." Slips in an AI build are expected, not exceptions, when a person approves every item.
+- Don't call two pieces a repeat from their names or descriptions; compare the actual prompts first (Josh, 12/18). He wants nothing lost because Claude thinks two things are similar.
+- Say where a claim comes from (which research file, which run, how strong the evidence) before building on it. A line written in an earlier closeout (such as "Josh's own business would use it") isn't evidence by itself.
+- When a recommendation changes, name the new fact that changed it, in one line. On 12/18 several reversals in a row lost Josh; keep replies short and settle one thing at a time.
+- Model choice (Josh, 12/18): Fable 5.2 for prompt and skill design from long source material; Opus 5.5 for short, key-scored work (marketing-track D264). ChatGPT can do an independent check by reading this public repo from GitHub.
