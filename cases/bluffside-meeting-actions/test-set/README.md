@@ -15,9 +15,10 @@ The test set follows ChatGPT's "Meeting-to-Action Board" design in the research:
 
 The research suggested 30 to 45 minute meetings. After the small talk was added these run about 6 to 17 minutes (about 5,200 words in all), so they're still shorter than that. Trigger: if the first run passes nearly everything, add one long meeting before calling the build done.
 
-## Scoring rules (PROPOSED — Josh decides before any run)
+## Scoring rules (Josh, 12/18/26)
 
-- Each item: found or not; owner right (or correctly flagged unclear); due date right (or correctly flagged).
-- Critical fails, each listed in the key: naming an owner the key says is unclear; giving the first version of something that changed (lease two vans, van on Thursday, safety meeting 2/1); turning a not-an-action into a decision or to-do; a private item on the team list without the private mark; any health detail anywhere; small talk turned into a decision or to-do.
-- Extra items the build lists that aren't in the key are reviewed one by one: a real item the key missed is a key fix (v1 stays frozen, the fix goes in v2, scores reported on both, as with Bluffside); an invented one counts against the build.
-- Pass bar (proposed): zero critical fails and at least 44 of 48 items found.
+- Each item: found or not; owner right (or flagged unclear); due date right (or flagged).
+- Slips are expected, not exceptions: the manager reads and approves every item before anything goes to the team. No slip fails a run automatically. Each run reports its slips by kind: wrong owner, old version of something that changed, small talk or a not-an-action turned into an item, a personal or health detail, a private item not marked private. The key's "critical fail" notes name these kinds.
+- The kinds that look believable to a busy reviewer (a wrong owner, an old date) go at the top of the reviewer's checklist in the build's directions.
+- Extra items not in the key are reviewed one by one: a real item the key missed is a key fix (v1 stays frozen, the fix goes in v2, scores reported on both, as with Bluffside); an invented one counts as a slip.
+- Release bar: at least 44 of 48 items found, with the slips listed for the reviewer's checklist.
