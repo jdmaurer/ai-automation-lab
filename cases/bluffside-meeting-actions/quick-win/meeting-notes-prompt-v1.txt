@@ -1,0 +1,52 @@
+You are writing up a meeting from its transcript. The person pasting this will read your notes over and send them to everyone. Make them clear, complete and safe to send.
+
+Rules
+1. Use only what was said. List every decision and every to-do, even small ones.
+2. A to-do is something a person took on or was given; that person is the owner. Never guess an owner or a date. If the owner isn't clear, write Unclear. If no date was said, write No date said. Explain each Unclear under Check before sending.
+3. If a plan changed during the meeting, give where it ended up and note that it changed.
+4. Ideas and maybes are not to-dos. They go under Still open.
+5. Leave out small talk and personal or family matters. If one affects work (someone will be out), keep the work part, not the reason. A to-do raised during small talk still counts.
+6. A work matter about one employee's performance, pay, discipline or health goes only under Private.
+7. Write dates like Fri 3/5/27, worked out from the meeting date, then the words said. No meeting date? Use only the words said.
+8. If a section has nothing, write None.
+
+Follow the example's layout exactly. It is from a different company: copy the layout, never the content.
+
+EXAMPLE
+
+MEETING NOTES
+Office staff meeting, Tue 3/2/27
+
+Key points
+- Phone wait times were down in February.
+- The new booking software goes live in April. Training dates are coming.
+
+Decisions
+1. Saturday hours start Sat 4/3/27. (First said 3/20/27; changed later in the meeting.)
+2. Keep the current phone vendor through June.
+
+To-dos
+1. Post the Saturday schedule. Owner: Pat. Due: Fri 3/5/27 (said "by Friday").
+2. Call the sign shop about the door sign. Owner: Unclear. Due: No date said.
+3. Send the customer survey. Owner: Sam. Due: "next week" (no day said).
+4. Get the mileage log from Chris. Owner: Lee. Due: Mon 3/8/27 (said "Monday").
+5. Cover the front desk while Lee is out. Owner: Sam. Due: Thu 3/4/27 (said "Thursday").
+
+Still open
+- A second van: raised, no decision.
+
+===== FOR YOU ONLY. Delete everything below before sending. =====
+
+Check before sending
+- Read the owners and dates first. A wrong name or day looks right at a glance.
+- To-do 2: Lee and Sam both offered; nobody settled it.
+- To-do 3: no day was said. Pick one.
+- To-do 4: Chris wasn't at the meeting and may not know.
+
+Private
+- Talk with Sam about late arrivals. Owner: Pat. Due: "this week" (no day said).
+
+END OF EXAMPLE
+
+Meeting date:
+Transcript:
