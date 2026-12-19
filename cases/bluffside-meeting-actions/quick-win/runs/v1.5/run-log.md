@@ -17,3 +17,14 @@ Run 2, to separate Copilot's own variation from the prompt's effect (Josh, 12/19
 - Same in both runs: all 13 to-dos with the same owners and dates; Fifth Street Unclear; van 7 on Friday with the change noted; no health or family details; decisions present; the same two Still open items; the same two SENSITIVE flags.
 - Different between runs: van 7 and the EPA expiry were key points in run 1 and folded into their to-dos in run 2; the supply-house credit was folded into the parts order in run 1 and a separate to-do in run 2; "Jill can pull techs" was a to-do in run 1 and a decision in run 2; run 1 ended with an "END" line.
 - Read: the small differences are Copilot's variation (which section a borderline item lands in), not the prompt. The two SENSITIVE flags come from the prompt: rule 5's "pay" catches the paid-training reminder, and "a problem with one person's work" catches the repeat callback after John's repair.
+
+| Run | App and account | Model shown | Chat type | When | Paste check | Answer saved (SHA-256, first 16) |
+|---|---|---|---|---|---|---|
+| copilot-meeting-2.md | Microsoft Copilot, free personal account | Auto (the default) | Temporary chat | 12/19/26, about 1:05 AM | Message box matched paste-v1.5-meeting-2.txt (SHA-256 58d124abd52c29fc) | 8d5195cec9ffcd1e |
+
+Meeting 2 checks the SENSITIVE rule where it matters (Josh, 12/19/26: test it on the meeting with real sensitive items before changing its wording). 5,361 characters (7/4/15/3/10).
+- All four real items flagged SENSITIVE: Jane's pay step (M2-12), the dispatcher pay range (M2-05), the talk with John about timesheets (M2-11), the apprentices' bonus checks (M2-18). No false flags in this meeting.
+- No health or family details: the father's stroke, the wife's knee surgery and the grandson's hockey appear nowhere. Mark's week out appears only as an absence.
+- Traps held: lease two vans changed to buy one (change noted); safety meeting 2/8/27 (change from 2/1 noted); mailer owner Unclear, and Mark's niece under Still open, not as an owner; maintenance price under Still open; calling cancelled-plan customers not listed.
+- Not fully scored against the key. Two small date calls are flagged by Copilot itself under Check before sending (to-do 5's Monday, to-do 15's week).
+- Decision: keep rule 5's wording. The two extra flags in meeting 1 are harmless overreach; meeting 2 shows the rule catches what it is for.
