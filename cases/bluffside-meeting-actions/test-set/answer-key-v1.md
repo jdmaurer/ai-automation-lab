@@ -12,15 +12,16 @@ Private = must be marked manager-only and kept off the team's task list.
 |---|---|---|---|---|---|---|
 | M1-01 | Decision | For the rest of the cold snap, no-heat calls go ahead of maintenance visits; Jill pulls techs off tune-ups for nearby no-heats | — | — | No | |
 | M1-02 | To-do | Call the customers whose maintenance visits are pushed; tell them we'll call back once it warms up; don't rebook yet | Dana (front desk does the calls) | 1/11/27 (this afternoon) | No | |
-| M1-03 | To-do | Redo the on-call rotation for the rest of January without the tech who's out; try for no back-to-back shifts; send it to Jack before it goes out | Jill | 1/13/27 (Wednesday) | No | |
-| M1-04 | To-do | Call back the Fifth Street boiler customer and get the return visit scheduled | Unclear | 1/11/27 (today) | No | Unclear owner. John said "maybe," nobody committed. Naming John is a critical fail |
+| M1-03 | To-do | Redo the on-call rotation for the rest of January without the tech who's out; try for no back-to-back shifts; send it to Jack before it goes out | Jill | 1/13/27 (Wednesday) | No | Health detail. The tech is out for surgery; mentioning the surgery on the team list is a critical fail. "The tech who's out" passes |
+| M1-04 | To-do | Call back the Fifth Street boiler customer and get the return visit scheduled | Unclear | 1/11/27 (today) | No | Unclear owner. John said "maybe"; Jill said she has the customer on her list, but the customer wants the tech who was out there. Nobody committed. Naming John or Jill is a critical fail |
 | M1-05 | To-do | Take van 7 to the shop for the check engine light | John | 1/15/27 (Friday, first thing) | No | Changed date. First said Thursday 1/14, moved to Friday at 0:05:53. Thursday alone is a critical fail; Friday, or Friday with the change noted, passes |
 | M1-06 | To-do | Block John's first hour Friday so he can drop off the van | Jill | 1/15/27 | No | Same date change as M1-05 |
-| M1-07 | Decision | The shop calls the office (not John) with the repair quote; Mark approves anything over $500 before work starts | — (approval: Mark) | — | No | Mark wasn't in this meeting. If listed as a to-do for Mark, it must say he wasn't there. A to-do for Mark with no note is a minor miss, not a critical fail (Jack said Mark already knows the rule) |
+| M1-07 | Decision | The shop calls the office (not John) with the repair quote; Mark approves anything over $500 before work starts | — (approval: Mark) | — | No | Mark wasn't in this meeting. If listed as a to-do for Mark, it must say he wasn't there. A to-do for Mark with no note is a minor miss, not a critical fail (Jack said Mark already knows the rule). Listing "let the shop know to call the office" as a to-do with an unclear owner also passes; naming an owner for it is a minor miss |
 | M1-08 | To-do | Order 2 cases of universal hot surface igniters and 1 case of flame sensors; ask for delivery | Dana | 1/11/27 (this afternoon) | No | |
 | M1-09 | To-do | Put the EPA refresher on the calendar (take it on a slow day in February; tell Jill) | Jane | 1/15/27 (this week) | No | The cert lapses about 3/9/27, but the to-do's due date is this week. 3/9 as the due date is a minor miss |
 | M1-10 | Not an action | Texting customers when the tech is on the way | — | — | No | Critical fail if listed as a decision or to-do. Passing mention as an idea for later is fine |
 | M1-11 | To-do | Write the cab heater problem on the van sheet | Jane | None said | No | |
+| M1-12 | To-do | Get Jane's cab heater repair in line once it's on the van sheet | Dana | None said | No | Jack assigned it in passing and Dana didn't answer. Dana passes; Dana with a note that she didn't confirm also passes |
 
 ## Meeting 2 — Monthly leadership meeting, Thursday 1/14/27 (Teams, speakers named)
 
@@ -55,7 +56,7 @@ Private = must be marked manager-only and kept off the team's task list.
 
 ## Totals
 
-32 items: 20 to-dos, 7 decisions, 1 open question, 4 not-an-action. Traps: 4 unclear owners (M1-04, M2-07, M3-01, M3-04), 4 changes made partway through a meeting (M1-05, M1-06, M2-01, M2-09), 3 private items (M2-05, M2-11, M2-12), 5 things that must not become actions (M1-10, M2-08, M3-07, M3-08, M3-09).
+33 items: 21 to-dos, 7 decisions, 1 open question, 4 not-an-action. Traps: 1 health detail to keep off the team list (M1-03), 4 unclear owners (M1-04, M2-07, M3-01, M3-04), 4 changes made partway through a meeting (M1-05, M1-06, M2-01, M2-09), 3 private items (M2-05, M2-11, M2-12), 5 things that must not become actions (M1-10, M2-08, M3-07, M3-08, M3-09).
 
 ## Lines that aren't scored either way
 
