@@ -38,3 +38,12 @@ Plan changed with Josh 12/19/26: the 12-run set was dropped as more testing than
 
 ## v1.3 (12/19/26)
 One line added after the v1.2 run, as a cheap test (keep it if it works, take it out if not): "A decision someone has to act on goes only under To-dos." In the v1.2 run, four decisions repeated a to-do (van 7, the parts order, the credit, the EPA class) and Jane's Saturday appeared three times.
+
+## v1.4 (12/19/26)
+After the v1.3 run, 7 of 12 key points only gave the reason for a to-do (Fifth Street three times), Still open repeated two to-dos, and Check before sending restated "No date said" lines. Same cheap-test rule as v1.3.
+
+| Change | Why |
+|---|---|
+| Added: "Key points and Still open hold only what has no to-do; give a to-do's reason inside it, in a few words." | Topic repeats between Key points, To-dos and Still open |
+| Rule 1: "explain each under Check before sending" became "explain each Unclear" (v1.1's wording) | v1.2 widened it, which filled Check before sending with "No date said" restatements |
+| Added rule 8: "Under Check before sending, list only what the sender must fix or confirm. Don't repeat what the notes already say." | Same |
