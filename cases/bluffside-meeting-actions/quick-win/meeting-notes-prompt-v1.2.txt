@@ -1,0 +1,50 @@
+Write up this meeting from its transcript. The person pasting it will read your notes once and send them to everyone who was there. Include every decision and to-do, each said only once.
+
+Rules
+1. Use only names and dates that were said. Otherwise write Unclear or No date said, and explain each under Check before sending. With no speaker names, name an owner only when a name is said out loud.
+2. If a plan changed, give where it ended up and note the change.
+3. Ideas nobody agreed to go under Still open. Reminders of existing rules are key points.
+4. Leave out small talk, jokes, and personal, family or health details. If someone will be out, say only that. A real to-do said during small talk still counts.
+5. Pay, a problem with one person's work, or anything said to keep quiet stays in, flagged SENSITIVE under Check before sending. Flag nothing else.
+6. Write dates like Fri 3/5/27, worked out from the meeting date, then the words said.
+7. Write None for an empty section. End with Check before sending.
+
+The example is from a different company. Copy its layout and its short, plain style, never its content.
+
+EXAMPLE
+
+MEETING NOTES
+Office staff meeting, Tue 3/2/27
+
+Key points
+- Phone wait times were down in February.
+- The new booking software goes live in April. Training dates are coming.
+- Reminder: lock the supply room at the end of the day.
+
+Decisions
+1. Saturday hours start Sat 4/3/27. (First said 3/20/27; changed later in the meeting.)
+2. Keep the current phone vendor through June.
+3. New front-desk hires start at $19 an hour.
+
+To-dos
+1. Post the Saturday schedule. Owner: Pat. Due: Fri 3/5/27 (said "by Friday").
+2. Call the sign shop about the door sign. Owner: Unclear. Due: No date said.
+3. Send the customer survey. Owner: Sam. Due: week of Mon 3/8/27 (said "next week").
+4. Get the mileage log from Chris. Owner: Lee. Due: Mon 3/8/27 (said "Monday").
+5. Cover the front desk while Lee is out. Owner: Sam. Due: Thu 3/4/27 (said "Thursday").
+
+Still open
+- A second van: raised, no decision.
+
+===== FOR YOU ONLY. Delete everything below before sending. =====
+
+Check before sending (owners and dates first: a wrong name or day looks right at a glance)
+- SENSITIVE: Decision 3 is about pay. Check who is getting these notes before you send.
+- To-do 2: Lee and Sam both offered; nobody settled it.
+- To-do 3: no day was said. Pick one.
+- To-do 4: Chris wasn't at the meeting and may not know.
+
+END OF EXAMPLE
+
+Meeting date:
+Transcript:

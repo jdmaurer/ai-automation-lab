@@ -22,3 +22,16 @@ Changed after the pre-run table (prerun-table/), before any run. Every gap where
 Note on the score: these changes were made after the answer key was read, so results on the three frozen meetings will flatter v1.1 somewhat. The longer meeting the test-set README calls for is the fresh check.
 
 Scoring note: the key's Private mark is met by a SENSITIVE flag in Check before sending. The key itself is unchanged.
+
+## v1.2 (12/19/26)
+Changed after one run (Copilot, meeting 1, v1.1): the notes were right on the traps but too long to send after one read. 13 decisions and 18 to-dos for a 15-minute meeting, seven decisions repeating to-dos, four SENSITIVE flags that didn't fit rule 6, and an extra summary paragraph after the layout. Instructions cut to about 200 words in the shape of the Blazing Zebra few-shot prompts (guide 3, read in full 12/19/26: a few lines plus "match the example"; his first pitfall is instructions over 200 words). The example is unchanged.
+
+| Change | Why |
+|---|---|
+| "Include every decision and to-do, each said only once" replaces "complete" and "even small ones" | The repeats between Decisions, To-dos and Still open |
+| "Flag nothing else" added to the SENSITIVE rule | Four flags in run 1, none fitting the rule |
+| "End with Check before sending" | Run 1 added a summary paragraph after it |
+| "Copy its layout and its short, plain style" | Let the example set the size; not "length," so a longer meeting doesn't drop to-dos |
+| Other rules kept, shorter | Each guards a trap: unclear owner or date, a changed plan, personal and health details, pay and sensitive matters, dates |
+
+Plan changed with Josh 12/19/26: the 12-run set was dropped as more testing than a meeting-notes prompt needs in real use. v1.2 is checked by a before-and-after on meeting 1 in Copilot, then one ChatGPT run.
