@@ -33,3 +33,21 @@ The runs. I also asked why I would be the one pasting into four apps, when Claud
 My role: stopping the work to pin down who the prompt is for and whether they would use it; bringing the board-and-committee picture that reset the purpose; asking for a double-check on every version; asking whether more words would help; insisting the gaps be fixed before the test, not after; catching that the pay rule was fitted to the answer key and replacing it with a flag for the sender; sending the mechanical runs to a cheaper model; approving versions 1 and 1.1.
 
 Built with Claude: the prompt, versions 1 and 1.1, with a note on what changed and why; the pre-run table (a blind check and Claude's own read); ready-to-paste files for the 12 runs; the kickoff for the Opus chat.
+
+## Friday 12.18.26 into Saturday, about 11:40 PM to 1:30 AM — Testing the meeting-notes prompt and cutting it down to notes you'd actually send
+
+The goal: run the meeting-notes prompt in the AI tools a manager already has, and see whether the notes come out ready to send.
+
+The first run. Copilot's notes from the 15-minute service meeting got the hard parts right: the callback nobody took stayed unassigned, the van moved to Friday, and nobody's surgery showed up. But they ran two screens long, with most things said twice. I asked whether a manager, or whoever takes the notes, would actually want this. They wouldn't; it needed a rewrite before it could go out.
+
+Twelve runs or common sense. The plan was twelve runs across four apps, scored against a 48-item key. I asked whether anyone does that in real life with a meeting-notes prompt. They don't: you try it on a couple of real meetings, read it as the sender, fix it, and hand it over. Full scoring against the key belongs to the n8n build, where the to-dos go onto a team task list. We dropped the twelve runs.
+
+Blazing Zebra. I asked whether the Blazing Zebra guides showed a better way, and whether Claude had actually read guide 3 or was going from earlier notes. It was going from notes, so it read the guide itself. The notes held up: the guide has no meeting-notes prompt, but its pattern is a few lines of instructions plus "match the example," with a warning to keep instructions under 200 words. Ours had about 290 words of rules, and the AI followed the rules over the example. We kept our built-in example instead of asking managers to supply their own, since the people who need this most don't have good past notes.
+
+Cutting it down. Version 1.2 cut the rules to about 200 words. Each version after that changed a line or two, ran once in Copilot, and stayed only if it worked. One line stopped decisions from repeating to-dos. The next moved background into the to-do it explains, which also emptied the Decisions section, so version 1.5 limited that line to decisions that are one person's job. The notes went from 10,676 characters to about 3,900, with the same owners, dates and traps right.
+
+Checking the result. Before moving to another app, I had Copilot run version 1.5 a second time to separate the prompt's effect from Copilot answering differently each time. Most of the leftover differences were Copilot's. Two false SENSITIVE flags came from our own wording. I asked why we wouldn't fix something that's wrong. The honest answer: tuning a safety rule on a meeting with nothing sensitive in it could break it where it matters. So we tested it on the leadership meeting instead, where it flagged all four real pay and personnel items and left out every health detail. The shop huddle with no speaker names and a ChatGPT run held up too. Version 1.5 is the one to use.
+
+My role: asking whether the notes were something a manager would send; dropping the twelve-run plan as testing for its own sake; pointing us to the Blazing Zebra pattern and asking whether Claude had read the source itself; asking for a second run to separate Copilot's variation from the prompt's effect; asking why we wouldn't fix the false flags, which led to testing the rule on the meeting with real sensitive items; approving each version.
+
+Built with Claude: prompt versions 1.2 through 1.5, with a note on each change; nine runs in Copilot and ChatGPT, saved word for word with run logs; the before-and-after comparison.

@@ -484,3 +484,19 @@ Tool knowledge:
 - Pre-run table for a prompt: cases/bluffside-meeting-actions/quick-win/prerun-table/ (make_table.py builds one row per key item; a separate Claude fills it; check_table.py refuses blanks). The blind pass on 51 rows used about 170,000 tokens; for a recheck after small changes, give the checker only the affected rows.
 - Ready-to-paste run files (prompt, date and transcript in one file) save assembling each run by hand; a laptop copy to the clipboard is: Get-Content -Raw -Encoding UTF8 <file> | Set-Clipboard.
 
+
+## 2026-12-19 (meeting-notes runs; started Fable 5.2, switched to Opus 5.5)
+
+Working rules (Josh):
+- Common sense on test size. Before running a planned test set, ask whether anyone would test this kind of thing that way in real life. A meeting-notes prompt gets tried on a couple of meetings, read as the sender, fixed and handed over; twelve runs scored against a 48-item key was testing for its own sake. Keep heavy scoring for builds where a slip costs something (build 5, where to-dos go on a team list).
+- Judge output by its reader first: "would the person sending these notes send them after one read?" Score against the key second.
+- Say where a claim comes from before building on it. On 12/19 Claude reported what Blazing Zebra guide 3 said from an earlier chat's notes; Josh asked "did you actually read guide 3?" Read the source when a design rests on it (it took a few minutes; folders: Desktop\AI onfo\blazing zebra new and Desktop\blazing zebra, read-only).
+- When Josh asks for an honest opinion, give the opinion and the real reason, not options. On 12/19 Claude first said "no risk" in leaving two false flags; the real reason was overfitting (tuning a safety rule on a meeting with nothing to find). Test a safety rule on the case where it must fire before changing its wording.
+- Cheap-change rule in practice: change a line or two, run once, keep it only if it works; before a run, say what the line is for and what side effect to watch (v1.4 emptied Decisions; v1.5 fixed it).
+- Separate the app's run-to-run variation from the prompt's effect with a second identical run before comparing versions or apps (Josh's call, 12/19).
+- When Josh is away and has said to go on: run, save versions as you go, make only small changes that pass a worth-it check, then close out without asking.
+
+Tool knowledge:
+- Copilot: the jdmaurer Labs Copilot account closed 12/7/26 (Josh). Use free Copilot at copilot.cloud.microsoft in the orange "Joshua" Chrome window (joshuadmaurer@gmail.com) through Claude in Chrome. Two Chrome browsers can be connected; list_connected_browsers shows which is in use. The Temporary chat button is at the top of the page ("This chat won't be saved or create memories"). The model shows as Auto. Page code can fetch the paste file from raw.githubusercontent.com at a commit and paste it with a synthetic ClipboardEvent into [role=textbox][contenteditable=true]; the reply is in [data-testid=markdown-reply]. Clicks: navigate alone, then batch the rest.
+- ChatGPT (built-in browser): open https://chatgpt.com/?temporary-chat=true, then switch "Personalized" (top right) to "Unpersonalized", which ignores memory, plugins and custom instructions; a plain temporary chat still reads memory. Its page blocks fetch to GitHub, so put the text in page code as a string and check its SHA-256 against the file before pasting. A long paste becomes an attachment chip; "Show in text field" puts it in the message box. The model shows as Instant; the reply is in [data-response-body].
+- Save each answer word for word as markdown (headings as #, bold as **) and check the saved file's SHA-256 against the page's before committing.

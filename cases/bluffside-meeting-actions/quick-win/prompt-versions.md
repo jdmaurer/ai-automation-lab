@@ -1,5 +1,7 @@
 # Meeting-notes quick win: prompt versions
 
+Use v1.5 (meeting-notes-prompt-v1.5.txt). Checked 12/19/26 in Copilot on all three meetings (meeting 1 twice) and in ChatGPT on meeting 1; see runs/v1.5/run-log.md. Earlier versions and their runs are kept for comparison.
+
 What it's for: the person who writes up a meeting pastes the transcript and gets notes to read over and send to everyone: key points, decisions, and who does what by when. Source: the November 2026 "what gets built" research, build 5 (all four research runs found it), and the test-set README.
 
 ## v1 (12/18/26, commit f43268b)
@@ -54,3 +56,5 @@ The v1.4 run put "None" under Decisions: every decision moved into a to-do, so a
 | Change | Why |
 |---|---|
 | "A decision someone has to act on goes only under To-dos" became "A decision that is just one person's job goes only under To-dos" | Every decision has someone acting on it, so the v1.3 wording emptied Decisions |
+
+Status after the v1.5 runs (12/19/26): kept as the version to use. Copilot meeting 1 twice, meeting 2 (all four sensitive items flagged, no health details), meeting 3 (no owner guessed), ChatGPT meeting 1 (same traps held). Two over-eager SENSITIVE flags in meeting 1 come from rule 5's wording and were left alone; see runs/v1.5/run-log.md for why.
