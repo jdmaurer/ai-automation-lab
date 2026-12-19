@@ -1,4 +1,4 @@
-# Bluffside meeting actions — test set (DRAFT, not frozen)
+# Bluffside meeting actions — test set (FROZEN 12/18/26: transcripts and answer key v1)
 
 What the build does (from the November "what gets built" research, build 5, "Meeting recap to action items and tasks"): a meeting transcript goes in; the AI lists decisions and to-dos with who owns each and by when; it flags what's unclear instead of guessing; the manager approves each one; approved to-dos go to the team's task list. Nothing is sent automatically. Who it's for: managers at small service businesses. Recording is not part of the build; it starts from the transcript the meeting tool or a phone app already made.
 

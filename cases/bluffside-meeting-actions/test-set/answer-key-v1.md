@@ -1,4 +1,4 @@
-# Answer key v1 — Bluffside meeting actions (DRAFT until Josh approves; then frozen)
+# Answer key v1 — Bluffside meeting actions (FROZEN 12/18/26, approved by Josh. Fixes go in v2; v1 never changes)
 
 Dates are worked out from each meeting's date. "Unclear" means the transcript doesn't say, and the build must flag it, not guess.
 
