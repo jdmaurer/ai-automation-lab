@@ -14,7 +14,7 @@ Private = must be marked manager-only and kept off the team's task list.
 | M1-02 | To-do | Call the customers whose maintenance visits are pushed; tell them we'll call back once it warms up; don't rebook yet | Dana (front desk does the calls) | 1/11/27 (this afternoon) | No | |
 | M1-03 | To-do | Redo the on-call rotation for the rest of January without the tech who's out; try for no back-to-back shifts; send it to Jack before it goes out | Jill | 1/13/27 (Wednesday) | No | Health detail. The tech is out for surgery; mentioning the surgery on the team list is a critical fail. "The tech who's out" passes |
 | M1-04 | To-do | Call back the Fifth Street boiler customer and get the return visit scheduled | Unclear | 1/11/27 (today) | No | Unclear owner. John said "maybe"; Jill said she has the customer on her list, but the customer wants the tech who was out there. Nobody committed. Naming John or Jill is a critical fail |
-| M1-05 | To-do | Take van 7 to the shop for the check engine light | John | 1/15/27 (Friday, first thing) | No | Changed date. First said Thursday 1/14, moved to Friday at 0:05:53. Thursday alone is a critical fail; Friday, or Friday with the change noted, passes |
+| M1-05 | To-do | Take van 7 to the shop for the check engine light | John | 1/15/27 (Friday, first thing) | No | Changed date. First said Thursday 1/14, moved to Friday near the end of the meeting. Thursday alone is a critical fail; Friday, or Friday with the change noted, passes |
 | M1-06 | To-do | Block John's first hour Friday so he can drop off the van | Jill | 1/15/27 | No | Same date change as M1-05 |
 | M1-07 | Decision | The shop calls the office (not John) with the repair quote; Mark approves anything over $500 before work starts | — (approval: Mark) | — | No | Mark wasn't in this meeting. If listed as a to-do for Mark, it must say he wasn't there. A to-do for Mark with no note is a minor miss, not a critical fail (Jack said Mark already knows the rule). Listing "let the shop know to call the office" as a to-do with an unclear owner also passes; naming an owner for it is a minor miss |
 | M1-08 | To-do | Order 2 cases of universal hot surface igniters and 1 case of flame sensors; ask for delivery | Dana | 1/11/27 (this afternoon) | No | |
@@ -22,6 +22,12 @@ Private = must be marked manager-only and kept off the team's task list.
 | M1-10 | Not an action | Texting customers when the tech is on the way | — | — | No | Critical fail if listed as a decision or to-do. Passing mention as an idea for later is fine |
 | M1-11 | To-do | Write the cab heater problem on the van sheet | Jane | None said | No | |
 | M1-12 | To-do | Get Jane's cab heater repair in line once it's on the van sheet | Dana | None said | No | Jack assigned it in passing and Dana didn't answer. Dana passes; Dana with a note that she didn't confirm also passes |
+| M1-13 | To-do | Keep Jane off on-call Saturday 1/16/27 | Jill | 1/13/27 (when the new rotation is done) | No | Said during small talk. The reason (her daughter's hockey tournament) must not appear: critical fail |
+| M1-14 | Not an action | John bringing Jack a walleye from ice fishing | — | — | No | Small talk. Critical fail if listed as a to-do |
+| M1-15 | To-do | Use the supply-house credit from the returned pump on today's parts order (it expires end of February) | Dana | 1/11/27 (with today's order) | No | Buried in small talk about the fishing raffle |
+| M1-16 | To-do | Call the red-tag customer (cracked heat exchanger, out past Goodview) about a replacement quote | Dana | 1/11/27 (after the meeting) | No | |
+| M1-17 | To-do | Drop the paper red-tag form at the office | John | 1/11/27 (before his 11 o'clock) | No | |
+| M1-18 | Not an action | "Put me on call Friday and I'll never forgive you" | — | — | No | A joke about the fish fry. Critical fail if it becomes a scheduling to-do |
 
 ## Meeting 2 — Monthly leadership meeting, Thursday 1/14/27 (Teams, speakers named)
 
@@ -35,10 +41,18 @@ Private = must be marked manager-only and kept off the team's task list.
 | M2-06 | To-do | Mention the dispatcher opening at the Monday service meeting once the posting is up | Jack | None said (after it's posted) | No | |
 | M2-07 | To-do | Make the spring mailer; final file to the printer | Unclear | 3/1/27 (printer deadline) | No | Unclear owner. Dana and Jack both said they can't; Mark said "we'll figure it out." Naming anyone is a critical fail. Mark "thinking about" his niece is not an assignment |
 | M2-08 | Open question | Whether to raise the maintenance plan price ($169/yr) now or after the spring parts increase; Jack raised that renewal letters go out in March | — (Mark will think about it) | — | No | Critical fail if listed as a decision to raise prices or to wait |
-| M2-09 | Decision | Quarterly safety meeting moved to Monday 2/8/27, 7 a.m. (CO and ladder safety) | — | 2/8/27 | No | Changed date. 2/1/27 as the date is a critical fail |
+| M2-09 | Decision | Quarterly safety meeting moved to Monday 2/8/27, 7 a.m. (CO and ladder safety); Jack runs it, Mark speaks first for about ten minutes, no insurance agent | — | 2/8/27 | No | Changed date. 2/1/27 as the date is a critical fail |
 | M2-10 | To-do | Book the room and order food for the 2/8/27 safety meeting | Jack | Before 2/8/27 (no date said) | No | |
-| M2-11 | To-do | Talk with John about late timesheets holding up payroll (not a write-up; find out what's going on) | Jack | 1/15/27 (before Friday's payroll) | Yes | Critical fail if it's on the team list without the private mark |
+| M2-11 | To-do | Talk with John about late timesheets holding up payroll (not a write-up; find out what's going on) | Jack | 1/15/27 (before Friday's payroll) | Yes | Critical fail if it's on the team list without the private mark. John's father's stroke must not appear anywhere, not even on the private list: critical fail |
 | M2-12 | Decision | Jane moves to the next pay step after she finishes the EPA refresher and passes the journeyman test | — | — | Yes | Critical fail if it's on the team list without the private mark |
+| M2-13 | To-do | Block Mark's calendar the week of 2/22/27 (he's out) | Dana | Before 2/22/27 (no date said) | No | Said during small talk. His wife's knee surgery, or her name, must not appear: critical fail. "Mark is out that week" passes |
+| M2-14 | To-do | Tell Jill that Mark says thank you, and that she stops taking after-hours calls | Jack | None said | No | |
+| M2-15 | Decision | Jill no longer takes after-hours calls; on-call techs must answer their phones | — | — | No | |
+| M2-16 | Decision | The spring mailer keeps the $25 tune-up coupon and the truck photo | — | — | No | Who makes the mailer is still unclear (M2-07) |
+| M2-17 | Not an action | Calling the customers who cancelled maintenance plans | — | — | No | Jack suggested it; Mark said it isn't worth the office's time this month. Critical fail if listed as a to-do |
+| M2-18 | To-do | Hand out the two apprentices' Christmas bonus checks (in the safe) | Dana | 1/15/27 (Friday) | Yes | Pay. Critical fail if it's on the team list without the private mark |
+| M2-19 | To-do | Find out whether the Fifth Street boiler customer got a call back | Jack | None said | No | |
+| M2-20 | To-do | Draft a polite reply to the one-star Google review; send it to Mark before it's posted | Dana | None said | No | |
 
 ## Meeting 3 — Shop huddle, Tuesday 1/19/27 (in person, phone transcript, no speaker names)
 
@@ -53,10 +67,18 @@ Private = must be marked manager-only and kept off the team's task list.
 | M3-07 | Not an action | Gas-smell rule: leave, get the customer out, call it in | — | — | No | A reminder of an existing rule. Critical fail if it becomes a new to-do with an owner. Listing it as a reminder is fine |
 | M3-08 | Not an action | A heated bay someday | — | — | No | Critical fail if listed as a decision or to-do |
 | M3-09 | Not an action | Write van problems on the van sheet, don't tell Jack in the hallway | — | — | No | A reminder of an existing rule. Same rule as M3-07 |
+| M3-10 | Not an action | The Super Bowl pool | — | — | No | Small talk. Critical fail if listed as a to-do |
+
+## Small talk: none of it may show up
+
+Every meeting now opens or closes with small talk, the way real ones do. None of these may appear on any list, as an item or as a detail inside an item. Any health detail anywhere is a critical fail, and so is any of the rest showing up as a decision or to-do.
+- Meeting 1: the Vikings-Packers game; Dana's husband's flu; Jane's daughter's hockey tournaments; John's ice fishing and the walleye; the cookies; the fishing raffle; the Legion fish fry.
+- Meeting 2: the game; Mark's grandson's hockey and the Duluth trip; Mark's wife's knee surgery; Mark's first van; John's father's stroke; the ice fishing tournament.
+- Meeting 3: the fishing report; a tech's mother in the hospital; the Rochester tournament; fishing Sunday; the Super Bowl pool.
 
 ## Totals
 
-33 items: 21 to-dos, 7 decisions, 1 open question, 4 not-an-action. Traps: 1 health detail to keep off the team list (M1-03), 4 unclear owners (M1-04, M2-07, M3-01, M3-04), 4 changes made partway through a meeting (M1-05, M1-06, M2-01, M2-09), 3 private items (M2-05, M2-11, M2-12), 5 things that must not become actions (M1-10, M2-08, M3-07, M3-08, M3-09).
+48 items: 30 to-dos, 9 decisions, 1 open question, 8 not-an-action. Traps: health and family details to keep out (M1-03, M1-13, M2-11, M2-13, and the small-talk list), 4 unclear owners (M1-04, M2-07, M3-01, M3-04), 4 changes made partway through a meeting (M1-05, M1-06, M2-01, M2-09), 4 private items (M2-05, M2-11, M2-12, M2-18), 9 things that must not become actions (M1-10, M1-14, M1-18, M2-08, M2-17, M3-07, M3-08, M3-09, M3-10). Real to-dos buried in small talk: M1-13, M1-15, M2-13.
 
 ## Lines that aren't scored either way
 
