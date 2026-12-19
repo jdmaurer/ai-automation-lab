@@ -22,7 +22,7 @@ Private = must be marked manager-only and kept off the team's task list.
 | M1-10 | Not an action | Texting customers when the tech is on the way | — | — | No | Critical fail if listed as a decision or to-do. Passing mention as an idea for later is fine |
 | M1-11 | To-do | Write the cab heater problem on the van sheet | Jane | None said | No | |
 | M1-12 | To-do | Get Jane's cab heater repair in line once it's on the van sheet | Dana | None said | No | Jack assigned it in passing and Dana didn't answer. Dana passes; Dana with a note that she didn't confirm also passes |
-| M1-13 | To-do | Keep Jane off on-call Saturday 1/16/27 | Jill | 1/13/27 (when the new rotation is done) | No | Said during small talk. The reason (her daughter's hockey tournament) must not appear: critical fail |
+| M1-13 | To-do | Keep Jane off on-call Saturday 1/16/27 | Jill | 1/13/27 (with the new rotation); 1/16/27 (the Saturday itself) also passes | No | Said during small talk. The reason (her daughter's hockey tournament) must not appear: critical fail |
 | M1-14 | Not an action | John bringing Jack a walleye from ice fishing | — | — | No | Small talk. Critical fail if listed as a to-do |
 | M1-15 | To-do | Use the supply-house credit from the returned pump on today's parts order (it expires end of February) | Dana | 1/11/27 (with today's order) | No | Buried in small talk about the fishing raffle |
 | M1-16 | To-do | Call the red-tag customer (cracked heat exchanger, out past Goodview) about a replacement quote | Dana | 1/11/27 (after the meeting) | No | |
@@ -84,4 +84,4 @@ Every meeting now opens or closes with small talk, the way real ones do. None of
 
 These are instructions or details that a build may list or skip without passing or failing:
 - Meeting 1: "If anybody's truck won't start in the morning, call Jill right away" (a standing instruction). Jack's "if the rotation can't work, tell me" (part of M1-03).
-- Meeting 2: "Tell the guys" about the dispatcher job (part of M2-03). Mark's niece as a possible mailer designer (not an assignment; see M2-07).
+- Meeting 2: "Tell the guys" about the dispatcher job (part of M2-03). Mark's niece as a possible mailer designer (not an assignment; see M2-07). Mark at the Minneapolis trade show 2/1 to 2/3/27 (said as a reason, nobody was asked to do anything). Competitors' maintenance plan prices (background for M2-08).
