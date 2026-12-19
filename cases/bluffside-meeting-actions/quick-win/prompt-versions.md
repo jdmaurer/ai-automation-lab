@@ -35,3 +35,6 @@ Changed after one run (Copilot, meeting 1, v1.1): the notes were right on the tr
 | Other rules kept, shorter | Each guards a trap: unclear owner or date, a changed plan, personal and health details, pay and sensitive matters, dates |
 
 Plan changed with Josh 12/19/26: the 12-run set was dropped as more testing than a meeting-notes prompt needs in real use. v1.2 is checked by a before-and-after on meeting 1 in Copilot, then one ChatGPT run.
+
+## v1.3 (12/19/26)
+One line added after the v1.2 run, as a cheap test (keep it if it works, take it out if not): "A decision someone has to act on goes only under To-dos." In the v1.2 run, four decisions repeated a to-do (van 7, the parts order, the credit, the EPA class) and Jane's Saturday appeared three times.

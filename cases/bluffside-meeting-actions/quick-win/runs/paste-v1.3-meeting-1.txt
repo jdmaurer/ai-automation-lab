@@ -1,0 +1,427 @@
+Write up this meeting from its transcript. The person pasting it will read your notes once and send them to everyone who was there. Include every decision and to-do, each said only once. A decision someone has to act on goes only under To-dos.
+
+Rules
+1. Use only names and dates that were said. Otherwise write Unclear or No date said, and explain each under Check before sending. With no speaker names, name an owner only when a name is said out loud.
+2. If a plan changed, give where it ended up and note the change.
+3. Ideas nobody agreed to go under Still open. Reminders of existing rules are key points.
+4. Leave out small talk, jokes, and personal, family or health details. If someone will be out, say only that. A real to-do said during small talk still counts.
+5. Pay, a problem with one person's work, or anything said to keep quiet stays in, flagged SENSITIVE under Check before sending. Flag nothing else.
+6. Write dates like Fri 3/5/27, worked out from the meeting date, then the words said.
+7. Write None for an empty section. End with Check before sending.
+
+The example is from a different company. Copy its layout and its short, plain style, never its content.
+
+EXAMPLE
+
+MEETING NOTES
+Office staff meeting, Tue 3/2/27
+
+Key points
+- Phone wait times were down in February.
+- The new booking software goes live in April. Training dates are coming.
+- Reminder: lock the supply room at the end of the day.
+
+Decisions
+1. Saturday hours start Sat 4/3/27. (First said 3/20/27; changed later in the meeting.)
+2. Keep the current phone vendor through June.
+3. New front-desk hires start at $19 an hour.
+
+To-dos
+1. Post the Saturday schedule. Owner: Pat. Due: Fri 3/5/27 (said "by Friday").
+2. Call the sign shop about the door sign. Owner: Unclear. Due: No date said.
+3. Send the customer survey. Owner: Sam. Due: week of Mon 3/8/27 (said "next week").
+4. Get the mileage log from Chris. Owner: Lee. Due: Mon 3/8/27 (said "Monday").
+5. Cover the front desk while Lee is out. Owner: Sam. Due: Thu 3/4/27 (said "Thursday").
+
+Still open
+- A second van: raised, no decision.
+
+===== FOR YOU ONLY. Delete everything below before sending. =====
+
+Check before sending (owners and dates first: a wrong name or day looks right at a glance)
+- SENSITIVE: Decision 3 is about pay. Check who is getting these notes before you send.
+- To-do 2: Lee and Sam both offered; nobody settled it.
+- To-do 3: no day was said. Pick one.
+- To-do 4: Chris wasn't at the meeting and may not know.
+
+END OF EXAMPLE
+
+Meeting date: Mon 1/11/27
+Transcript:
+
+Weekly service meeting
+Monday, January 11, 2027
+Microsoft Teams meeting transcript
+Attendees: Jack (Service Manager), Jill (Dispatcher), John (Lead Technician), Jane (Apprentice Technician), Dana Lindgren (Office Manager)
+
+0:00:03  John
+Morning. Did anybody else watch that disaster yesterday?
+
+0:00:08  Jill
+Don't. I turned it off at halftime.
+
+0:00:12  John
+Twenty-one to three at the half. Against the Packers. At home. I don't even know what that was.
+
+0:00:21  Dana Lindgren
+My husband was yelling at the TV so loud the dog hid under the bed. He's been home sick with the flu all week, so he had nothing to do but watch it.
+
+0:00:36  Jill
+Oh no, the one that's going around? My sister had that. It took her out for ten days.
+
+0:00:45  Dana Lindgren
+That's the one. He's finally eating again, so I think he's over the hump.
+
+0:00:52  John
+The Packers guys at the supply house are going to be unbearable this week.
+
+0:01:00  Jane
+Sorry, I'm here, I'm here. I had to pull over.
+
+0:01:06  Jill
+Hey, Jane. How'd the tournament go?
+
+0:01:10  Jane
+They lost in the semis Sunday morning, but they played great. My daughter scored in the first game, so she's on cloud nine. We've got another one in Rochester this weekend.
+
+0:01:24  Jill
+This weekend? Saturday?
+
+0:01:27  Jane
+Saturday and Sunday. Which reminds me, I can't do any on-call Saturday. I'll be in a hockey rink in Rochester all day.
+
+0:01:38  Jill
+Okay, noted. I'll keep you off Saturday.
+
+0:01:42  Jane
+Thank you.
+
+0:01:45  John
+I'll be out on Pepin Saturday if anybody wants to freeze with me. They're saying the ice is finally good past the point.
+
+0:01:56  Jack
+You're crazy. It's going to be ten below.
+
+0:02:01  John
+That's when they bite. I'll bring you a walleye, Jack.
+
+0:02:07  Jack
+I'll believe it when I see it.
+
+0:02:12  Jack
+Okay, I think everybody's on. Jane, you're in the truck?
+
+0:02:18  Jane
+Yeah, I'm parked. I've got maybe twenty minutes before my next one.
+
+0:02:24  Jack
+That's fine, we'll be quick. So, obviously the big thing this week is the cold. They're saying below zero through Thursday at least. Jill, what did the weekend look like?
+
+0:02:38  Jill
+Busy. We had thirty-one no-heat calls between Friday night and this morning. The on-call guys got hammered. I've got eleven open right now and the phone's still going.
+
+0:02:51  Jack
+Thirty-one. Jeez. Anything weird?
+
+0:02:54  Jill
+A couple. John had the red-tag on Saturday.
+
+0:02:59  John
+Yeah. Older furnace out past Goodview, cracked heat exchanger. You could see it with a flashlight. The CO detector in the basement was going off when I got there. Nobody was sick, they'd already opened the windows.
+
+0:03:16  Jack
+Good. You shut it down?
+
+0:03:20  John
+Shut it down, tagged it, explained it to them. They weren't happy. They wanted me to just get it running for the weekend. I told them I can't do that.
+
+0:03:33  Jack
+No. You did the right thing. Do they have heat at all?
+
+0:03:40  John
+Their son brought a couple of space heaters over. I told them to call us Monday about a replacement quote.
+
+0:03:50  Dana Lindgren
+Did they call? I didn't see anything come in.
+
+0:03:55  Jill
+Not yet.
+
+0:03:58  Jack
+Then somebody should reach out. A red-tag is a replacement sale, and they're sitting in a cold house. Dana, have whoever's doing quotes call them today.
+
+0:04:10  Dana Lindgren
+That's me this week. I'll call them after this.
+
+0:04:15  Dana Lindgren
+And John, the red-tag form. I need the paper copy for the file. Insurance asks for those.
+
+0:04:24  John
+It's in my truck. I'll drop it at the office today on my way to my eleven o'clock.
+
+0:04:33  Dana Lindgren
+Thank you.
+
+0:04:36  Jane
+I had one that was just a dirty flame sensor. Twenty minutes. The lady tried to give me cookies.
+
+0:04:45  Jill
+Did you take the cookies?
+
+0:04:49  Jane
+I took the cookies.
+
+0:04:53  Jack
+Okay. So here's what I want to do. For the rest of the cold snap, no-heat calls go ahead of everything else. Maintenance visits get pushed. If somebody's on a tune-up and a no-heat comes in nearby, Jill pulls them.
+
+0:05:10  John
+Even the ones that already got rescheduled once?
+
+0:05:15  Jack
+Yeah. I know it's not great. But somebody with no heat at ten below beats a tune-up. Dana, can the office call the maintenance people and let them know?
+
+0:05:28  Dana Lindgren
+We can. Do you want us to rebook them now or just tell them we'll call back?
+
+0:05:37  Jack
+Just tell them we'll call back once it warms up. Don't rebook yet, the schedule's going to keep moving.
+
+0:05:46  Dana Lindgren
+Okay. I'll have the front desk start on that this afternoon.
+
+0:05:53  Jill
+That's like forty people, just so you know.
+
+0:05:58  Dana Lindgren
+Yeah, we'll split the list.
+
+0:06:02  Jack
+Good. Okay, on-call. The rotation right now has John on three weekends in a row in January, and that's not happening. Jill, can you redo the rotation for the rest of the month?
+
+0:06:16  Jill
+Sure. I need to know who's out, though. I know we're down a tech with the surgery.
+
+0:06:25  Jack
+Right, that's through the end of the month. Build it without him.
+
+0:06:32  Jill
+Okay. I can have it done by Wednesday.
+
+0:06:37  Jack
+Wednesday's good. Send it to me before it goes out.
+
+0:06:43  John
+And can we make it so nobody does back to back? Last week I did Friday night and then Saturday daytime and I was dead.
+
+0:06:54  Jill
+I'll try. With one guy out it's going to be tight.
+
+0:07:01  Jack
+Try. If it can't work, tell me and we'll figure out overtime or something.
+
+0:07:08  John
+Okay.
+
+0:07:10  Jack
+Next thing. There's a callback. The lady over on Fifth Street, the one with the boiler, she called Saturday and said it's making the banging noise again. Somebody was out there on Tuesday.
+
+0:07:25  John
+That was me. I bled it and it was fine when I left.
+
+0:07:32  Jack
+Well, she says it's back. Somebody needs to call her back today and get it scheduled.
+
+0:07:40  Jill
+I've got her on the list but she wanted to talk to whoever was out there.
+
+0:07:49  John
+I mean, I can maybe call her between calls. I'm booked solid though.
+
+0:07:56  Jack
+Okay, well, somebody needs to call her. Let's not let that one sit.
+
+0:08:03  Jane
+Was that the one with the old expansion tank?
+
+0:08:08  John
+Yeah. Honestly the tank's probably shot. She didn't want to replace it.
+
+0:08:15  Jack
+Okay. Let's move on, we'll get it sorted. Van seven.
+
+0:08:21  John
+Yeah, so the check engine light's been on since Friday. It's running okay but it hesitates when it's cold, which is, you know, always right now.
+
+0:08:33  Jack
+Can you get it to the shop this week?
+
+0:08:38  John
+I can drop it Thursday morning. Jill, if you don't put me on an early call Thursday.
+
+0:08:47  Jill
+Thursday. Okay, I'll block your first hour.
+
+0:08:51  Jack
+And if it's more than five hundred, Mark has to approve it before they do the work. That's his rule now.
+
+0:09:02  John
+Does he know that, or do I need to call him?
+
+0:09:08  Jack
+He knows the rule. The shop will call us with the quote and Mark signs off on anything over five hundred.
+
+0:09:18  Dana Lindgren
+Just so the shop knows to call the office and not John's cell. Last time they called John and he was in a crawlspace.
+
+0:09:29  John
+Ha. Yeah.
+
+0:09:32  Jack
+Fine. Shop calls the office. Okay, parts. Dana, where are we on igniters?
+
+0:09:39  Dana Lindgren
+We're low. We used a lot over the weekend. I think we've got, what, six left in the warehouse?
+
+0:09:48  John
+I've got two on my truck. Jane, how many you got?
+
+0:09:55  Jane
+One. I used two on Saturday.
+
+0:09:59  Jack
+We need to order. Two cases of the universal ones, at least. Dana, can you get that order in today?
+
+0:10:09  Dana Lindgren
+Yep. I'll put it in this afternoon. Two cases of the universal hot surface igniters.
+
+0:10:17  Jack
+And flame sensors while you're at it. We're low on those too.
+
+0:10:23  Dana Lindgren
+How many?
+
+0:10:26  Jack
+A case.
+
+0:10:29  Dana Lindgren
+Okay, two cases of igniters and a case of flame sensors. Today.
+
+0:10:35  Jill
+Can we get them delivered instead of somebody driving to the supply house? Nobody has time this week.
+
+0:10:44  Dana Lindgren
+I'll ask for delivery. They usually do it next day if it's in by two.
+
+0:10:52  John
+Speaking of the supply house, they've got the ice fishing raffle going again. Twenty bucks a ticket for the new auger.
+
+0:11:02  Jane
+My husband already bought five.
+
+0:11:06  John
+Oh, and the guy at the counter said our account has a credit on it from that pump we returned. It expires at the end of February, so somebody should use it.
+
+0:11:21  Dana Lindgren
+Oh, good. I'll put it on this order.
+
+0:11:26  Jack
+Okay, okay. Focus. We're almost done.
+
+0:11:30  Jack
+Okay. Jane, your EPA cert. Dana told me it runs out in March.
+
+0:11:37  Jane
+Yeah, it's March 9th I think. I need to do the refresher.
+
+0:11:44  Jack
+I don't want that sneaking up on us in the middle of spring. Get it on the calendar.
+
+0:11:53  Jane
+I'll get it on the calendar this week. The online one's like four hours. Can I do it on a weekday or does it have to be on my own time?
+
+0:12:07  Dana Lindgren
+Training required for the job is paid time. It's in the handbook. Just pick a slow day and tell Jill.
+
+0:12:16  Jill
+Not this week.
+
+0:12:20  Jane
+No, obviously not this week. I'll pick something in February.
+
+0:12:25  Jack
+Okay. Just get it scheduled this week, even if you take it in February.
+
+0:12:33  Jane
+Yep.
+
+0:12:35  Jack
+Okay, anything else? We've got a couple minutes.
+
+0:12:40  Jill
+One thing. I keep getting customers calling asking where the tech is. Like, "he was supposed to be here at ten." It's eating up the phone. Maybe we should start texting customers when the tech's on the way, like some of the big companies do.
+
+0:13:00  John
+That'd be nice.
+
+0:13:03  Jack
+Yeah, that would be nice someday. I don't know what that costs or what software does that. Not this week.
+
+0:13:13  Jill
+No, I know. Just putting it out there.
+
+0:13:18  Dana Lindgren
+I think the scheduling software might have something like that. I've never looked.
+
+0:13:25  Jack
+Yeah, maybe. Let's not get into it now.
+
+0:13:30  Jane
+Oh, one more thing from me. The heater in my van, the cab heater, it's barely blowing. Is that a me thing or should that go in with John's van?
+
+0:13:44  Jack
+Different van, different problem. Write it up on the van sheet and Dana will get it in line.
+
+0:13:53  Jane
+Okay.
+
+0:13:55  John
+Oh, and Jill, on Thursday. Actually, wait. I just looked. I've got the Peterson commercial job Thursday morning, that's been booked for two weeks.
+
+0:14:06  Jill
+Oh, right. That's a big one, I can't move that.
+
+0:14:12  John
+So I'll do the van Friday instead. Friday first thing.
+
+0:14:18  Jill
+Okay. Friday. I'll block your first hour Friday instead of Thursday.
+
+0:14:24  Jack
+Fine, as long as it gets in this week.
+
+0:14:30  John
+It'll get in Friday.
+
+0:14:33  Jill
+Is anybody going to the fish fry at the Legion on Friday?
+
+0:14:40  Jack
+I'll be there. My wife already said we're going.
+
+0:14:45  Dana Lindgren
+We'll see if my husband's up for it.
+
+0:14:50  John
+I'll go if I'm not on call. Jill, put me on call Friday and I'll never forgive you.
+
+0:14:59  Jill
+Ha. I'll see what I can do.
+
+0:15:04  Jack
+Okay. Anything else? No? Okay. Stay warm, be careful on the roads, and if anybody's truck won't start in the morning call Jill right away so she can move stuff. Thanks, everybody.
+
+0:15:19  Dana Lindgren
+Thanks.
+
+0:15:21  Jane
+Bye.
