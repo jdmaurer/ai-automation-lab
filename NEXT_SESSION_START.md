@@ -13,7 +13,7 @@ READ FIRST (live from GitHub, jdmaurer/ai-automation-lab; jdmaurer/marketing-tra
 3. skills-tracker.md, including the Alone/With help definition at the top
 4. ASSISTANT_WORKING_CONTEXT.md, the sections from 2026-12-06 through 2026-12-18 (two on 12/18)
 5. cases/bluffside-meeting-actions/test-set/README.md (what the build does, scoring rules). Don't open answer-key-v1.md or the transcripts until the prompt is written, so the prompt isn't shaped to the test.
-6. The research behind it: marketing-track research/what-gets-built-2026-11.md (section 4, build 5) and working/quick-wins/blazing-zebra-idea-list.md
+6. The research behind it: marketing-track research/what-gets-built-2026-11.md (section 4, build 5), working/quick-wins/blazing-zebra-entries-batch-3.md (candidate 12) and working/quick-wins/blazing-zebra-idea-list.md
 If a file is missing or stale, tell me instead of guessing.
 
 PLAN FOR THIS SESSION
