@@ -467,3 +467,20 @@ What is and isn't a repeat (checked 12/18 against the prompts themselves):
 - Say where a claim comes from (which research file, which run, how strong the evidence) before building on it. A line written in an earlier closeout (such as "Josh's own business would use it") isn't evidence by itself.
 - When a recommendation changes, name the new fact that changed it, in one line. On 12/18 several reversals in a row lost Josh; keep replies short and settle one thing at a time.
 - Model choice (Josh, 12/18): Fable 5.2 for prompt and skill design from long source material; Opus 5.5 for short, key-scored work (marketing-track D264). ChatGPT can do an independent check by reading this public repo from GitHub.
+
+## 2026-12-18 (late session: the meeting-notes prompt)
+
+Working rules (Josh):
+- Say the goal in one plain line before any design talk, and keep it in view: who is this for, and would they actually sit down and use it? Claude went into layouts and approval steps and Josh lost the thread of what the thing was for. When he asks what the goal is, answer in a few lines and check the research before answering.
+- Replies were too long by 11 PM ("too much to read at one time"). A double-check result is: the gaps, the changed lines in one copy box, one question. No side-by-side tables unless he asks.
+- The pre-run table exists to fix gaps BEFORE the run. Fix every "we never told the AI" gap it finds; leave for the run only what the prompt already says. Never propose running a test with known gaps left in.
+- Use common sense on rules, and don't fit a prompt to the answer key. Ask which build a key's mark was written for. The meeting key's Private column belongs to the n8n build (to-dos go on the whole team's task list). In the quick win the notes go to the people who were in the meeting, so nothing they heard is hidden; sensitive work matters get a flag for the sender. Josh's way round a trade-off is a flag, not a hard stop.
+- Prompt tests in other AIs: Claude does the pasting itself (about 30 earlier tests were done that way, in the built-in browser). Don't hand Josh the pasting. Mechanical runs and key-scored work go to Opus or Sonnet; Fable is for design. The Week 11 plan line "Josh pastes; Claude scores" (written at the 9:30 PM closeout) is replaced by this.
+- n8n at session start: on 12/18 Josh said it was still open (he doesn't sleep the laptop), and Claude confirmed it in the built-in browser instead of having him restart it. The next kickoff's Block 0 says: check the page first; start n8n.cmd only if it doesn't load.
+
+Tool knowledge:
+- marketing-track attaches with add_repo (read access) and clones normally.
+- A push can be rejected because another chat pushed in the meantime (12/18, 9:33 PM): fetch with --depth=50, rebase onto origin/main, push again.
+- Pre-run table for a prompt: cases/bluffside-meeting-actions/quick-win/prerun-table/ (make_table.py builds one row per key item; a separate Claude fills it; check_table.py refuses blanks). The blind pass on 51 rows used about 170,000 tokens; for a recheck after small changes, give the checker only the affected rows.
+- Ready-to-paste run files (prompt, date and transcript in one file) save assembling each run by hand; a laptop copy to the clipboard is: Get-Content -Raw -Encoding UTF8 <file> | Set-Clipboard.
+
