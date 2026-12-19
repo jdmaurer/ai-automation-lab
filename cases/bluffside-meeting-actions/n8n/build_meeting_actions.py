@@ -1,0 +1,266 @@
+"""Builds the two n8n workflows for build 5, "Meeting recap to action items and tasks" (Week 11, 12/19/26).
+
+1. sheet-setup.json     "Bluffside - Meeting sheet setup (one-off)": creates the Google Sheet with two tabs,
+                        Manager list (every row the AI found) and Everybody list (only rows the manager marked Team list).
+2. meeting-actions.json "Bluffside - Meeting actions": form -> one Groq call -> checks -> rows appended to Manager list.
+
+The AI's instructions are read word for word from instructions-v1.txt. Nothing is sent to anyone: the workflow only
+adds rows for a manager to review. The manager's choice (Team list / Manager only / Drop) is made in the sheet.
+
+Run: SHEET_ID=<id from the setup run> python3 build_meeting_actions.py
+"""
+import json, os, uuid
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+SHEET_ID = os.environ.get("SHEET_ID", "PASTE_SHEET_ID_AFTER_SETUP")
+INSTRUCTIONS = open(os.path.join(HERE, "instructions-v1.txt"), encoding="utf-8").read().strip()
+GROQ = {"groqApi": {"id": "LXrfCFEVvItUzLgJ", "name": "Groq account"}}
+SHEETS = {"googleSheetsOAuth2Api": {"id": "xgeCKx31xPzqVjxh", "name": "Google Sheets - Kettle Creek Lab"}}
+SMTP = {"smtp": {"id": "oIqbR0ED5HuGWnL9", "name": "Gmail SMTP - alerts"}}
+SETTINGS = {"executionOrder": "v1", "timezone": "America/Chicago"}
+
+
+def nid():
+    return str(uuid.uuid4())
+
+
+def node(name, typ, ver, pos, params, **extra):
+    n = {"parameters": params, "type": typ, "typeVersion": ver, "position": pos, "id": nid(), "name": name}
+    n.update(extra)
+    return n
+
+
+def link(conns, a, b, out=0):
+    conns.setdefault(a, {"main": []})
+    while len(conns[a]["main"]) <= out:
+        conns[a]["main"].append([])
+    conns[a]["main"][out].append({"node": b, "type": "main", "index": 0})
+
+
+# ---------------------------------------------------------------- 1. sheet setup (one-off)
+MANAGER_HEAD = ["Added", "Meeting", "Type", "What", "Owner", "Due", "Check before you choose", "Flag",
+                "Your choice", "Done"]
+MANAGER_WIDTHS = [125, 230, 90, 430, 120, 230, 300, 95, 125, 60]
+TEAM_WIDTHS = [230, 90, 430, 120, 230]
+TEAM_FORMULA = "=QUERY('Manager list'!A:I, \"select B, C, D, E, F where I = 'Team list'\", 1)"
+
+SETUP_JS = r"""// One-off: the body that creates the meeting sheet. Two tabs.
+// Manager list: every row the AI found, plus two columns only a person fills in (Your choice, Done).
+// Everybody list: one formula that shows only rows the manager marked "Team list", without the manager's notes.
+const head = __HEAD__;
+const bold = (t) => ({ userEnteredValue: { stringValue: t }, userEnteredFormat: { textFormat: { bold: true } } });
+const widths = (w) => w.map((p) => ({ pixelSize: p }));
+const create = {
+  properties: { title: 'Bluffside meeting actions (lab)', locale: 'en_US', timeZone: 'America/Chicago' },
+  sheets: [
+    { properties: { sheetId: 1001, title: 'Manager list', gridProperties: { rowCount: 1000, columnCount: 10, frozenRowCount: 1 } },
+      data: [{ startRow: 0, startColumn: 0, rowData: [{ values: head.map(bold) }], columnMetadata: widths(__MW__) }] },
+    { properties: { sheetId: 1002, title: 'Everybody list', gridProperties: { rowCount: 1000, columnCount: 5, frozenRowCount: 1 } },
+      data: [{ startRow: 0, startColumn: 0, rowData: [{ values: [{ userEnteredValue: { formulaValue: __FORMULA__ } }] }], columnMetadata: widths(__TW__) }] },
+  ],
+};
+const wrap = (sheetId) => ({ repeatCell: { range: { sheetId }, cell: { userEnteredFormat: { wrapStrategy: 'WRAP', verticalAlignment: 'TOP' } },
+  fields: 'userEnteredFormat.wrapStrategy,userEnteredFormat.verticalAlignment' } });
+const col = (i) => ({ sheetId: 1001, startRowIndex: 1, endRowIndex: 1000, startColumnIndex: i, endColumnIndex: i + 1 });
+const format = { requests: [
+  wrap(1001), wrap(1002),
+  // Your choice: a dropdown, so nobody has to type the words.
+  { setDataValidation: { range: col(8), rule: { condition: { type: 'ONE_OF_LIST',
+      values: [{ userEnteredValue: 'Team list' }, { userEnteredValue: 'Manager only' }, { userEnteredValue: 'Drop' }] },
+      strict: true, showCustomUi: true } } },
+  // Done: a checkbox.
+  { setDataValidation: { range: col(9), rule: { condition: { type: 'BOOLEAN' }, strict: true } } },
+] };
+return [{ json: { create, format } }];
+"""
+SETUP_JS = (SETUP_JS.replace("__HEAD__", json.dumps(MANAGER_HEAD)).replace("__MW__", json.dumps(MANAGER_WIDTHS))
+            .replace("__TW__", json.dumps(TEAM_WIDTHS)).replace("__FORMULA__", json.dumps(TEAM_FORMULA)))
+
+
+def http_sheets(name, pos, url, body_expr, **extra):
+    return node(name, "n8n-nodes-base.httpRequest", 4.2, pos, {
+        "method": "POST", "url": url, "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "googleSheetsOAuth2Api", "sendBody": True, "specifyBody": "json",
+        "jsonBody": body_expr, "options": {"timeout": 60000}}, credentials=SHEETS, **extra)
+
+
+setup_nodes = [
+    node("Run once to create the sheet", "n8n-nodes-base.manualTrigger", 1, [0, 0], {}),
+    node("Describe the sheet", "n8n-nodes-base.code", 2, [240, 0], {"jsCode": SETUP_JS}),
+    http_sheets("Create the sheet", [480, 0], "https://sheets.googleapis.com/v4/spreadsheets",
+                "={{ JSON.stringify($json.create) }}"),
+    http_sheets("Add dropdown, checkbox and wrapping", [720, 0],
+                "=https://sheets.googleapis.com/v4/spreadsheets/{{ $json.spreadsheetId }}:batchUpdate",
+                "={{ JSON.stringify($('Describe the sheet').first().json.format) }}"),
+    node("Show the sheet id and link", "n8n-nodes-base.set", 3.4, [960, 0], {"assignments": {"assignments": [
+        {"id": nid(), "name": "sheet_id", "value": "={{ $('Create the sheet').first().json.spreadsheetId }}", "type": "string"},
+        {"id": nid(), "name": "sheet_link", "value": "={{ $('Create the sheet').first().json.spreadsheetUrl }}", "type": "string"},
+    ]}, "options": {}}),
+]
+setup_conns = {}
+for a, b in zip(setup_nodes, setup_nodes[1:]):
+    link(setup_conns, a["name"], b["name"])
+json.dump({"name": "Bluffside - Meeting sheet setup (one-off)", "nodes": setup_nodes, "connections": setup_conns,
+           "settings": SETTINGS, "pinData": {}}, open(os.path.join(HERE, "sheet-setup.json"), "w"), indent=2)
+
+# ---------------------------------------------------------------- 2. the workflow people use
+BUILD_JS = r"""// Build the one request sent to the AI. The instructions are word for word from n8n/instructions-v1.txt.
+// The weekday is worked out here, by code, so the AI starts its date math from a day that is known to be right.
+const INSTRUCTIONS = __INSTRUCTIONS__;
+const form = $('Meeting form').first().json;
+const s = $('Settings').first().json;
+const d = DateTime.fromISO(String(form['Meeting date'] ?? '').slice(0, 10), { zone: 'America/Chicago' });
+if (!d.isValid) throw new Error('The meeting date is not a date: ' + form['Meeting date']);
+const meetingDate = d.toFormat('ccc L/d/yy');   // like Mon 1/11/27
+const transcript = String(form['Transcript'] ?? '').trim();
+if (transcript.length < 200) throw new Error('The transcript is too short to be a meeting.');
+return [{ json: { meeting_date: meetingDate, transcript_chars: transcript.length, request: {
+  model: s.model, temperature: 0, reasoning_effort: 'low',
+  response_format: { type: 'json_object' },
+  messages: [{ role: 'system', content: INSTRUCTIONS },
+             { role: 'user', content: 'Meeting date: ' + meetingDate + '\nTranscript:\n' + transcript }],
+} } }];
+"""
+BUILD_JS = BUILD_JS.replace("__INSTRUCTIONS__", json.dumps(INSTRUCTIONS, ensure_ascii=False))
+
+CHECK_JS = r"""// Decide whether the AI's answer can be trusted as a COMPLETE list.
+// A cut-off or unreadable answer writes nothing: a short list that looks finished is worse than no list.
+const r = $input.first().json;
+const choice = r.choices?.[0] ?? {};
+const usage = r.usage ?? {};
+const TYPES = ['Decision', 'To-do', 'Still open', 'Reminder'];
+const txt = (v) => (v === null || v === undefined ? '' : String(v)).trim();
+let problem = '';
+let data = null;
+if (choice.finish_reason !== 'stop') {
+  problem = "The AI's answer was cut off before it finished.";
+} else {
+  try { data = JSON.parse(txt(choice.message?.content)); }
+  catch (e) { problem = "The AI's answer could not be read."; }
+}
+if (!problem && (!data || !Array.isArray(data.rows) || data.rows.length === 0)) problem = "The AI's answer had no rows.";
+let rows = [];
+if (!problem) {
+  rows = data.rows.filter((x) => x && txt(x.what)).map((x) => {
+    const type = txt(x.type);
+    const notes = [txt(x.check)];
+    if (!TYPES.includes(type)) notes.push('The AI gave this row a type the sheet does not use.');
+    return { type, what: txt(x.what), owner: txt(x.owner), due: txt(x.due),
+             check: notes.filter(Boolean).join(' '), flag: /sensitive/i.test(txt(x.flag)) ? 'SENSITIVE' : '' };
+  });
+  if (rows.length === 0) problem = "The AI's answer had no rows.";
+}
+return [{ json: { ok: !problem, problem, meeting: txt(data?.meeting) || 'Meeting, ' + $('Build the AI request').first().json.meeting_date,
+  rows, model: r.model ?? '', prompt_tokens: usage.prompt_tokens ?? null, completion_tokens: usage.completion_tokens ?? null,
+  total_tokens: usage.total_tokens ?? null } }];
+"""
+
+FAIL_JS = r"""// The AI service refused the request or did not answer (too long for the plan, too many requests, or down).
+const e = $json.error ?? {};
+const msg = (e.message ?? e.description ?? JSON.stringify(e)).toString().slice(0, 300);
+return [{ json: { ok: false, problem: 'The AI service did not accept the request. ' + msg, meeting: 'Meeting, ' + $('Build the AI request').first().json.meeting_date } }];
+"""
+
+ROWS_JS = r"""// One sheet row per item, in the AI's order. Columns: Added, Meeting, Type, What, Owner, Due, Check, Flag.
+// "Your choice" and "Done" are left empty: only a person fills those in.
+const a = $json;
+const added = DateTime.now().setZone('America/Chicago').toFormat('M/d/yy h:mm a');
+const values = a.rows.map((x) => [added, a.meeting, x.type, x.what, x.owner, x.due, x.check, x.flag]);
+const n = (f) => a.rows.filter(f).length;
+return [{ json: { values, meeting: a.meeting, count: values.length,
+  todos: n((x) => x.type === 'To-do'), decisions: n((x) => x.type === 'Decision'),
+  flagged: n((x) => x.flag === 'SENSITIVE'), unclear: n((x) => /unclear/i.test(x.owner)),
+  prompt_tokens: a.prompt_tokens, completion_tokens: a.completion_tokens, total_tokens: a.total_tokens, model: a.model } }];
+"""
+
+MAIL_JS = r"""// Tell the person who looks after this tool that a meeting was not added, so the manager does not have to.
+const when = DateTime.now().setZone('America/Chicago').toFormat('ccc LLL d, h:mm a');
+const text = [
+  `A meeting was NOT added to the Bluffside manager list (${when} Central).`,
+  '',
+  `Meeting: ${$json.meeting ?? 'unknown'}`,
+  `Reason: ${$json.problem ?? 'unknown'}`,
+  `Run: ${$execution.id}`,
+  '',
+  'What it means: no rows were written, and the manager was told to try again.',
+  'First checks: was the transcript very long (the AI plan has a size limit per minute)? Then open the run in n8n, Executions.',
+].join('\n');
+return [{ json: { ...$json, subject: 'Bluffside meeting list: a meeting was not added', text } }];
+"""
+
+APPEND_URL = ("=https://sheets.googleapis.com/v4/spreadsheets/{{ $('Settings').first().json.sheet_id }}/values/"
+              "{{ encodeURIComponent(\"'Manager list'!A:H\") }}:append?valueInputOption=RAW&insertDataOption=OVERWRITE")
+
+nodes = [
+    node("Meeting form", "n8n-nodes-base.formTrigger", 2.2, [0, 300], {
+        "formTitle": "Bluffside meeting to-do list (lab)",
+        "formDescription": "Synthetic lab data. Paste one meeting's transcript. Every decision and to-do goes on the "
+                           "manager list for you to review. Nothing is sent to anyone.",
+        "formFields": {"values": [
+            {"fieldLabel": "Meeting date", "fieldType": "date", "requiredField": True},
+            {"fieldLabel": "Transcript", "fieldType": "textarea", "requiredField": True}]},
+        "options": {}}, webhookId=str(uuid.uuid4())),
+    node("Settings", "n8n-nodes-base.set", 3.4, [240, 300], {"assignments": {"assignments": [
+        {"id": nid(), "name": "model", "value": "openai/gpt-oss-120b", "type": "string"},
+        {"id": nid(), "name": "sheet_id", "value": SHEET_ID, "type": "string"}]}, "options": {}}),
+    node("Build the AI request", "n8n-nodes-base.code", 2, [480, 300], {"jsCode": BUILD_JS}),
+    node("List decisions and to-dos (Groq)", "n8n-nodes-base.httpRequest", 4.2, [720, 300], {
+        "method": "POST", "url": "https://api.groq.com/openai/v1/chat/completions",
+        "authentication": "predefinedCredentialType", "nodeCredentialType": "groqApi", "sendBody": True,
+        "specifyBody": "json", "jsonBody": "={{ JSON.stringify($json.request) }}", "options": {"timeout": 120000}},
+        credentials=GROQ, onError="continueErrorOutput"),
+    node("Check the AI's answer", "n8n-nodes-base.code", 2, [960, 200], {"jsCode": CHECK_JS}),
+    node("Note the AI failure", "n8n-nodes-base.code", 2, [960, 520], {"jsCode": FAIL_JS}),
+    node("Complete answer?", "n8n-nodes-base.if", 2.3, [1200, 200], {"conditions": {
+        "options": {"caseSensitive": True, "leftValue": "", "typeValidation": "loose", "version": 3},
+        "conditions": [{"id": nid(), "leftValue": "={{ $json.ok }}", "rightValue": "",
+                        "operator": {"type": "boolean", "operation": "true", "singleValue": True}}],
+        "combinator": "and"}, "options": {}}),
+    node("Make sheet rows", "n8n-nodes-base.code", 2, [1440, 100], {"jsCode": ROWS_JS}),
+    node("Add rows to Manager list", "n8n-nodes-base.httpRequest", 4.2, [1680, 100], {
+        "method": "POST", "url": APPEND_URL, "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "googleSheetsOAuth2Api", "sendBody": True, "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ values: $json.values }) }}", "options": {"timeout": 60000}},
+        credentials=SHEETS),
+    node("Show what was added", "n8n-nodes-base.form", 1, [1920, 100], {
+        "operation": "completion", "respondWith": "text", "completionTitle": "Added to the manager list",
+        "completionMessage": "={{ $('Make sheet rows').first().json.count }} rows from {{ $('Make sheet rows').first().json.meeting }} "
+                             "are on the manager list: {{ $('Make sheet rows').first().json.todos }} to-dos and "
+                             "{{ $('Make sheet rows').first().json.decisions }} decisions. "
+                             "{{ $('Make sheet rows').first().json.unclear }} have an unclear owner and "
+                             "{{ $('Make sheet rows').first().json.flagged }} are marked SENSITIVE. "
+                             "Open the sheet, read each row, and pick Team list, Manager only or Drop. Nothing has been sent to anyone.",
+        "options": {}}),
+    node("Write the failure email", "n8n-nodes-base.code", 2, [1440, 420], {"jsCode": MAIL_JS}),
+    node("Email the failure", "n8n-nodes-base.emailSend", 2.1, [1680, 420], {
+        "fromEmail": "jdmaurer Labs Alerts <jdmaurerlabsalerts@gmail.com>", "toEmail": "jdmaurerlabsalerts@gmail.com",
+        "subject": "={{ $json.subject }}", "emailFormat": "text", "text": "={{ $json.text }}",
+        "options": {"appendAttribution": False}}, credentials=SMTP, onError="continueRegularOutput"),
+    node("Show: nothing was added", "n8n-nodes-base.form", 1, [1920, 420], {
+        "operation": "completion", "respondWith": "text", "completionTitle": "Nothing was added",
+        "completionMessage": "=No rows were added to the manager list. {{ $('Write the failure email').first().json.problem }} "
+                             "Wait a minute and try again. The person who looks after this tool has been emailed.",
+        "options": {}}),
+]
+conns = {}
+link(conns, "Meeting form", "Settings")
+link(conns, "Settings", "Build the AI request")
+link(conns, "Build the AI request", "List decisions and to-dos (Groq)")
+link(conns, "List decisions and to-dos (Groq)", "Check the AI's answer", 0)
+link(conns, "List decisions and to-dos (Groq)", "Note the AI failure", 1)
+link(conns, "Check the AI's answer", "Complete answer?")
+link(conns, "Complete answer?", "Make sheet rows", 0)
+link(conns, "Complete answer?", "Write the failure email", 1)
+link(conns, "Note the AI failure", "Write the failure email")
+link(conns, "Make sheet rows", "Add rows to Manager list")
+link(conns, "Add rows to Manager list", "Show what was added")
+link(conns, "Write the failure email", "Email the failure")
+link(conns, "Email the failure", "Show: nothing was added")
+json.dump({"name": "Bluffside - Meeting actions", "nodes": nodes, "connections": conns, "settings": SETTINGS,
+           "pinData": {}}, open(os.path.join(HERE, "meeting-actions.json"), "w"), indent=2)
+
+# Keep each Code block as its own file too, so it can be read and syntax-checked without opening n8n.
+for fname, js in (("code-describe-sheet.js", SETUP_JS), ("code-build-request.js", BUILD_JS), ("code-check-answer.js", CHECK_JS),
+                  ("code-ai-failure.js", FAIL_JS), ("code-sheet-rows.js", ROWS_JS), ("code-failure-email.js", MAIL_JS)):
+    open(os.path.join(HERE, fname), "w", encoding="utf-8").write(js)
+print(len(setup_nodes), "setup nodes;", len(nodes), "workflow nodes; sheet id:", SHEET_ID)

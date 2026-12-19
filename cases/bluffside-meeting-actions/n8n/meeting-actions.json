@@ -1,0 +1,423 @@
+{
+  "name": "Bluffside - Meeting actions",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "Bluffside meeting to-do list (lab)",
+        "formDescription": "Synthetic lab data. Paste one meeting's transcript. Every decision and to-do goes on the manager list for you to review. Nothing is sent to anyone.",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Meeting date",
+              "fieldType": "date",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Transcript",
+              "fieldType": "textarea",
+              "requiredField": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.2,
+      "position": [
+        0,
+        300
+      ],
+      "id": "898360f1-ecd5-4574-ac2e-54a52c984e3f",
+      "name": "Meeting form",
+      "webhookId": "f3eb97f3-a125-410a-aa37-af3b7dfc0a31"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "5b99f5c9-6d87-4b62-ac9c-50933098ab38",
+              "name": "model",
+              "value": "openai/gpt-oss-120b",
+              "type": "string"
+            },
+            {
+              "id": "f70fdb1e-3acc-4709-a742-e4f6e8a07a2f",
+              "name": "sheet_id",
+              "value": "PASTE_SHEET_ID_AFTER_SETUP",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        240,
+        300
+      ],
+      "id": "4d2b40cd-5642-45e8-8d6d-dc89ed5474ee",
+      "name": "Settings"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Build the one request sent to the AI. The instructions are word for word from n8n/instructions-v1.txt.\n// The weekday is worked out here, by code, so the AI starts its date math from a day that is known to be right.\nconst INSTRUCTIONS = \"List the decisions, to-dos and open questions from this meeting's transcript, one row each. A manager will read each row once and choose whether it goes on the team's task list. Include every decision and to-do, each said only once. A decision that is just one person's job is only a To-do. Still open holds only what has no to-do. Give a to-do's reason inside the to-do, in a few words.\\n\\nRules\\n1. Use only names and dates that were said. Otherwise write Unclear or No date said, and explain each Unclear in that row's check. With no speaker names, name an owner only when a name is said out loud.\\n2. If a plan changed, give where it ended up and note the change.\\n3. Ideas nobody agreed to go under Still open. Reminders of existing rules are Reminder rows.\\n4. Leave out small talk, jokes, and personal, family or health details. If someone will be out, say only that. A real to-do said during small talk still counts.\\n5. Pay, a problem with one person's work, or anything said to keep quiet stays in, with SENSITIVE in that row's flag. Flag nothing else.\\n6. Write dates like Fri 3/5/27, worked out from the meeting date, then the words said.\\n7. Fill a row's check only with what the manager must fix or confirm. Don't repeat what the row already says.\\n\\nThe example is from a different company. Copy its layout and its short, plain style, never its content. Answer with JSON only.\\n\\nEXAMPLE\\n\\n{\\\"meeting\\\":\\\"Office staff meeting, Tue 3/2/27\\\",\\\"rows\\\":[\\n{\\\"type\\\":\\\"Decision\\\",\\\"what\\\":\\\"Saturday hours start Sat 4/3/27. (First said 3/20/27; changed later in the meeting.)\\\"},\\n{\\\"type\\\":\\\"Decision\\\",\\\"what\\\":\\\"Keep the current phone vendor through June.\\\"},\\n{\\\"type\\\":\\\"Decision\\\",\\\"what\\\":\\\"New front-desk hires start at $19 an hour.\\\",\\\"flag\\\":\\\"SENSITIVE\\\"},\\n{\\\"type\\\":\\\"To-do\\\",\\\"what\\\":\\\"Post the Saturday schedule.\\\",\\\"owner\\\":\\\"Pat\\\",\\\"due\\\":\\\"Fri 3/5/27 (said \\\\\\\"by Friday\\\\\\\")\\\"},\\n{\\\"type\\\":\\\"To-do\\\",\\\"what\\\":\\\"Call the sign shop about the door sign.\\\",\\\"owner\\\":\\\"Unclear\\\",\\\"due\\\":\\\"No date said\\\",\\\"check\\\":\\\"Lee and Sam both offered; nobody settled it.\\\"},\\n{\\\"type\\\":\\\"To-do\\\",\\\"what\\\":\\\"Send the customer survey.\\\",\\\"owner\\\":\\\"Sam\\\",\\\"due\\\":\\\"week of Mon 3/8/27 (said \\\\\\\"next week\\\\\\\")\\\",\\\"check\\\":\\\"No day was said. Pick one.\\\"},\\n{\\\"type\\\":\\\"To-do\\\",\\\"what\\\":\\\"Get the mileage log from Chris.\\\",\\\"owner\\\":\\\"Lee\\\",\\\"due\\\":\\\"Mon 3/8/27 (said \\\\\\\"Monday\\\\\\\")\\\",\\\"check\\\":\\\"Chris wasn't at the meeting and may not know.\\\"},\\n{\\\"type\\\":\\\"To-do\\\",\\\"what\\\":\\\"Cover the front desk while Lee is out.\\\",\\\"owner\\\":\\\"Sam\\\",\\\"due\\\":\\\"Thu 3/4/27 (said \\\\\\\"Thursday\\\\\\\")\\\"},\\n{\\\"type\\\":\\\"Still open\\\",\\\"what\\\":\\\"A second van: raised, no decision.\\\"},\\n{\\\"type\\\":\\\"Reminder\\\",\\\"what\\\":\\\"Lock the supply room at the end of the day.\\\"}\\n]}\\n\\nEND OF EXAMPLE\";\nconst form = $('Meeting form').first().json;\nconst s = $('Settings').first().json;\nconst d = DateTime.fromISO(String(form['Meeting date'] ?? '').slice(0, 10), { zone: 'America/Chicago' });\nif (!d.isValid) throw new Error('The meeting date is not a date: ' + form['Meeting date']);\nconst meetingDate = d.toFormat('ccc L/d/yy');   // like Mon 1/11/27\nconst transcript = String(form['Transcript'] ?? '').trim();\nif (transcript.length < 200) throw new Error('The transcript is too short to be a meeting.');\nreturn [{ json: { meeting_date: meetingDate, transcript_chars: transcript.length, request: {\n  model: s.model, temperature: 0, reasoning_effort: 'low',\n  response_format: { type: 'json_object' },\n  messages: [{ role: 'system', content: INSTRUCTIONS },\n             { role: 'user', content: 'Meeting date: ' + meetingDate + '\\nTranscript:\\n' + transcript }],\n} } }];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        480,
+        300
+      ],
+      "id": "324a1ff5-11a8-4497-8c47-9b3a0b7653a9",
+      "name": "Build the AI request"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.groq.com/openai/v1/chat/completions",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "groqApi",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.request) }}",
+        "options": {
+          "timeout": 120000
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        720,
+        300
+      ],
+      "id": "b9d4d249-88cc-489e-a1af-42de66f93cd0",
+      "name": "List decisions and to-dos (Groq)",
+      "credentials": {
+        "groqApi": {
+          "id": "LXrfCFEVvItUzLgJ",
+          "name": "Groq account"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Decide whether the AI's answer can be trusted as a COMPLETE list.\n// A cut-off or unreadable answer writes nothing: a short list that looks finished is worse than no list.\nconst r = $input.first().json;\nconst choice = r.choices?.[0] ?? {};\nconst usage = r.usage ?? {};\nconst TYPES = ['Decision', 'To-do', 'Still open', 'Reminder'];\nconst txt = (v) => (v === null || v === undefined ? '' : String(v)).trim();\nlet problem = '';\nlet data = null;\nif (choice.finish_reason !== 'stop') {\n  problem = \"The AI's answer was cut off before it finished.\";\n} else {\n  try { data = JSON.parse(txt(choice.message?.content)); }\n  catch (e) { problem = \"The AI's answer could not be read.\"; }\n}\nif (!problem && (!data || !Array.isArray(data.rows) || data.rows.length === 0)) problem = \"The AI's answer had no rows.\";\nlet rows = [];\nif (!problem) {\n  rows = data.rows.filter((x) => x && txt(x.what)).map((x) => {\n    const type = txt(x.type);\n    const notes = [txt(x.check)];\n    if (!TYPES.includes(type)) notes.push('The AI gave this row a type the sheet does not use.');\n    return { type, what: txt(x.what), owner: txt(x.owner), due: txt(x.due),\n             check: notes.filter(Boolean).join(' '), flag: /sensitive/i.test(txt(x.flag)) ? 'SENSITIVE' : '' };\n  });\n  if (rows.length === 0) problem = \"The AI's answer had no rows.\";\n}\nreturn [{ json: { ok: !problem, problem, meeting: txt(data?.meeting) || 'Meeting, ' + $('Build the AI request').first().json.meeting_date,\n  rows, model: r.model ?? '', prompt_tokens: usage.prompt_tokens ?? null, completion_tokens: usage.completion_tokens ?? null,\n  total_tokens: usage.total_tokens ?? null } }];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        960,
+        200
+      ],
+      "id": "00ffd9ff-4104-4c50-b74e-e16fdbddedd2",
+      "name": "Check the AI's answer"
+    },
+    {
+      "parameters": {
+        "jsCode": "// The AI service refused the request or did not answer (too long for the plan, too many requests, or down).\nconst e = $json.error ?? {};\nconst msg = (e.message ?? e.description ?? JSON.stringify(e)).toString().slice(0, 300);\nreturn [{ json: { ok: false, problem: 'The AI service did not accept the request. ' + msg, meeting: 'Meeting, ' + $('Build the AI request').first().json.meeting_date } }];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        960,
+        520
+      ],
+      "id": "fa8034d4-8c2c-4828-a956-730567ac3bb1",
+      "name": "Note the AI failure"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "86d7ee01-35a9-4c3a-b45f-7d91b514fad7",
+              "leftValue": "={{ $json.ok }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        1200,
+        200
+      ],
+      "id": "5801b2d5-299c-4e6d-a934-0e4710d32eeb",
+      "name": "Complete answer?"
+    },
+    {
+      "parameters": {
+        "jsCode": "// One sheet row per item, in the AI's order. Columns: Added, Meeting, Type, What, Owner, Due, Check, Flag.\n// \"Your choice\" and \"Done\" are left empty: only a person fills those in.\nconst a = $json;\nconst added = DateTime.now().setZone('America/Chicago').toFormat('M/d/yy h:mm a');\nconst values = a.rows.map((x) => [added, a.meeting, x.type, x.what, x.owner, x.due, x.check, x.flag]);\nconst n = (f) => a.rows.filter(f).length;\nreturn [{ json: { values, meeting: a.meeting, count: values.length,\n  todos: n((x) => x.type === 'To-do'), decisions: n((x) => x.type === 'Decision'),\n  flagged: n((x) => x.flag === 'SENSITIVE'), unclear: n((x) => /unclear/i.test(x.owner)),\n  prompt_tokens: a.prompt_tokens, completion_tokens: a.completion_tokens, total_tokens: a.total_tokens, model: a.model } }];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1440,
+        100
+      ],
+      "id": "f1da0ed3-6069-4af9-9ea9-7108b9aab02e",
+      "name": "Make sheet rows"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://sheets.googleapis.com/v4/spreadsheets/{{ $('Settings').first().json.sheet_id }}/values/{{ encodeURIComponent(\"'Manager list'!A:H\") }}:append?valueInputOption=RAW&insertDataOption=OVERWRITE",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "googleSheetsOAuth2Api",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ values: $json.values }) }}",
+        "options": {
+          "timeout": 60000
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1680,
+        100
+      ],
+      "id": "d5941103-e94b-40e6-9db4-53068d4eeff2",
+      "name": "Add rows to Manager list",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "xgeCKx31xPzqVjxh",
+          "name": "Google Sheets - Kettle Creek Lab"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "completion",
+        "respondWith": "text",
+        "completionTitle": "Added to the manager list",
+        "completionMessage": "={{ $('Make sheet rows').first().json.count }} rows from {{ $('Make sheet rows').first().json.meeting }} are on the manager list: {{ $('Make sheet rows').first().json.todos }} to-dos and {{ $('Make sheet rows').first().json.decisions }} decisions. {{ $('Make sheet rows').first().json.unclear }} have an unclear owner and {{ $('Make sheet rows').first().json.flagged }} are marked SENSITIVE. Open the sheet, read each row, and pick Team list, Manager only or Drop. Nothing has been sent to anyone.",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.form",
+      "typeVersion": 1,
+      "position": [
+        1920,
+        100
+      ],
+      "id": "f6088ff8-0366-4ccc-aef4-657f6b5eb684",
+      "name": "Show what was added"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Tell the person who looks after this tool that a meeting was not added, so the manager does not have to.\nconst when = DateTime.now().setZone('America/Chicago').toFormat('ccc LLL d, h:mm a');\nconst text = [\n  `A meeting was NOT added to the Bluffside manager list (${when} Central).`,\n  '',\n  `Meeting: ${$json.meeting ?? 'unknown'}`,\n  `Reason: ${$json.problem ?? 'unknown'}`,\n  `Run: ${$execution.id}`,\n  '',\n  'What it means: no rows were written, and the manager was told to try again.',\n  'First checks: was the transcript very long (the AI plan has a size limit per minute)? Then open the run in n8n, Executions.',\n].join('\\n');\nreturn [{ json: { ...$json, subject: 'Bluffside meeting list: a meeting was not added', text } }];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1440,
+        420
+      ],
+      "id": "6c939066-4315-4f40-a9d9-ee30a0ce4bea",
+      "name": "Write the failure email"
+    },
+    {
+      "parameters": {
+        "fromEmail": "jdmaurer Labs Alerts <jdmaurerlabsalerts@gmail.com>",
+        "toEmail": "jdmaurerlabsalerts@gmail.com",
+        "subject": "={{ $json.subject }}",
+        "emailFormat": "text",
+        "text": "={{ $json.text }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        1680,
+        420
+      ],
+      "id": "e489dca5-b4f9-4527-acd1-20d8ad08110e",
+      "name": "Email the failure",
+      "credentials": {
+        "smtp": {
+          "id": "oIqbR0ED5HuGWnL9",
+          "name": "Gmail SMTP - alerts"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "operation": "completion",
+        "respondWith": "text",
+        "completionTitle": "Nothing was added",
+        "completionMessage": "=No rows were added to the manager list. {{ $('Write the failure email').first().json.problem }} Wait a minute and try again. The person who looks after this tool has been emailed.",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.form",
+      "typeVersion": 1,
+      "position": [
+        1920,
+        420
+      ],
+      "id": "338c9d25-851d-456b-a291-1401ba844109",
+      "name": "Show: nothing was added"
+    }
+  ],
+  "connections": {
+    "Meeting form": {
+      "main": [
+        [
+          {
+            "node": "Settings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Settings": {
+      "main": [
+        [
+          {
+            "node": "Build the AI request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build the AI request": {
+      "main": [
+        [
+          {
+            "node": "List decisions and to-dos (Groq)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "List decisions and to-dos (Groq)": {
+      "main": [
+        [
+          {
+            "node": "Check the AI's answer",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Note the AI failure",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check the AI's answer": {
+      "main": [
+        [
+          {
+            "node": "Complete answer?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Complete answer?": {
+      "main": [
+        [
+          {
+            "node": "Make sheet rows",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Write the failure email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Note the AI failure": {
+      "main": [
+        [
+          {
+            "node": "Write the failure email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Make sheet rows": {
+      "main": [
+        [
+          {
+            "node": "Add rows to Manager list",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Add rows to Manager list": {
+      "main": [
+        [
+          {
+            "node": "Show what was added",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Write the failure email": {
+      "main": [
+        [
+          {
+            "node": "Email the failure",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Email the failure": {
+      "main": [
+        [
+          {
+            "node": "Show: nothing was added",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "America/Chicago"
+  },
+  "pinData": {}
+}

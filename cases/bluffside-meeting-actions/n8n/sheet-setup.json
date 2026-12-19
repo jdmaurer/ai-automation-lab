@@ -1,0 +1,165 @@
+{
+  "name": "Bluffside - Meeting sheet setup (one-off)",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "ed32a1e3-e430-4ceb-a428-72e3de0ee726",
+      "name": "Run once to create the sheet"
+    },
+    {
+      "parameters": {
+        "jsCode": "// One-off: the body that creates the meeting sheet. Two tabs.\n// Manager list: every row the AI found, plus two columns only a person fills in (Your choice, Done).\n// Everybody list: one formula that shows only rows the manager marked \"Team list\", without the manager's notes.\nconst head = [\"Added\", \"Meeting\", \"Type\", \"What\", \"Owner\", \"Due\", \"Check before you choose\", \"Flag\", \"Your choice\", \"Done\"];\nconst bold = (t) => ({ userEnteredValue: { stringValue: t }, userEnteredFormat: { textFormat: { bold: true } } });\nconst widths = (w) => w.map((p) => ({ pixelSize: p }));\nconst create = {\n  properties: { title: 'Bluffside meeting actions (lab)', locale: 'en_US', timeZone: 'America/Chicago' },\n  sheets: [\n    { properties: { sheetId: 1001, title: 'Manager list', gridProperties: { rowCount: 1000, columnCount: 10, frozenRowCount: 1 } },\n      data: [{ startRow: 0, startColumn: 0, rowData: [{ values: head.map(bold) }], columnMetadata: widths([125, 230, 90, 430, 120, 230, 300, 95, 125, 60]) }] },\n    { properties: { sheetId: 1002, title: 'Everybody list', gridProperties: { rowCount: 1000, columnCount: 5, frozenRowCount: 1 } },\n      data: [{ startRow: 0, startColumn: 0, rowData: [{ values: [{ userEnteredValue: { formulaValue: \"=QUERY('Manager list'!A:I, \\\"select B, C, D, E, F where I = 'Team list'\\\", 1)\" } }] }], columnMetadata: widths([230, 90, 430, 120, 230]) }] },\n  ],\n};\nconst wrap = (sheetId) => ({ repeatCell: { range: { sheetId }, cell: { userEnteredFormat: { wrapStrategy: 'WRAP', verticalAlignment: 'TOP' } },\n  fields: 'userEnteredFormat.wrapStrategy,userEnteredFormat.verticalAlignment' } });\nconst col = (i) => ({ sheetId: 1001, startRowIndex: 1, endRowIndex: 1000, startColumnIndex: i, endColumnIndex: i + 1 });\nconst format = { requests: [\n  wrap(1001), wrap(1002),\n  // Your choice: a dropdown, so nobody has to type the words.\n  { setDataValidation: { range: col(8), rule: { condition: { type: 'ONE_OF_LIST',\n      values: [{ userEnteredValue: 'Team list' }, { userEnteredValue: 'Manager only' }, { userEnteredValue: 'Drop' }] },\n      strict: true, showCustomUi: true } } },\n  // Done: a checkbox.\n  { setDataValidation: { range: col(9), rule: { condition: { type: 'BOOLEAN' }, strict: true } } },\n] };\nreturn [{ json: { create, format } }];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        240,
+        0
+      ],
+      "id": "24b46776-6836-4384-94d8-6a7f4ec6d123",
+      "name": "Describe the sheet"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://sheets.googleapis.com/v4/spreadsheets",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "googleSheetsOAuth2Api",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.create) }}",
+        "options": {
+          "timeout": 60000
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        480,
+        0
+      ],
+      "id": "6db243a1-0958-42ea-80d4-c9d2c9fb844e",
+      "name": "Create the sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "xgeCKx31xPzqVjxh",
+          "name": "Google Sheets - Kettle Creek Lab"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://sheets.googleapis.com/v4/spreadsheets/{{ $json.spreadsheetId }}:batchUpdate",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "googleSheetsOAuth2Api",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($('Describe the sheet').first().json.format) }}",
+        "options": {
+          "timeout": 60000
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        720,
+        0
+      ],
+      "id": "957cf6e6-541c-4d7a-b021-2c731e5a615c",
+      "name": "Add dropdown, checkbox and wrapping",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "xgeCKx31xPzqVjxh",
+          "name": "Google Sheets - Kettle Creek Lab"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "dd6c24ab-52da-430f-a5cb-d59a79e72768",
+              "name": "sheet_id",
+              "value": "={{ $('Create the sheet').first().json.spreadsheetId }}",
+              "type": "string"
+            },
+            {
+              "id": "afbdb544-3274-4e81-8fb3-5937ef5ab53c",
+              "name": "sheet_link",
+              "value": "={{ $('Create the sheet').first().json.spreadsheetUrl }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        960,
+        0
+      ],
+      "id": "cfe1556d-7a52-45da-8cd9-e369c7066b19",
+      "name": "Show the sheet id and link"
+    }
+  ],
+  "connections": {
+    "Run once to create the sheet": {
+      "main": [
+        [
+          {
+            "node": "Describe the sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Describe the sheet": {
+      "main": [
+        [
+          {
+            "node": "Create the sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create the sheet": {
+      "main": [
+        [
+          {
+            "node": "Add dropdown, checkbox and wrapping",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Add dropdown, checkbox and wrapping": {
+      "main": [
+        [
+          {
+            "node": "Show the sheet id and link",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "America/Chicago"
+  },
+  "pinData": {}
+}
