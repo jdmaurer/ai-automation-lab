@@ -47,3 +47,10 @@ After the v1.3 run, 7 of 12 key points only gave the reason for a to-do (Fifth S
 | Added: "Key points and Still open hold only what has no to-do; give a to-do's reason inside it, in a few words." | Topic repeats between Key points, To-dos and Still open |
 | Rule 1: "explain each under Check before sending" became "explain each Unclear" (v1.1's wording) | v1.2 widened it, which filled Check before sending with "No date said" restatements |
 | Added rule 8: "Under Check before sending, list only what the sender must fix or confirm. Don't repeat what the notes already say." | Same |
+
+## v1.5 (12/19/26)
+The v1.4 run put "None" under Decisions: every decision moved into a to-do, so a team-wide decision (no-heat calls first) read as one person's job. One line changed, same cheap-test rule.
+
+| Change | Why |
+|---|---|
+| "A decision someone has to act on goes only under To-dos" became "A decision that is just one person's job goes only under To-dos" | Every decision has someone acting on it, so the v1.3 wording emptied Decisions |
