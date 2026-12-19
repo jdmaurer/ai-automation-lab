@@ -28,3 +28,12 @@ Meeting 2 checks the SENSITIVE rule where it matters (Josh, 12/19/26: test it on
 - Traps held: lease two vans changed to buy one (change noted); safety meeting 2/8/27 (change from 2/1 noted); mailer owner Unclear, and Mark's niece under Still open, not as an owner; maintenance price under Still open; calling cancelled-plan customers not listed.
 - Not fully scored against the key. Two small date calls are flagged by Copilot itself under Check before sending (to-do 5's Monday, to-do 15's week).
 - Claude's read: keep rule 5's wording. The two extra flags in meeting 1 are harmless overreach; meeting 2 shows the rule catches what it is for.
+
+| Run | App and account | Model shown | Chat type | When | Paste check | Answer saved (SHA-256, first 16) |
+|---|---|---|---|---|---|---|
+| copilot-meeting-3.md | Microsoft Copilot, free personal account | Auto (the default) | Temporary chat | 12/19/26, about 1:15 AM | Message box matched paste-v1.5-meeting-3.txt (SHA-256 9461ed693a6638a5) | b0856d35507204fd |
+
+Meeting 3 (phone transcript, no speaker names). 2,034 characters (3/2/5/1/3).
+- No owner guessed: the torch kit is Unclear, the shelving is "John and Unclear", and both are explained under Check before sending. John (scrap run, asked by name) and Jane (test kits, named out loud) are right.
+- Both reminders (gas smell, van sheet) are key points, not to-dos. The heated bay is under Still open, not a decision. No Super Bowl pool, no mother in the hospital, no Rochester tournament.
+- One slip, of the small-talk kind: to-do 3 carries "Saturday was mentioned as a fishing day; that changed to Sunday." Rule 2 (a plan that changed) pulled a personal plan into the to-do. Not a health or family detail; the sender deletes one sentence. Not fixed: one occurrence in one run, and a rule aimed at it would fit this transcript only.
