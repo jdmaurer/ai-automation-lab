@@ -4,7 +4,7 @@
     {
       "parameters": {},
       "id": "712d2015-bd6f-4a1d-bbbf-4686fde85476",
-      "name": "Handbook workflow crashed",
+      "name": "A Bluffside workflow crashed",
       "type": "n8n-nodes-base.errorTrigger",
       "typeVersion": 1,
       "position": [
@@ -14,7 +14,7 @@
     },
     {
       "parameters": {
-        "jsCode": "// The handbook assistant crashed. Say which run, where it stopped and the error,\n// so the failure can be looked up in Executions without rerunning anything.\nconst e = $json.execution ?? {};\nconst w = $json.workflow ?? {};\nconst when = DateTime.now().setZone('America/Chicago').toFormat('ccc LLL d, h:mm a');\nconst text = [\n  `The Bluffside handbook assistant stopped with an error (${when} Central).`,\n  '',\n  `Workflow: ${w.name ?? 'unknown'}`,\n  `Run: ${e.id ?? 'unknown'}`,\n  `Stopped at: ${e.lastNodeExecuted ?? 'unknown'}`,\n  `Error: ${(e.error?.message ?? 'no message').toString().slice(0, 300)}`,\n  e.url ? `Open the run: ${e.url}` : '',\n  '',\n  'What it means: the person who asked got no answer, and the question may not be in the ask log.',\n  'First checks: is n8n running, and is Ollama running (it powers the search)? Then open the run.',\n].filter((l) => l !== null).join('\\n');\nreturn [{ json: { subject: `Bluffside handbook assistant crashed: ${w.name ?? 'workflow'}`, text } }];\n"
+        "jsCode": "// A Bluffside workflow crashed. Say which run, where it stopped and the error,\n// so the failure can be looked up in Executions without rerunning anything.\n// The first line and the \"what it means\" lines depend on which workflow it was (12/20/26: meeting actions added).\nconst e = $json.execution ?? {};\nconst w = $json.workflow ?? {};\nconst when = DateTime.now().setZone('America/Chicago').toFormat('ccc LLL d, h:mm a');\nconst meeting = /Meeting actions/i.test(w.name ?? '');\nconst who = meeting ? 'The Bluffside meeting actions workflow' : 'The Bluffside handbook assistant';\nconst means = meeting\n  ? ['What it means: a meeting may be only partly added to the manager list, or not added at all, and the manager may not know.',\n     'First checks: is n8n running, and is the Google Sheets sign-in still good (in the lab it ends every 7 days)? Then open the run. Before that meeting is submitted again, look at the bottom of the manager list: its rows may already be there.']\n  : ['What it means: the person who asked got no answer, and the question may not be in the ask log.',\n     'First checks: is n8n running, and is Ollama running (it powers the search)? Then open the run.'];\nconst text = [\n  `${who} stopped with an error (${when} Central).`,\n  '',\n  `Workflow: ${w.name ?? 'unknown'}`,\n  `Run: ${e.id ?? 'unknown'}`,\n  `Stopped at: ${e.lastNodeExecuted ?? 'unknown'}`,\n  `Error: ${(e.error?.message ?? 'no message').toString().slice(0, 300)}`,\n  e.url ? `Open the run: ${e.url}` : '',\n  '',\n  ...means,\n].filter((l) => l !== null).join('\\n');\nconst subject = meeting ? `Bluffside meeting actions crashed: ${w.name}` : `Bluffside handbook assistant crashed: ${w.name ?? 'workflow'}`;\nreturn [{ json: { subject, text } }];\n"
       },
       "id": "4869982f-0d04-44c4-a88c-227189c55bca",
       "name": "Write crash alert",
@@ -53,7 +53,7 @@
     }
   ],
   "connections": {
-    "Handbook workflow crashed": {
+    "A Bluffside workflow crashed": {
       "main": [
         [
           {
