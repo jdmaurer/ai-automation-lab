@@ -6,11 +6,21 @@ const s = $('Settings').first().json;
 const d = DateTime.fromISO(String(form['Meeting date'] ?? '').slice(0, 10), { zone: 'America/Chicago' });
 if (!d.isValid) throw new Error('The meeting date is not a date: ' + form['Meeting date']);
 const meetingDate = d.toFormat('ccc L/d/yy');   // like Mon 1/11/27
+// A calendar the AI can look dates up in, so it never has to do date arithmetic (run 1 had 12 wrong dates).
+// Eight weeks, starting with the Monday of the meeting's week, one week per line.
+const monday = d.startOf('week');
+const weeks = [];
+for (let w = 0; w < 8; w++) {
+  const days = [];
+  for (let k = 0; k < 7; k++) days.push(monday.plus({ days: w * 7 + k }).toFormat('ccc L/d/yy'));
+  weeks.push(days.join(', '));
+}
+const calendar = "Calendar (look dates up here; don't work them out):\n" + weeks.join('\n');
 const transcript = String(form['Transcript'] ?? '').trim();
 if (transcript.length < 200) throw new Error('The transcript is too short to be a meeting.');
 return [{ json: { meeting_date: meetingDate, transcript_chars: transcript.length, request: {
   model: s.model, temperature: 0, reasoning_effort: s.thinking,   // low, medium or high: how much the AI works it out first
   response_format: { type: 'json_object' },
   messages: [{ role: 'system', content: INSTRUCTIONS },
-             { role: 'user', content: 'Meeting date: ' + meetingDate + '\nTranscript:\n' + transcript }],
+             { role: 'user', content: 'Meeting date: ' + meetingDate + '\n' + calendar + '\nTranscript:\n' + transcript }],
 } } }];
