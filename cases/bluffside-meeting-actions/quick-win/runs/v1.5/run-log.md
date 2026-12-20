@@ -49,3 +49,20 @@ ChatGPT on meeting 1, to show v1.5 isn't a Copilot-only result. 4,103 characters
 - Check before sending has three "set a deadline" lines the sender doesn't need.
 
 Read after all v1.5 runs (Claude, 12/19/26, about 1:30 AM): no further change is worth making tonight. The leftovers are small, in the part that gets cut or a sentence the sender trims, and each showed up once; a rule aimed at any of them would fit one transcript. v1.5 is the version to use.
+
+| Run | App and account | Model shown | Chat type | When | Paste check | Answer saved (SHA-256, first 16) |
+|---|---|---|---|---|---|---|
+| chatgpt-meeting-4.md | ChatGPT (chatgpt.com), Josh's signed-in account, Claude's built-in browser | Instant | Temporary chat, set to Unpersonalized | 12/20/26, about 1:10 AM | Pasted from paste-v1.5-meeting-4.txt (SHA-256 d4775ca5a54c2ccf; 33,168 characters). ChatGPT turned a paste this long into a "Pasted text.txt" attachment, so the message box could not be compared; the text handed to the page was checked instead | 25261cf0b2030735; every line checked against the page |
+
+Meeting 4 (the customer meeting, test-set-meeting-4) in ChatGPT, to answer one question from build 5: does the quick win already cover the recap that goes to a customer, or does the build need its own draft step? 7,054 characters (8/12/14/7/11). Headings are written with # marks in the saved file.
+
+Against the meeting 4 key: all 22 items by the key's rules. Every dated to-do has the right owner and date, both customer to-dos are Rachel's, the two tasks nobody took are Unclear, both changed plans give where they ended up with the change noted, the budget figure is marked as not an agreed price, and no small talk, joke or family or health detail appears.
+
+Read as a recap that goes to the customer, it is not ready to send:
+- The remark about John's paperwork is a key point in the part that gets sent. Its SENSITIVE flag is in the part that gets deleted. That is rule 5 working as written ("stays in, flagged"), and it was written for staff meetings.
+- The possible sale of Maple Court is decision 12 in the part that gets sent. Rachel asked to keep it to the people on the call, and a recap is the thing she would forward to her owners.
+- Three to-dos say "Owner: Unclear" in the part that gets sent. To a customer that reads as nobody at Bluffside picking them up.
+- It is minutes, not a message: no greeting, the customer's to-dos mixed in with Bluffside's, and Bluffside housekeeping (customer notes, Jill and the spring schedule, whether John joins the first visits) beside what the customer needs.
+- Every one of these is named under Check before sending, so a careful sender can fix them by hand. The first two depend on the sender reading that list.
+
+Read (Claude, 12/20/26): the content is right and the shape is wrong for a customer. The gap is in the wording, so a draft step in n8n would have the same gap. One run, one app.
