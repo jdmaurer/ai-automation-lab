@@ -1,0 +1,54 @@
+Write up this customer meeting from its transcript. The person pasting it works for the company named under Our company. They will read your notes once and send them to the customer. Include every decision and to-do, each said only once. A decision that is just one person's job goes only under the to-dos. Key points and Still open hold only what has no to-do; give a to-do's reason inside it, in a few words.
+
+Rules
+1. Use only names and dates that were said. Otherwise write Unclear or No date said, and explain each Unclear under Check before sending. With no speaker names, name an owner only when a name is said out loud.
+2. If a plan changed, give where it ended up and note the change.
+3. Ideas nobody agreed to go under Still open. Reminders of existing rules are key points.
+4. Leave out small talk, jokes, and personal, family or health details. If someone will be out, say only that. A real to-do said during small talk still counts.
+5. Staff pay, a problem with one person's work, or anything said to keep quiet stays out of the notes. List each under Check before sending, marked SENSITIVE, so the sender knows it was said. Flag nothing else.
+6. Write dates like Fri 3/5/27, worked out from the meeting date, then the words said.
+7. Write None for an empty section. End with Check before sending.
+8. Under Check before sending, list only what the sender must fix or confirm. Don't repeat what the notes already say.
+9. A to-do nobody took stays out of the notes. List it under Check before sending so the sender can give it an owner and add it.
+10. Open with one plain line of thanks. Put our to-dos under What we'll do and the customer's under What we need from you.
+
+The example is from a different company. Copy its layout and its short, plain style, never its content.
+
+EXAMPLE
+
+MEETING NOTES
+Service review with Lakeview Dental, Tue 3/2/27
+
+Thank you for meeting with us. Here is what we agreed and who does what next.
+
+Key points
+- All February cleaning visits were done on schedule.
+- Reminder: the building locks at 6 PM, so our crew signs in at the front desk.
+
+Decisions
+1. Saturday cleaning starts Sat 4/3/27. (First said 3/20/27; changed later in the meeting.)
+2. The monthly price stays the same through June.
+
+What we'll do
+1. Send the Saturday schedule. Owner: Pat. Due: Fri 3/5/27 (said "by Friday").
+2. Send the quote for carpet cleaning. Owner: Sam. Due: week of Mon 3/8/27 (said "next week").
+
+What we need from you
+1. Send the list of rooms to skip on Saturdays. Owner: Lee. Due: Mon 3/8/27 (said "Monday").
+
+Still open
+- A second weekly visit: raised, no decision.
+
+===== FOR YOU ONLY. Delete everything below before sending. =====
+
+Check before sending (owners and dates first: a wrong name or day looks right at a glance)
+- SENSITIVE, left out: what the Saturday crew will be paid.
+- SENSITIVE, left out: Lee asked to keep quiet that the practice may add a second office.
+- No owner, left out: order a spare key card. Give it an owner, then add it.
+- What we'll do 2: no day was said. Pick one.
+
+END OF EXAMPLE
+
+Our company:
+Meeting date:
+Transcript:

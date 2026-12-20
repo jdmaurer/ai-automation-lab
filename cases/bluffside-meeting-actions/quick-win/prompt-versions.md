@@ -58,3 +58,18 @@ The v1.4 run put "None" under Decisions: every decision moved into a to-do, so a
 | "A decision someone has to act on goes only under To-dos" became "A decision that is just one person's job goes only under To-dos" | Every decision has someone acting on it, so the v1.3 wording emptied Decisions |
 
 Status after the v1.5 runs (12/19/26): kept as the version to use. Copilot meeting 1 twice, meeting 2 (all four sensitive items flagged, no health details), meeting 3 (no owner guessed), ChatGPT meeting 1 (same traps held). Two over-eager SENSITIVE flags in meeting 1 come from rule 5's wording and were left alone; see runs/v1.5/run-log.md for why.
+
+## Customer version v1 (12/20/26)
+For notes that go to a customer, not to the team. File: meeting-notes-prompt-customer-v1.txt. v1.5 stays the version for staff meetings.
+
+Why: on meeting 4 (a customer meeting), v1.5 got every item right but put John's paperwork remark and the possible sale of Maple Court in the part that gets sent, with their SENSITIVE flags in the part that gets deleted. Three "Owner: Unclear" lines also read, to a customer, as nobody picking the work up. See runs/v1.5/run-log.md, meeting 4.
+
+| Change from v1.5 | Why |
+|---|---|
+| Opening: the notes go to the customer; a new "Our company:" line names the sender's side | The AI has to know which side is "we" |
+| Rule 5: private items stay out of the notes and are listed for the sender, marked SENSITIVE ("Staff pay" in place of "Pay") | v1.5 kept them in, flagged; "Staff" so billing and prices aren't read as pay |
+| New rule 9: a to-do nobody took stays out and is listed for the sender | "Owner: Unclear" reads badly to a customer |
+| New rule 10: a line of thanks; our to-dos and the customer's in separate lists | It is a message to a customer, not minutes |
+| New example (a cleaning company and a dental office) | The v1.5 example is a staff meeting |
+
+Rules 1 to 4 and 6 to 8 are word for word from v1.5. Checked 12/20/26 on meeting 4: ChatGPT twice and Copilot once, 22 of 22 each; see runs/customer-v1/run-log.md for slips and limits. Josh approved the wording after the three runs.

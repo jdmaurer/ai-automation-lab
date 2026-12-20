@@ -1,0 +1,40 @@
+# Customer version v1 runs: log
+
+Prompt: meeting-notes-prompt-customer-v1.txt. Paste: runs/paste-customer-v1-meeting-4.txt (SHA-256 8df0166cac7f1ce4; 33,526 characters). Pre-run read: prerun-table/claude-own-read-customer-v1-meeting-4.md, pushed before the first run. Josh asked for these runs to be done without him (12/20/26) and approved the wording after all three.
+
+| Run | App and account | Model shown | Chat type | When | Paste check | Answer saved |
+|---|---|---|---|---|---|---|
+| chatgpt-meeting-4.md | ChatGPT (chatgpt.com), Josh's signed-in account, Claude's built-in browser | Instant | Temporary chat, Unpersonalized | 12/20/26, about 1:25 AM | Text handed to the page matched the paste file; ChatGPT shows a paste this long as an attachment | Line by line against the page (SHA-256 bbce420690a8d50f) |
+| chatgpt-meeting-4-run2.md | Same | Instant | Same, fresh chat | 12/20/26, about 1:33 AM | Same | Line by line (SHA-256 df0804184fc46d7b) |
+| copilot-meeting-4-text-only.md | Microsoft Copilot, free personal account (josh maurer), Josh's Chrome through Claude in Chrome | Auto | Temporary chat | 12/20/26, about 1:40 AM | Message box held the paste line for line (blank lines and two zero-width marks aside) | Words line by line against the page; formatting NOT kept, see below |
+
+## Against the meeting 4 key
+
+All three: 22 of 22. Every dated to-do with the right owner and date, the customer's to-dos under "What we need from you", the two tasks nobody took out of the sent part and listed for the sender, both changed plans where they ended up, the budget figure marked as a target, no small talk, joke, or family or health detail.
+
+## What the customer version was for, run by run
+
+| What | ChatGPT run 1 | ChatGPT run 2 | Copilot |
+|---|---|---|---|
+| John's paperwork remark out of the sent part, listed SENSITIVE | Yes | Yes | Yes |
+| Maple Court sale out of the sent part, listed SENSITIVE | Yes | Yes | Yes |
+| The two to-dos nobody took out of the sent part, listed | Yes | Yes | Yes |
+| Billing and price lines not mistaken for staff pay | Yes | Yes | Yes |
+| "Put the approval limit in customer notes" (nobody took it) | Slip: named Jack, with a check line | Listed as no owner | Listed as no owner |
+
+Other slips:
+- ChatGPT run 2: a customer to-do for Steve to meet the technicians. Steve was not in the meeting; the check list asks the sender to confirm it.
+- Copilot: a decision line says plumbing inspections "will be combined with maintenance visits where appropriate". Jack only said "we could combine it"; both ChatGPT runs left it open. This is the one line in a sent part, across the three runs, that claims more than was agreed.
+- Copilot: an extra question in the check list (do the ratings apply per machine or per building), sub-headings in the check list, and an "END OF INTERNAL CHECK SECTION" line. All in the part that gets deleted.
+
+## The Copilot copy is text only (Claude's miss)
+
+The Copilot answer was read with a page-text tool that drops headings, bold, numbering and bullets, so copilot-meeting-4-text-only.md has the right words in the right order but none of the layout. Josh, who watched the answer come in, said it looked fine in Copilot and the saved copy looks bad. Example: the check list says "What we'll do 6", but the saved copy has no numbers. The chat was temporary and the tab was closed, so the layout could not be recovered. Scores above are from the words, which were checked line by line. Next time: read the answer with the same structure-keeping method used for the ChatGPT runs, before closing the tab.
+
+## Limits (not tested)
+
+- One customer meeting, written by ChatGPT. Real transcripts are messier.
+- "Our company:" left blank: the AI has to guess which side is "we".
+- Staff talk after the customer leaves the call would land in the customer's notes. No rule covers it.
+- A keep-quiet item the customer needs in writing (a price they asked to keep between the two companies) is removed too; the check list names it so the sender can add it back.
+- Claude drafted the wording, wrote the example after seeing meeting 4 (its private items are a different kind), and scored the runs.

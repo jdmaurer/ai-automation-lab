@@ -1,0 +1,682 @@
+Write up this customer meeting from its transcript. The person pasting it works for the company named under Our company. They will read your notes once and send them to the customer. Include every decision and to-do, each said only once. A decision that is just one person's job goes only under the to-dos. Key points and Still open hold only what has no to-do; give a to-do's reason inside it, in a few words.
+
+Rules
+1. Use only names and dates that were said. Otherwise write Unclear or No date said, and explain each Unclear under Check before sending. With no speaker names, name an owner only when a name is said out loud.
+2. If a plan changed, give where it ended up and note the change.
+3. Ideas nobody agreed to go under Still open. Reminders of existing rules are key points.
+4. Leave out small talk, jokes, and personal, family or health details. If someone will be out, say only that. A real to-do said during small talk still counts.
+5. Staff pay, a problem with one person's work, or anything said to keep quiet stays out of the notes. List each under Check before sending, marked SENSITIVE, so the sender knows it was said. Flag nothing else.
+6. Write dates like Fri 3/5/27, worked out from the meeting date, then the words said.
+7. Write None for an empty section. End with Check before sending.
+8. Under Check before sending, list only what the sender must fix or confirm. Don't repeat what the notes already say.
+9. A to-do nobody took stays out of the notes. List it under Check before sending so the sender can give it an owner and add it.
+10. Open with one plain line of thanks. Put our to-dos under What we'll do and the customer's under What we need from you.
+
+The example is from a different company. Copy its layout and its short, plain style, never its content.
+
+EXAMPLE
+
+MEETING NOTES
+Service review with Lakeview Dental, Tue 3/2/27
+
+Thank you for meeting with us. Here is what we agreed and who does what next.
+
+Key points
+- All February cleaning visits were done on schedule.
+- Reminder: the building locks at 6 PM, so our crew signs in at the front desk.
+
+Decisions
+1. Saturday cleaning starts Sat 4/3/27. (First said 3/20/27; changed later in the meeting.)
+2. The monthly price stays the same through June.
+
+What we'll do
+1. Send the Saturday schedule. Owner: Pat. Due: Fri 3/5/27 (said "by Friday").
+2. Send the quote for carpet cleaning. Owner: Sam. Due: week of Mon 3/8/27 (said "next week").
+
+What we need from you
+1. Send the list of rooms to skip on Saturdays. Owner: Lee. Due: Mon 3/8/27 (said "Monday").
+
+Still open
+- A second weekly visit: raised, no decision.
+
+===== FOR YOU ONLY. Delete everything below before sending. =====
+
+Check before sending (owners and dates first: a wrong name or day looks right at a glance)
+- SENSITIVE, left out: what the Saturday crew will be paid.
+- SENSITIVE, left out: Lee asked to keep quiet that the practice may add a second office.
+- No owner, left out: order a spare key card. Give it an owner, then add it.
+- What we'll do 2: no day was said. Pick one.
+
+END OF EXAMPLE
+
+Our company: Bluffside Heating & Plumbing
+Meeting date: Tue 1/26/27
+Transcript:
+
+Annual Maintenance Contract – Bluffside Heating & Plumbing / Cedar Run Property Management
+
+Microsoft Teams meeting transcript
+
+Date: Tuesday, January 26, 2027
+Meeting time: 10:00 AM – 10:34 AM CST
+Duration: 34 minutes, 18 seconds
+
+Attendees:
+
+Mark Halvorsen – Owner, Bluffside Heating & Plumbing
+
+Jack – Service Manager, Bluffside Heating & Plumbing
+
+Rachel Bennett – Property Manager, Cedar Run Property Management
+
+Dana Lindgren – Office Manager, Bluffside Heating & Plumbing (joined during meeting)
+
+0:00:04  Mark Halvorsen
+Morning. Rachel, can you hear us?
+
+0:00:08  Rachel Bennett
+Yep. Can you hear me? I switched headsets this morning and everything's been a little weird since then.
+
+0:00:15  Mark Halvorsen
+Yeah, you're good. Jack, you're muted.
+
+0:00:21  Jack
+There we go. Morning.
+
+0:00:24  Rachel Bennett
+Good morning. How are you guys holding up with the weather?
+
+0:00:29  Jack
+Oh, you know. Everybody discovers their furnace makes a noise on the same day. We had a pretty good run there until Sunday night.
+
+0:00:39  Mark Halvorsen
+It's been busy. Which is good, obviously, but I wouldn't mind a week where the phone stops ringing at five.
+
+0:00:48  Rachel Bennett
+Yeah, I understand that. My daughter had a volleyball tournament over the weekend, and I spent half of it in the hallway talking to a tenant about a thermostat.
+
+0:01:00  Mark Halvorsen
+Oh, that's tough. How old is your daughter now?
+
+0:01:04  Rachel Bennett
+Fourteen. Going on about twenty-six, depending on the day.
+
+0:01:10  Jack
+Sounds about right.
+
+0:01:13  Mark Halvorsen
+Well, thanks for making the time. Dana was going to be on right away, but she's dealing with something with our payroll system. She'll jump in when she can. I figured we could get through the actual service stuff first anyway.
+
+0:01:29  Rachel Bennett
+That's perfect. I've got until about ten forty-five, so we should be fine. I've got another meeting after this, but it's just down the hall.
+
+0:01:40  Mark Halvorsen
+Okay. So, I know we've done a handful of calls for you over the last, what, two years? But we haven't really sat down and talked about your whole portfolio. Why don't you give Jack a little background on what you've got and what you're trying to accomplish?
+
+0:01:57  Rachel Bennett
+Sure. So Cedar Run manages twelve apartment buildings right now. They're all fairly small. The smallest is a four-unit, the biggest is sixteen. We're at a hundred and eight apartments altogether, assuming I'm remembering the number correctly. They're spread out, but nothing is more than probably twenty-five minutes from our office.
+
+We don't own them. We manage them for three different ownership groups, which is part of what makes this complicated. Everybody has a slightly different appetite for spending money on maintenance.
+
+0:02:29  Jack
+And are they mostly individual furnaces, or do you have central systems in some of those?
+
+0:02:35  Rachel Bennett
+A mixture. That's actually one of the things I need help with. Eight of the buildings have individual gas furnaces. Three have boilers, and then the little building on Ash Street has electric baseboard heat. That one's probably not very interesting to you from a heating perspective, but it's got plumbing issues pretty regularly.
+
+0:02:57  Mark Halvorsen
+Okay. And are you looking to replace whoever's doing maintenance now, or is there really nobody doing it consistently?
+
+0:03:07  Rachel Bennett
+More the second thing. We have a maintenance guy, Steve, who's great at a lot of things. He does filters, fixes toilets, patches walls, all of that. But anything beyond his comfort level, we're calling somebody. Sometimes you guys, sometimes another company. And the problem is we don't really have a plan.
+
+Last fall we had two boilers that hadn't been looked at in, I don't even know how long. One of the owners thought the other owner had arranged it, which doesn't even make sense because they're different buildings.
+
+0:03:40  Jack
+Right. Nobody actually owns the calendar.
+
+0:03:44  Rachel Bennett
+Exactly. And then something breaks, and everybody wants to know why we didn't prevent it. So I'm trying to get something in place where I can say, here's what we do every year, here's what it costs, and here's what's outside of that.
+
+0:04:02  Mark Halvorsen
+That's pretty much the way we'd want to structure it too. Predictable maintenance, and then repairs are separate. We don't want to sell you something that sounds like insurance and then have an argument every time a motor goes out.
+
+0:04:18  Rachel Bennett
+Yes. Please. I had a landscaping contract like that once. Everything was included until you actually asked them to do something.
+
+0:04:29  Jack
+Do you have an equipment list? Even a rough one? Addresses, number of units, equipment types, anything like that?
+
+0:04:39  Rachel Bennett
+I have a spreadsheet. I wouldn't call it an equipment list in front of anybody who knows what an equipment list should look like. It's got addresses, unit numbers, and some notes. There's a column for furnace age that somebody started filling in about three years ago and then apparently lost interest.
+
+0:04:58  Jack
+That's fine. We don't need perfection. We need somewhere to start. If you've got model numbers, great. If you don't, we'll figure that out when we're there.
+
+0:05:09  Rachel Bennett
+Okay. I'll send you that spreadsheet with all twelve addresses and the equipment information we've got by Thursday afternoon. I'll clean up the tenant names first because you don't need all of that.
+
+0:05:22  Jack
+Perfect. That'll help a lot. Especially if we can distinguish between a building with eight furnaces and a building with one boiler serving eight apartments. That's a completely different amount of time for us.
+
+0:05:38  Mark Halvorsen
+And we should probably talk about air conditioning too. Are we thinking heating only, or do you want this to cover cooling?
+
+0:05:47  Rachel Bennett
+I would like cooling included where it exists. We've got a few buildings where the tenants supply their own window units. I don't want to get into maintaining those. But the central air systems, yes.
+
+0:06:01  Jack
+That makes sense. Typically we'd do a spring cooling visit and a fall heating visit. For the boiler buildings, there's no reason to invent a cooling visit if there's nothing for us to service. We'd tailor that to the equipment.
+
+0:06:18  Rachel Bennett
+Would the plumbing inspection happen during one of those visits, or would that be its own thing?
+
+0:06:25  Jack
+We could combine it. Depends what you mean by plumbing inspection. Are you thinking every faucet in every apartment, or more like the common mechanical areas, water heaters, shutoffs, visible leaks?
+
+0:06:39  Rachel Bennett
+Probably the second one. Steve is in and out of the apartments fairly often. I don't want to pay you guys to tell me a kitchen faucet is dripping when he can fix that for twenty bucks.
+
+0:06:52  Mark Halvorsen
+Yeah, absolutely. We shouldn't be duplicating what he's already doing.
+
+0:06:58  Jack
+We'd look at the common-area plumbing, accessible shutoffs, water heaters, signs of corrosion or leakage, that kind of thing. Anything that needs more investigation would get documented rather than automatically turned into a repair.
+
+0:07:15  Rachel Bennett
+That sounds right. The shutoffs are a big one. We had a leak in November and nobody could find the right shutoff for the building. There are three valves down there and they're all painted the same color.
+
+0:07:29  Jack
+Yeah. That's something we'd want to identify. Somebody should put together a master shutoff location sheet for all twelve properties, too. Something you could hand to whoever's on call.
+
+0:07:43  Rachel Bennett
+Oh, that would be wonderful. Especially for the newer maintenance people.
+
+0:07:49  Mark Halvorsen
+And it could live in whatever system you're using for property information.
+
+0:07:55  Rachel Bennett
+Yeah. We have a shared drive that's kind of a disaster, but there's a place for it.
+
+0:08:03  Mark Halvorsen
+Okay. So for purposes of the proposal, we're talking preventive heating and cooling maintenance, plus an annual common-area plumbing inspection. Not tenant-owned window units, not general handyman work.
+
+0:08:17  Rachel Bennett
+Correct. That's the scope I want.
+
+0:08:22  Jack
+Okay, good. And how much flexibility do we have with scheduling? If we were to say we're coming to a particular building on a Wednesday and we're going to need access to eight apartments, is that something you can arrange?
+
+0:08:38  Rachel Bennett
+Usually. We need at least twenty-four hours' notice for entry, and internally we try to give forty-eight. People are pretty accommodating if they know what's happening. It's when somebody shows up unexpectedly that we get complaints.
+
+0:08:55  Jack
+Sure. And would Steve meet us there, or do we get keys from your office?
+
+0:09:02  Rachel Bennett
+I'd prefer Steve meets you. At least initially. We had a vendor lose a master key last year, and I'm still hearing about it.
+
+0:09:14  Mark Halvorsen
+That's fair.
+
+0:09:17  Rachel Bennett
+Not suggesting you guys would lose one. It's just, we changed our policy after that.
+
+0:09:23  Jack
+No offense taken. It actually helps us if there's somebody who knows the building. Sometimes the difference between a two-hour job and a four-hour job is finding out that the mechanical room is behind somebody's storage locker.
+
+0:09:39  Rachel Bennett
+You've apparently been to our buildings.
+
+0:09:43  Jack
+I've been to enough of them.
+
+0:09:47  Mark Halvorsen
+So when are you hoping to have this agreement start?
+
+0:09:54  Rachel Bennett
+March first would be ideal. Our current budgeting cycle is basically finished. I've got room in the maintenance budgets, but I need actual numbers to move things around. If we can get something signed in February, March first seems reasonable.
+
+0:10:14  Mark Halvorsen
+Okay. Let's use March first as the contract start date, then. Twelve months from there.
+
+0:10:22  Rachel Bennett
+Yep. March first works for me.
+
+0:10:27  Jack
+That gives us time to get through the properties before the cooling season. We probably don't need to inspect every single piece of equipment before we give you a price, but I'd like to see a couple of representative buildings.
+
+0:10:42  Rachel Bennett
+Which ones?
+
+0:10:45  Jack
+I'd say one of the boiler buildings and one with individual furnaces. Preferably one of the older ones, because that's where we're most likely to run into something we haven't accounted for.
+
+0:10:58  Rachel Bennett
+Maple Court would be a good boiler building. That's twelve apartments. And then Brookview is eight apartments, all individual furnaces. Brookview is probably the one that makes me the most nervous.
+
+0:11:12  Jack
+Age?
+
+0:11:14  Rachel Bennett
+Age and the fact that every furnace seems to be a different brand. They replaced them one at a time as they failed.
+
+0:11:24  Jack
+Okay. Yeah, those two would be good. I'll do a walkthrough at Maple Court and Brookview by next Wednesday, February third. I'll work around Steve's availability, but I should be able to get both done in half a day.
+
+0:11:42  Rachel Bennett
+Okay, great. He usually starts at seven, so mornings are easier for him.
+
+0:11:50  Mark Halvorsen
+And that's just a walkthrough for quoting purposes. We're not going to send you an invoice for a maintenance visit you didn't authorize.
+
+0:12:00  Rachel Bennett
+I appreciate that. I have to explain every invoice that doesn't have a purchase order, and it's not my favorite part of the job.
+
+0:12:12  Jack
+Do you have any particular reporting requirements? We have our standard service reports, which are pretty detailed, but some property managers just want a summary.
+
+0:12:24  Rachel Bennett
+I'd love a summary. The owners don't want twelve pages of technician notes. They want to know if the building is okay, what might break, and how much money they should be setting aside.
+
+0:12:37  Mark Halvorsen
+Would something like a green, yellow, red condition rating be useful?
+
+0:12:44  Rachel Bennett
+Very useful. Green is fine, yellow is something to budget for, red is call Rachel before you leave the building.
+
+0:12:54  Jack
+We can do that. Although if it's something immediately unsafe, obviously we're going to follow the appropriate safety procedures. We're not just going to put a red dot on a report and drive away.
+
+0:13:07  Rachel Bennett
+Right. Of course.
+
+0:13:10  Jack
+I'll put together a sample inspection report with those condition ratings by the end of next week. That way you can see what the owners would actually receive before we settle on the format.
+
+0:13:25  Rachel Bennett
+That would be helpful. Could you put the building address right at the top? I know that sounds obvious, but you'd be surprised how many reports I get where the only identifier is a work order number.
+
+0:13:38  Jack
+Yep. Building address, date, equipment identifier where we've got one. We can make it pretty straightforward.
+
+0:13:47  Mark Halvorsen
+One thing we talked about internally, and I don't know if it's useful to you, is potentially installing remote temperature monitors in some of the common mechanical rooms. You'd get an alert if a building started getting unusually cold.
+
+0:14:04  Rachel Bennett
+I've looked at those. I like the idea. The problem is the Wi-Fi in some of these buildings is nonexistent, and I don't really want another subscription right now.
+
+0:14:16  Mark Halvorsen
+Yeah. There are cellular options, but then you're paying for that.
+
+0:14:22  Rachel Bennett
+Right. Maybe down the road. I don't think I can get the owners excited about it until we've got the basic maintenance under control.
+
+0:14:33  Mark Halvorsen
+Fair enough. It's just something that's out there.
+
+0:14:40  Jack
+Especially for buildings with a single heat source. But, yeah, not necessary for this agreement.
+
+0:14:48  Rachel Bennett
+Speaking of a single heat source, what happens if we have a boiler go down at two in the morning? Is there any kind of priority arrangement for contract customers?
+
+0:15:02  Mark Halvorsen
+There is. We have an on-call rotation. Contract customers get priority over non-contract calls of comparable urgency. I want to be careful about promising an exact arrival time, though.
+
+0:15:17  Rachel Bennett
+I was going to ask about that. One of the owners wants a guaranteed two-hour response. That's something he mentioned when I told him I was meeting with you.
+
+0:15:29  Jack
+Two hours to acknowledge the call, or two hours to have a technician standing in the building?
+
+0:15:37  Rachel Bennett
+He probably means standing in the building. He hasn't really thought through the difference.
+
+0:15:44  Jack
+That's difficult. If we've got three no-heat calls and it's ten below, we can't guarantee everybody gets somebody in two hours. We'd be making a promise we can't consistently keep.
+
+0:15:58  Mark Halvorsen
+And I don't want to charge you for a guarantee that isn't real.
+
+0:16:04  Rachel Bennett
+No, that's reasonable. I can explain that to him. I'd rather have somebody answer the phone and tell me what's happening than get a guaranteed response time in a contract and then spend the night arguing about it.
+
+0:16:20  Mark Halvorsen
+Exactly. Priority dispatch, based on urgency and technician availability, but no guaranteed two-hour on-site response.
+
+0:16:30  Rachel Bennett
+Okay. That's what we'll go with.
+
+0:16:36  Jack
+And emergency work would still be billed separately. Being on the agreement doesn't mean the after-hours labor is included.
+
+0:16:45  Rachel Bennett
+Understood. Is there a different hourly rate for contract customers?
+
+0:16:52  Mark Halvorsen
+Potentially. We haven't priced this specific arrangement yet. With the number of buildings you've got, we should be able to put together something competitive without doing a bunch of complicated discounts.
+
+0:17:08  Rachel Bennett
+Good. Because I have to enter all this into our accounting system, and the fewer exceptions the better.
+
+0:17:17  Jack
+Looks like Dana's joining.
+
+0:17:21  Dana Lindgren
+Hi. Sorry, everybody. Can you hear me?
+
+0:17:25  Mark Halvorsen
+Yep. You're good.
+
+0:17:28  Dana Lindgren
+Okay. Apparently my computer needed to install an update at the exact moment I wanted to use it. Hi, Rachel.
+
+0:17:38  Rachel Bennett
+Hi, Dana. No problem. We're just getting into billing, so your timing is actually pretty good.
+
+0:17:46  Dana Lindgren
+Oh, excellent. My favorite subject.
+
+0:17:51  Mark Halvorsen
+Quick recap. Twelve buildings, mixed equipment. Preventive heating and cooling, annual common-area plumbing inspection. Repairs separate. We're looking at a March first start right now. Jack's going to look at a couple of buildings before we finalize pricing.
+
+0:18:11  Dana Lindgren
+Okay. And are these all under Cedar Run, or do we have different billing entities?
+
+0:18:19  Rachel Bennett
+Different ownership entities. Cedar Run coordinates everything, but the invoices ultimately need to be allocated to individual properties.
+
+0:18:30  Dana Lindgren
+Okay. We can do that. We have other customers set up similarly. Would you want the maintenance agreement billed monthly, quarterly, or annually?
+
+0:18:43  Rachel Bennett
+I was thinking quarterly. Four equal payments would probably be the easiest thing for me to get approved.
+
+0:18:53  Mark Halvorsen
+That works for us. Let's do quarterly billing, four equal installments.
+
+0:19:01  Dana Lindgren
+Okay. Quarterly, allocated by property.
+
+0:19:07  Rachel Bennett
+Yes. And ideally the invoice would have the property name and address. Some of the legal entities have almost identical names.
+
+0:19:19  Dana Lindgren
+Yeah, we can accommodate that. Do you require a purchase order on the recurring maintenance invoices, or just on repair work?
+
+0:19:29  Rachel Bennett
+Just repairs, usually. The maintenance agreement itself serves as the authorization for recurring charges.
+
+0:19:40  Dana Lindgren
+Okay. And for repairs, do you have a dollar threshold where we need to stop and get approval?
+
+0:19:49  Rachel Bennett
+Our general policy is five hundred dollars. Anything over that needs my approval. Anything under that, Steve can usually authorize, provided it's actually necessary and he's not committing us to something ongoing.
+
+0:20:06  Mark Halvorsen
+Does that include labor and materials together?
+
+0:20:10  Rachel Bennett
+Yes. Total estimated repair cost. Not five hundred dollars in parts and then another five hundred in labor.
+
+0:20:20  Jack
+That's good to know. We can make sure the guys see that in the customer notes. If we're doing maintenance and we find something, we don't want them just assuming that because they're already there, they have permission to fix everything.
+
+0:20:37  Rachel Bennett
+Exactly. And there are exceptions for an immediate emergency, obviously. If there's water pouring through a ceiling, I don't want somebody waiting for me to come out of a meeting to stop it.
+
+0:20:50  Mark Halvorsen
+Right. Emergency mitigation is a little different from authorizing a permanent repair.
+
+0:20:58  Dana Lindgren
+So we document the five-hundred-dollar threshold, contact Rachel above that, and handle immediate safety or damage mitigation as appropriate.
+
+0:21:11  Rachel Bennett
+Yes. That's consistent with our existing policy.
+
+0:21:17  Dana Lindgren
+Okay. The other thing I need is your billing entity information. Legal names, billing addresses, email addresses for invoices. We can get the property addresses from the equipment list, but the accounting side is usually a little different.
+
+0:21:33  Rachel Bennett
+Right. Actually, I'll send you the billing details and the authorized contacts for each ownership group by Monday morning. I've got most of that in one place already. I just need to make sure it's current.
+
+0:21:49  Dana Lindgren
+Perfect. I'll send you our W-9 and current certificate of insurance by this Friday, too. I'm assuming you need those for vendor setup.
+
+0:22:00  Rachel Bennett
+Yes, thank you. Our insurance requirements aren't particularly unusual, but our compliance person is very particular about having the actual documents.
+
+0:22:12  Dana Lindgren
+They usually are. Which is good, I suppose. It keeps everybody honest.
+
+0:22:20  Mark Halvorsen
+Rachel, do you have a budget number in mind? You don't have to tell us exactly what you've got approved, but I want to make sure we're not miles apart in terms of expectations.
+
+0:22:34  Rachel Bennett
+I was hoping to keep the annual maintenance portion somewhere around fifteen to eighteen thousand across all the buildings. I don't know if that's realistic. That's excluding repairs.
+
+0:22:49  Jack
+It depends on the equipment count. A hundred and eight apartments doesn't necessarily mean a hundred and eight systems. Until we know that, it's hard to say.
+
+0:23:01  Mark Halvorsen
+Yeah. I'm not going to tell you eighteen thousand is fine and then come back with twenty-six. But we're not hearing anything so far that makes me think we're completely out of the ballpark.
+
+0:23:16  Rachel Bennett
+Okay. If it's higher, it's higher. I just need to be able to explain why. Especially to the owner who thinks changing a furnace filter constitutes annual maintenance.
+
+0:23:29  Jack
+We hear that a lot. And filters are important, but there's a difference between routine filter changes and a proper equipment inspection.
+
+0:23:40  Rachel Bennett
+Right. Do you supply filters as part of the agreement?
+
+0:23:46  Jack
+We could. Although if Steve is already doing the regular changes, it might make more sense for you to keep buying them the way you do now. We can check filter condition when we're servicing equipment.
+
+0:24:00  Rachel Bennett
+Yeah, he buys them in bulk. We've got a ridiculous number of different sizes, but he has a system.
+
+0:24:10  Mark Halvorsen
+Then I wouldn't change that just for the sake of changing it.
+
+0:24:17  Rachel Bennett
+Good. One other thing, and this is probably not something you can solve today, but the owner of Maple Court is considering selling the building. Could you keep that between the people on this call for now? The tenants and Steve don't know, and nothing is definite.
+
+0:24:38  Mark Halvorsen
+Of course. We won't bring it up with anybody at the property.
+
+0:24:44  Rachel Bennett
+Thanks. It might not happen at all. But that's why I'm asking about what happens if a property leaves the portfolio halfway through the agreement.
+
+0:24:57  Mark Halvorsen
+We can have a provision for adding and removing properties. We'd want to account for maintenance already performed, but we're not going to insist you keep paying for a building you no longer manage.
+
+0:25:12  Dana Lindgren
+That's another reason monthly billing might actually be easier. Quarterly is fine when everything stays the same, but if you're adding or removing properties, there can be more adjustments.
+
+0:25:26  Rachel Bennett
+You know what, that's a good point. And I'm thinking about the ownership groups, too. One of them has been pushing us to get away from large quarterly expenses.
+
+0:25:39  Mark Halvorsen
+We can do monthly. It doesn't really make a difference to us as long as it's consistent.
+
+0:25:46  Rachel Bennett
+Let's change that to monthly, then. Twelve equal monthly payments, allocated by property, instead of the quarterly payments we talked about.
+
+0:25:59  Dana Lindgren
+Okay. Monthly it is. That'll actually be pretty easy for us to set up.
+
+0:26:07  Rachel Bennett
+Sorry. I'm changing things already.
+
+0:26:11  Dana Lindgren
+That's what this meeting is for. Much easier now than after the first invoice goes out.
+
+0:26:20  Jack
+One other question about the older equipment. Are you looking for us to develop replacement recommendations as we go, or do you want a separate capital planning document?
+
+0:26:33  Rachel Bennett
+As we go, initially. I think the condition ratings will help with that. If something's twenty-five years old but still operating reasonably well, I don't necessarily need a formal replacement quote tomorrow.
+
+0:26:47  Jack
+Right. We can identify things without turning every inspection into a sales opportunity.
+
+0:26:55  Rachel Bennett
+That's important to me. We had a company come through one of our buildings a few years ago and basically tell us everything needed to be replaced. And then another company came through and said most of it was fine.
+
+0:27:11  Mark Halvorsen
+Yeah. We try to distinguish between equipment that's unsafe, equipment that's failing, and equipment that's just old. Those aren't the same thing.
+
+0:27:23  Jack
+John is particularly good at that. He's our lead technician. He takes a little longer on the paperwork than I'd like sometimes, but his actual diagnostic work is excellent. I'd probably have him involved in the initial maintenance visits.
+
+0:27:39  Rachel Bennett
+I think I've met John. Was he the guy who came out to Ash Street when we had that water heater problem?
+
+0:27:47  Jack
+Probably. Tall guy, glasses?
+
+0:27:51  Rachel Bennett
+Yes. Very quiet. Explained everything to Steve and didn't make him feel stupid, which I appreciated.
+
+0:28:00  Jack
+Yeah, that's John.
+
+0:28:04  Mark Halvorsen
+He's been with us a long time.
+
+0:28:09  Dana Lindgren
+Somebody will need to reconcile the old unit numbering with the numbers on the actual apartment doors before the first round of visits, too. Otherwise we'll end up with equipment attached to the wrong unit in the system.
+
+0:28:24  Rachel Bennett
+Oh, absolutely. Brookview is particularly bad for that. The basement apartments were renumbered at some point.
+
+0:28:34  Jack
+Yeah, that's the kind of thing that can cause problems later.
+
+0:28:40  Mark Halvorsen
+Especially when you're looking back at service history.
+
+0:28:46  Rachel Bennett
+Exactly. Anyway, I'm just looking at my calendar here. March first might actually be a little optimistic on my end.
+
+0:28:57  Mark Halvorsen
+Okay.
+
+0:29:00  Rachel Bennett
+Two of the owners are traveling in February, and we've got our annual inspections for another program happening toward the end of the month. I don't want to rush the approval process and then have you guys waiting around for us.
+
+0:29:15  Jack
+Would April first be better? From a scheduling standpoint, we can make either work.
+
+0:29:24  Rachel Bennett
+I think April first would be safer. It still gets us into the spring maintenance season, right?
+
+0:29:33  Jack
+Yeah. Absolutely.
+
+0:29:37  Mark Halvorsen
+Okay, then let's move the contract start from March first to April first. Still a twelve-month agreement, just starting a month later.
+
+0:29:48  Rachel Bennett
+Yes. Let's do that. April first.
+
+0:29:53  Dana Lindgren
+Got it. And the first monthly payment would be for April.
+
+0:30:01  Rachel Bennett
+Perfect.
+
+0:30:05  Mark Halvorsen
+So in terms of getting something in front of you, if Jack's doing the walkthroughs by Wednesday next week, I can get the written proposal to you by Friday, February fifth. That'll include the property-level pricing, scope, exclusions, and the emergency service arrangement we discussed.
+
+0:30:24  Rachel Bennett
+That would be great. I've got an ownership meeting the following Tuesday, so that gives me Monday to read through it and make sure I understand everything.
+
+0:30:36  Mark Halvorsen
+Good. And again, the fifteen to eighteen thousand is a budget target, not an agreed contract price. We'll see where the numbers actually land.
+
+0:30:47  Rachel Bennett
+Understood.
+
+0:30:51  Dana Lindgren
+I'll also put together a sample monthly invoice with the property breakdown by next Tuesday. It won't have final pricing, obviously, but it'll show how the charges would appear.
+
+0:31:04  Rachel Bennett
+That would be helpful. I can show that to our accounting person without having to explain the whole conversation.
+
+0:31:13  Jack
+And I'll have Jill check what our spring schedule looks like. We're trying to avoid putting too many large maintenance jobs into the same week. If we know we're looking at April and May, that helps.
+
+0:31:27  Rachel Bennett
+Yeah. We can be flexible. We just don't want everybody coming on the same day. I've only got one Steve.
+
+0:31:37  Mark Halvorsen
+Well, put Jack down to clone Steve by Friday. That should solve most of our scheduling problems.
+
+0:31:45  Jack
+Yeah, I'll get right on that. I'll put it between the boiler calls.
+
+0:31:51  Rachel Bennett
+If you figure it out, I'll pay extra.
+
+0:31:56  Dana Lindgren
+That'll be a separate line item.
+
+0:32:01  Mark Halvorsen
+Seriously, though, I think we're in pretty good shape. Is there anything else that you were hoping we'd cover that we haven't?
+
+0:32:12  Rachel Bennett
+I don't think so. Mostly I wanted to make sure you guys were interested in doing something this size. We're not a huge property management company, but it's a fair amount of equipment.
+
+0:32:25  Mark Halvorsen
+No, we're interested. It's the kind of work that fits us well. We're small enough that you're going to know who you're talking to, but we've got enough people that we can cover the work without relying on one technician.
+
+0:32:41  Jack
+And having the equipment history in one place makes the emergency calls easier, too. If somebody calls in December, we already know what we're walking into.
+
+0:32:53  Rachel Bennett
+That's exactly what I'm looking for.
+
+0:32:58  Dana Lindgren
+Mark, do you want to do a short follow-up after Rachel's ownership meeting?
+
+0:33:05  Mark Halvorsen
+Yeah. I'll send a calendar invitation by tomorrow afternoon for a follow-up on Thursday, February eleventh. We can use that to go through whatever questions come back from the owners.
+
+0:33:21  Rachel Bennett
+Thursday should be fine. Late morning is generally better for me.
+
+0:33:28  Mark Halvorsen
+Okay. We'll keep it short.
+
+0:33:33  Dana Lindgren
+Famous last words.
+
+0:33:37  Rachel Bennett
+Right. No, this has been good. I appreciate everybody's time.
+
+0:33:44  Jack
+Absolutely. I've got to get moving here anyway. I've got a dentist appointment over lunch. I cracked a filling last week and I've been chewing on one side of my mouth ever since.
+
+0:33:56  Rachel Bennett
+Oh, that's miserable. Good luck with that.
+
+0:34:01  Mark Halvorsen
+Yeah. All right, Rachel. Thanks again. Stay warm.
+
+0:34:06  Rachel Bennett
+You too. Thanks, Dana. Thanks, Jack.
+
+0:34:10  Dana Lindgren
+Thanks. Bye.
+
+0:34:13  Jack
+See you.
+
+0:34:16  Mark Halvorsen
+Bye.
+
+0:34:18  Microsoft Teams
+Transcription stopped.
