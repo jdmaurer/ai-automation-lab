@@ -137,9 +137,16 @@ if (transcript.length < 200) throw new Error('The transcript is too short to be 
 const user = 'Meeting date: ' + meetingDate + '\n' + calendar + '\nTranscript:\n' + transcript;
 // Same instructions and same message for either AI service; only the wrapper differs.
 const useGemini = String(s.model).startsWith('gemini');
+const str = { type: 'STRING' };
+const SHAPE = { type: 'OBJECT', required: ['meeting', 'rows'], properties: { meeting: str, rows: { type: 'ARRAY', items: {
+  type: 'OBJECT', required: ['type', 'what'], properties: {
+    type: { type: 'STRING', enum: ['Decision', 'To-do', 'Still open', 'Reminder'] },
+    what: str, owner: str, due: str, check: str, flag: str } } } } };
 const request = useGemini
   ? { systemInstruction: { parts: [{ text: INSTRUCTIONS }] }, contents: [{ role: 'user', parts: [{ text: user }] }],
-      generationConfig: { temperature: 0, responseMimeType: 'application/json' } }
+      // The answer's shape is fixed by a schema, not left to the example: without it Gemini sent a bare list
+      // once and a list with a stray bracket once (12/20/26), and both were refused by the check.
+      generationConfig: { temperature: 0, responseMimeType: 'application/json', responseSchema: SHAPE } }
   : { model: s.model, temperature: 0, reasoning_effort: s.thinking,   // low, medium or high: how much the AI works it out first
       response_format: { type: 'json_object' },
       messages: [{ role: 'system', content: INSTRUCTIONS }, { role: 'user', content: user }] };
