@@ -152,7 +152,7 @@
         "specifyBody": "json",
         "jsonBody": "={{ JSON.stringify($json.request) }}",
         "options": {
-          "timeout": 120000
+          "timeout": 300000
         }
       },
       "type": "n8n-nodes-base.httpRequest",
@@ -171,7 +171,7 @@
       },
       "onError": "continueErrorOutput",
       "retryOnFail": true,
-      "maxTries": 3,
+      "maxTries": 2,
       "waitBetweenTries": 5000
     },
     {

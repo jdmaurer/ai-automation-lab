@@ -275,8 +275,9 @@ nodes = [
         "method": "POST",
         "url": "={{ 'https://generativelanguage.googleapis.com/v1beta/models/' + $json.model + ':generateContent' }}",
         "authentication": "predefinedCredentialType", "nodeCredentialType": "googlePalmApi", "sendBody": True,
-        "specifyBody": "json", "jsonBody": "={{ JSON.stringify($json.request) }}", "options": {"timeout": 120000}},
-        credentials=GEMINI, onError="continueErrorOutput", retryOnFail=True, maxTries=3, waitBetweenTries=5000),
+        "specifyBody": "json", "jsonBody": "={{ JSON.stringify($json.request) }}", "options": {"timeout": 300000}},
+        # 5 minutes: Gemini 3.8 Flash took 1 to 4 minutes on the 6 to 17 minute meetings (12/20/26).
+        credentials=GEMINI, onError="continueErrorOutput", retryOnFail=True, maxTries=2, waitBetweenTries=5000),
     node("Check the AI's answer", "n8n-nodes-base.code", 2, [1200, 200], {"jsCode": CHECK_JS}),
     node("Note the AI failure", "n8n-nodes-base.code", 2, [1200, 560], {"jsCode": FAIL_JS}),
     node("Complete answer?", "n8n-nodes-base.if", 2.3, [1440, 200], {"conditions": {
