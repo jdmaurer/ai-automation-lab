@@ -1,0 +1,62 @@
+{
+  "name": "Bluffside - Team file test, one change (one-off, 12-20-26)",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "443743eb-3bb0-53c2-a259-57dd24462fe0",
+      "name": "Run once to set test choices"
+    },
+    {
+      "parameters": {
+        "method": "PUT",
+        "url": "=https://sheets.googleapis.com/v4/spreadsheets/1vW05X1tdeDrPm4D64XGIXNPlAZUYtpstp0LyzjmaPrQ/values/{{ encodeURIComponent(\"'Manager list'!I226\") }}?valueInputOption=RAW",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "googleSheetsOAuth2Api",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"range\": \"'Manager list'!I226\", \"majorDimension\": \"ROWS\", \"values\": [[\"Manager only\"]]}",
+        "options": {
+          "timeout": 60000
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        240,
+        0
+      ],
+      "id": "aba6a241-403f-52d9-8d77-bc7e72fc2124",
+      "name": "Move the reminder to Manager only",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "xgeCKx31xPzqVjxh",
+          "name": "Google Sheets - Kettle Creek Lab"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Run once to set test choices": {
+      "main": [
+        [
+          {
+            "node": "Move the reminder to Manager only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "America/Chicago"
+  },
+  "pinData": {}
+}
