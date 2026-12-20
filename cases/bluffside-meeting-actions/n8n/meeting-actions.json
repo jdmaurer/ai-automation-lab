@@ -27,22 +27,22 @@
         0,
         300
       ],
-      "id": "15abe47f-4142-471a-9517-a9adcb47da47",
+      "id": "e4019267-a711-4cd4-adf9-b22852a28cbc",
       "name": "Meeting form",
-      "webhookId": "758aedc5-da94-48c4-bef4-64a1cb42da9c"
+      "webhookId": "f7a0fcb2-d8ca-40b9-add6-4a1780bb235a"
     },
     {
       "parameters": {
         "assignments": {
           "assignments": [
             {
-              "id": "77b3b1c6-f08c-439f-a109-33b197a24931",
+              "id": "963fd874-510c-4328-a8eb-a43ae3e5176e",
               "name": "model",
               "value": "openai/gpt-oss-120b",
               "type": "string"
             },
             {
-              "id": "9dedba74-e062-4d24-89d9-db74c9987913",
+              "id": "1fbec8f4-f3fe-40f2-aa56-8f7a94f82cb6",
               "name": "sheet_id",
               "value": "1vW05X1tdeDrPm4D64XGIXNPlAZUYtpstp0LyzjmaPrQ",
               "type": "string"
@@ -57,7 +57,7 @@
         240,
         300
       ],
-      "id": "08bd4b38-3ebe-4a29-8f0d-b4cafbedd8a0",
+      "id": "32de7fd9-9cf1-4f3e-8845-a03e0fa9d1fe",
       "name": "Settings"
     },
     {
@@ -70,7 +70,7 @@
         480,
         300
       ],
-      "id": "0d4d9230-9fc3-4fde-9285-443ea7784fae",
+      "id": "81f0b668-3e40-40c3-b55c-aa01c007953d",
       "name": "Build the AI request"
     },
     {
@@ -92,7 +92,7 @@
         720,
         300
       ],
-      "id": "47c893dc-f155-43de-a6e7-1ad2a34653c9",
+      "id": "a7af2fcc-a966-41f0-a279-8d108289fa80",
       "name": "List decisions and to-dos (Groq)",
       "credentials": {
         "groqApi": {
@@ -112,7 +112,7 @@
         960,
         200
       ],
-      "id": "779f7589-b391-4816-985e-dd93920a9059",
+      "id": "dac1512e-6f4a-4656-9b2b-bed3cdb41f71",
       "name": "Check the AI's answer"
     },
     {
@@ -125,7 +125,7 @@
         960,
         520
       ],
-      "id": "8e60cade-2161-4a22-93b2-dabf21f9ac65",
+      "id": "0c6ee307-6b75-4bb9-8978-c429b549da60",
       "name": "Note the AI failure"
     },
     {
@@ -139,7 +139,7 @@
           },
           "conditions": [
             {
-              "id": "a9d6076e-dc32-43c6-ae63-68a6bb0be91a",
+              "id": "e62f4736-b6c2-4e2f-93d4-12c627a555d6",
               "leftValue": "={{ $json.ok }}",
               "rightValue": "",
               "operator": {
@@ -159,7 +159,7 @@
         1200,
         200
       ],
-      "id": "15beda2c-728d-4ba1-9e20-452ffbe65ecc",
+      "id": "ee709e81-0d7a-41e5-8ea9-72136650e546",
       "name": "Complete answer?"
     },
     {
@@ -172,7 +172,7 @@
         1440,
         100
       ],
-      "id": "eb75b972-1fc4-423e-b6fe-c7a21babadd6",
+      "id": "4475256a-63a4-4684-9968-477fb824c7a8",
       "name": "Make sheet rows"
     },
     {
@@ -194,7 +194,7 @@
         1680,
         100
       ],
-      "id": "805af341-4cda-446a-9e13-36b42018b925",
+      "id": "9907c0bf-7f7f-4eb7-bf6e-f5974919f839",
       "name": "Add rows to Manager list",
       "credentials": {
         "googleSheetsOAuth2Api": {
@@ -217,7 +217,7 @@
         1920,
         100
       ],
-      "id": "6a6b3e47-05e7-4fa1-85ab-9eda1548ba51",
+      "id": "5671663a-4694-4632-a623-d43c105d0aac",
       "name": "Show what was added"
     },
     {
@@ -230,7 +230,7 @@
         1440,
         420
       ],
-      "id": "25aa99f8-a8a2-44b8-9a41-7d0d54a67a81",
+      "id": "0a5f9ce1-d764-480a-9255-9361166d16a5",
       "name": "Write the failure email"
     },
     {
@@ -250,7 +250,7 @@
         1680,
         420
       ],
-      "id": "9564bf30-37dd-49ab-8815-00fd8b7787a9",
+      "id": "12e583ba-23cc-4bc3-b8c5-c061b2e50d13",
       "name": "Email the failure",
       "credentials": {
         "smtp": {
@@ -274,7 +274,7 @@
         1920,
         420
       ],
-      "id": "eb4bcc6e-4269-4be7-b1da-01cc34e42d6a",
+      "id": "346e7465-b944-4a3d-ac12-3ea3fe9e9fc2",
       "name": "Show: nothing was added"
     }
   ],

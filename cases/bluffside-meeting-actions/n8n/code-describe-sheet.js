@@ -22,7 +22,9 @@ const format = { requests: [
   { setDataValidation: { range: col(8), rule: { condition: { type: 'ONE_OF_LIST',
       values: [{ userEnteredValue: 'Team list' }, { userEnteredValue: 'Manager only' }, { userEnteredValue: 'Drop' }] },
       strict: true, showCustomUi: true } } },
-  // Done: a checkbox.
-  { setDataValidation: { range: col(9), rule: { condition: { type: 'BOOLEAN' }, strict: true } } },
+  // Done: a one-choice dropdown. Not a checkbox: a checkbox column puts FALSE in every empty row,
+  // and Google then adds new rows below row 1000 instead of under the last meeting (found on the first run, 12/19/26).
+  { setDataValidation: { range: col(9), rule: { condition: { type: 'ONE_OF_LIST', values: [{ userEnteredValue: 'Done' }] },
+      strict: true, showCustomUi: true } } },
 ] };
 return [{ json: { create, format } }];

@@ -68,8 +68,10 @@ const format = { requests: [
   { setDataValidation: { range: col(8), rule: { condition: { type: 'ONE_OF_LIST',
       values: [{ userEnteredValue: 'Team list' }, { userEnteredValue: 'Manager only' }, { userEnteredValue: 'Drop' }] },
       strict: true, showCustomUi: true } } },
-  // Done: a checkbox.
-  { setDataValidation: { range: col(9), rule: { condition: { type: 'BOOLEAN' }, strict: true } } },
+  // Done: a one-choice dropdown. Not a checkbox: a checkbox column puts FALSE in every empty row,
+  // and Google then adds new rows below row 1000 instead of under the last meeting (found on the first run, 12/19/26).
+  { setDataValidation: { range: col(9), rule: { condition: { type: 'ONE_OF_LIST', values: [{ userEnteredValue: 'Done' }] },
+      strict: true, showCustomUi: true } } },
 ] };
 return [{ json: { create, format } }];
 """
@@ -89,7 +91,7 @@ setup_nodes = [
     node("Describe the sheet", "n8n-nodes-base.code", 2, [240, 0], {"jsCode": SETUP_JS}),
     http_sheets("Create the sheet", [480, 0], "https://sheets.googleapis.com/v4/spreadsheets",
                 "={{ JSON.stringify($json.create) }}"),
-    http_sheets("Add dropdown, checkbox and wrapping", [720, 0],
+    http_sheets("Add dropdowns and wrapping", [720, 0],
                 "=https://sheets.googleapis.com/v4/spreadsheets/{{ $json.spreadsheetId }}:batchUpdate",
                 "={{ JSON.stringify($('Describe the sheet').first().json.format) }}"),
     node("Show the sheet id and link", "n8n-nodes-base.set", 3.4, [960, 0], {"assignments": {"assignments": [
@@ -258,6 +260,34 @@ link(conns, "Write the failure email", "Email the failure")
 link(conns, "Email the failure", "Show: nothing was added")
 json.dump({"name": "Bluffside - Meeting actions", "nodes": nodes, "connections": conns, "settings": SETTINGS,
            "pinData": {}}, open(os.path.join(HERE, "meeting-actions.json"), "w"), indent=2)
+
+# ---------------------------------------------------------------- 3. one-off fix, run once on 12/19/26
+# The first test run landed in rows 1001-1009 because of the checkbox column (see the note in the setup code).
+# This moves those nine rows up under the header, removes the checkboxes and puts the Done dropdown in their place.
+FIX_JS = r"""const S = 1001;
+const body = { requests: [
+  { cutPaste: { source: { sheetId: S, startRowIndex: 1000, endRowIndex: 1009, startColumnIndex: 0, endColumnIndex: 8 },
+      destination: { sheetId: S, rowIndex: 1, columnIndex: 0 }, pasteType: 'PASTE_NORMAL' } },
+  { updateCells: { range: { sheetId: S, startRowIndex: 1, endRowIndex: 1009, startColumnIndex: 9, endColumnIndex: 10 },
+      fields: 'userEnteredValue,dataValidation' } },
+  { deleteDimension: { range: { sheetId: S, dimension: 'ROWS', startIndex: 1000, endIndex: 1009 } } },
+  { setDataValidation: { range: { sheetId: S, startRowIndex: 1, endRowIndex: 1000, startColumnIndex: 9, endColumnIndex: 10 },
+      rule: { condition: { type: 'ONE_OF_LIST', values: [{ userEnteredValue: 'Done' }] }, strict: true, showCustomUi: true } } },
+] };
+return [{ json: { body } }];
+"""
+fix_nodes = [
+    node("Run once to fix the sheet", "n8n-nodes-base.manualTrigger", 1, [0, 0], {}),
+    node("Describe the fix", "n8n-nodes-base.code", 2, [240, 0], {"jsCode": FIX_JS}),
+    http_sheets("Move rows up and swap checkbox for dropdown", [480, 0],
+                "https://sheets.googleapis.com/v4/spreadsheets/" + SHEET_ID + ":batchUpdate",
+                "={{ JSON.stringify($json.body) }}"),
+]
+fix_conns = {}
+for a, b in zip(fix_nodes, fix_nodes[1:]):
+    link(fix_conns, a["name"], b["name"])
+json.dump({"name": "Bluffside - Meeting sheet fix (one-off, ran 12-19-26)", "nodes": fix_nodes, "connections": fix_conns,
+           "settings": SETTINGS, "pinData": {}}, open(os.path.join(HERE, "sheet-fix-12-19-26.json"), "w"), indent=2)
 
 # Keep each Code block as its own file too, so it can be read and syntax-checked without opening n8n.
 for fname, js in (("code-describe-sheet.js", SETUP_JS), ("code-build-request.js", BUILD_JS), ("code-check-answer.js", CHECK_JS),

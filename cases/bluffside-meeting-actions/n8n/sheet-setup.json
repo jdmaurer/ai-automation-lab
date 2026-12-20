@@ -9,12 +9,12 @@
         0,
         0
       ],
-      "id": "e924d030-4ad2-4dc3-b84b-88dc4f31d66d",
+      "id": "989463df-d938-423d-b47d-a36fc060b3fa",
       "name": "Run once to create the sheet"
     },
     {
       "parameters": {
-        "jsCode": "// One-off: the body that creates the meeting sheet. Two tabs.\n// Manager list: every row the AI found, plus two columns only a person fills in (Your choice, Done).\n// Everybody list: one formula that shows only rows the manager marked \"Team list\", without the manager's notes.\nconst head = [\"Added\", \"Meeting\", \"Type\", \"What\", \"Owner\", \"Due\", \"Check before you choose\", \"Flag\", \"Your choice\", \"Done\"];\nconst bold = (t) => ({ userEnteredValue: { stringValue: t }, userEnteredFormat: { textFormat: { bold: true } } });\nconst widths = (w) => w.map((p) => ({ pixelSize: p }));\nconst create = {\n  properties: { title: 'Bluffside meeting actions (lab)', locale: 'en_US', timeZone: 'America/Chicago' },\n  sheets: [\n    { properties: { sheetId: 1001, title: 'Manager list', gridProperties: { rowCount: 1000, columnCount: 10, frozenRowCount: 1 } },\n      data: [{ startRow: 0, startColumn: 0, rowData: [{ values: head.map(bold) }], columnMetadata: widths([125, 230, 90, 430, 120, 230, 300, 95, 125, 60]) }] },\n    { properties: { sheetId: 1002, title: 'Everybody list', gridProperties: { rowCount: 1000, columnCount: 5, frozenRowCount: 1 } },\n      data: [{ startRow: 0, startColumn: 0, rowData: [{ values: [{ userEnteredValue: { formulaValue: \"=QUERY('Manager list'!A:I, \\\"select B, C, D, E, F where I = 'Team list'\\\", 1)\" } }] }], columnMetadata: widths([230, 90, 430, 120, 230]) }] },\n  ],\n};\nconst wrap = (sheetId) => ({ repeatCell: { range: { sheetId }, cell: { userEnteredFormat: { wrapStrategy: 'WRAP', verticalAlignment: 'TOP' } },\n  fields: 'userEnteredFormat.wrapStrategy,userEnteredFormat.verticalAlignment' } });\nconst col = (i) => ({ sheetId: 1001, startRowIndex: 1, endRowIndex: 1000, startColumnIndex: i, endColumnIndex: i + 1 });\nconst format = { requests: [\n  wrap(1001), wrap(1002),\n  // Your choice: a dropdown, so nobody has to type the words.\n  { setDataValidation: { range: col(8), rule: { condition: { type: 'ONE_OF_LIST',\n      values: [{ userEnteredValue: 'Team list' }, { userEnteredValue: 'Manager only' }, { userEnteredValue: 'Drop' }] },\n      strict: true, showCustomUi: true } } },\n  // Done: a checkbox.\n  { setDataValidation: { range: col(9), rule: { condition: { type: 'BOOLEAN' }, strict: true } } },\n] };\nreturn [{ json: { create, format } }];\n"
+        "jsCode": "// One-off: the body that creates the meeting sheet. Two tabs.\n// Manager list: every row the AI found, plus two columns only a person fills in (Your choice, Done).\n// Everybody list: one formula that shows only rows the manager marked \"Team list\", without the manager's notes.\nconst head = [\"Added\", \"Meeting\", \"Type\", \"What\", \"Owner\", \"Due\", \"Check before you choose\", \"Flag\", \"Your choice\", \"Done\"];\nconst bold = (t) => ({ userEnteredValue: { stringValue: t }, userEnteredFormat: { textFormat: { bold: true } } });\nconst widths = (w) => w.map((p) => ({ pixelSize: p }));\nconst create = {\n  properties: { title: 'Bluffside meeting actions (lab)', locale: 'en_US', timeZone: 'America/Chicago' },\n  sheets: [\n    { properties: { sheetId: 1001, title: 'Manager list', gridProperties: { rowCount: 1000, columnCount: 10, frozenRowCount: 1 } },\n      data: [{ startRow: 0, startColumn: 0, rowData: [{ values: head.map(bold) }], columnMetadata: widths([125, 230, 90, 430, 120, 230, 300, 95, 125, 60]) }] },\n    { properties: { sheetId: 1002, title: 'Everybody list', gridProperties: { rowCount: 1000, columnCount: 5, frozenRowCount: 1 } },\n      data: [{ startRow: 0, startColumn: 0, rowData: [{ values: [{ userEnteredValue: { formulaValue: \"=QUERY('Manager list'!A:I, \\\"select B, C, D, E, F where I = 'Team list'\\\", 1)\" } }] }], columnMetadata: widths([230, 90, 430, 120, 230]) }] },\n  ],\n};\nconst wrap = (sheetId) => ({ repeatCell: { range: { sheetId }, cell: { userEnteredFormat: { wrapStrategy: 'WRAP', verticalAlignment: 'TOP' } },\n  fields: 'userEnteredFormat.wrapStrategy,userEnteredFormat.verticalAlignment' } });\nconst col = (i) => ({ sheetId: 1001, startRowIndex: 1, endRowIndex: 1000, startColumnIndex: i, endColumnIndex: i + 1 });\nconst format = { requests: [\n  wrap(1001), wrap(1002),\n  // Your choice: a dropdown, so nobody has to type the words.\n  { setDataValidation: { range: col(8), rule: { condition: { type: 'ONE_OF_LIST',\n      values: [{ userEnteredValue: 'Team list' }, { userEnteredValue: 'Manager only' }, { userEnteredValue: 'Drop' }] },\n      strict: true, showCustomUi: true } } },\n  // Done: a one-choice dropdown. Not a checkbox: a checkbox column puts FALSE in every empty row,\n  // and Google then adds new rows below row 1000 instead of under the last meeting (found on the first run, 12/19/26).\n  { setDataValidation: { range: col(9), rule: { condition: { type: 'ONE_OF_LIST', values: [{ userEnteredValue: 'Done' }] },\n      strict: true, showCustomUi: true } } },\n] };\nreturn [{ json: { create, format } }];\n"
       },
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
@@ -22,7 +22,7 @@
         240,
         0
       ],
-      "id": "111128e0-099b-4113-9e08-6ee1f3aadcfb",
+      "id": "8b52e2a7-2ba6-49fc-95bf-e148f59c718c",
       "name": "Describe the sheet"
     },
     {
@@ -44,7 +44,7 @@
         480,
         0
       ],
-      "id": "779b9367-3816-44a5-964b-0c54c6f72696",
+      "id": "4a59b966-8b47-4a80-8320-aa482c698e80",
       "name": "Create the sheet",
       "credentials": {
         "googleSheetsOAuth2Api": {
@@ -72,8 +72,8 @@
         720,
         0
       ],
-      "id": "791816b6-f16a-42f5-8555-1dc271ba82b9",
-      "name": "Add dropdown, checkbox and wrapping",
+      "id": "b425603b-fa34-4d68-b571-9aa3a81e16e1",
+      "name": "Add dropdowns and wrapping",
       "credentials": {
         "googleSheetsOAuth2Api": {
           "id": "xgeCKx31xPzqVjxh",
@@ -86,13 +86,13 @@
         "assignments": {
           "assignments": [
             {
-              "id": "a5a25627-a115-4f3e-b1f8-fde311185664",
+              "id": "f50f4098-3d3e-4e7e-b781-25e94025f018",
               "name": "sheet_id",
               "value": "={{ $('Create the sheet').first().json.spreadsheetId }}",
               "type": "string"
             },
             {
-              "id": "c4220ad1-2235-4e5a-b1e3-d25e48d66ac5",
+              "id": "c2db0fd3-bf7a-44ff-b871-9f8f8461d571",
               "name": "sheet_link",
               "value": "={{ $('Create the sheet').first().json.spreadsheetUrl }}",
               "type": "string"
@@ -107,7 +107,7 @@
         960,
         0
       ],
-      "id": "8d400871-46ac-4a9c-9242-979ce038479e",
+      "id": "a3ce0064-8e39-46f7-98ca-b214b1a65638",
       "name": "Show the sheet id and link"
     }
   ],
@@ -138,14 +138,14 @@
       "main": [
         [
           {
-            "node": "Add dropdown, checkbox and wrapping",
+            "node": "Add dropdowns and wrapping",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Add dropdown, checkbox and wrapping": {
+    "Add dropdowns and wrapping": {
       "main": [
         [
           {
