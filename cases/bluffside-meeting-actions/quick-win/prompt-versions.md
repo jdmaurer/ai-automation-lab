@@ -72,4 +72,4 @@ Why: on meeting 4 (a customer meeting), v1.5 got every item right but put John's
 | New rule 10: a line of thanks; our to-dos and the customer's in separate lists | It is a message to a customer, not minutes |
 | New example (a cleaning company and a dental office) | The v1.5 example is a staff meeting |
 
-Rules 1 to 4 and 6 to 8 are word for word from v1.5. Checked 12/20/26 on meeting 4: ChatGPT twice and Copilot once, 22 of 22 each; see runs/customer-v1/run-log.md for slips and limits. Josh approved the wording after the three runs.
+Rules 1 to 4 and 6 to 8 are word for word from v1.5. Checked 12/20/26 on meeting 4: ChatGPT twice and Copilot twice, 22 of 22 each; see runs/customer-v1/run-log.md for slips and limits. Josh approved the wording after the three runs.
