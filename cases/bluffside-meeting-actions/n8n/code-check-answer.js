@@ -18,6 +18,8 @@ if (!finished) {
   try { data = JSON.parse(txt(answerText).replace(/^```(json)?\s*/i, '').replace(/```\s*$/, '')); }
   catch (e) { problem = "The AI's answer could not be read."; }
 }
+// Some models answer with just the list of rows and no wrapper (Gemini did, on the weekly service meeting). Accept both.
+if (!problem && Array.isArray(data)) data = { rows: data };
 if (!problem && (!data || !Array.isArray(data.rows) || data.rows.length === 0)) problem = "The AI's answer had no rows.";
 // Date check, done by code because an AI can write a wrong date that looks right ("Sat 1/21/27" when 1/21/27 is a Thursday).
 // Every "weekday M/D/YY" in a row is checked against the real calendar; a mismatch gets a note for the manager.
