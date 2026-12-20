@@ -22,8 +22,10 @@ const user = 'Meeting date: ' + meetingDate + '\n' + calendar + '\nTranscript:\n
 // Same instructions and same message for either AI service; only the wrapper differs.
 const useGemini = String(s.model).startsWith('gemini');
 const str = { type: 'STRING' };
-const SHAPE = { type: 'OBJECT', required: ['meeting', 'rows'], properties: { meeting: str, rows: { type: 'ARRAY', items: {
-  type: 'OBJECT', required: ['type', 'what'], properties: {
+// propertyOrdering keeps the fields in the same order as the example. Without it Gemini wrote them in A-to-Z order
+// and ran the due date and the check note into the Owner cell (12/20/26).
+const SHAPE = { type: 'OBJECT', required: ['meeting', 'rows'], propertyOrdering: ['meeting', 'rows'], properties: { meeting: str, rows: { type: 'ARRAY', items: {
+  type: 'OBJECT', required: ['type', 'what'], propertyOrdering: ['type', 'what', 'owner', 'due', 'check', 'flag'], properties: {
     type: { type: 'STRING', enum: ['Decision', 'To-do', 'Still open', 'Reminder'] },
     what: str, owner: str, due: str, check: str, flag: str } } } } };
 const request = useGemini
