@@ -2,7 +2,7 @@
 
 What was run: `test-set-meeting-4/meeting-4-customer-meeting-transcript.txt` (34 minutes, about 4,900 words, written by ChatGPT), once, through the published form. Workflow version "v9 gemini-3.8-flash, 5 minute wait 12-20-26": same instructions v1, same model, same schema as run 5; the only change is that the AI call now waits up to 5 minutes instead of 2. n8n run 1229, 1 minute 20 seconds. Rows are saved word for word in `manager-list-rows-meeting-4.csv` (sheet rows 204 to 227).
 
-Order of events: the key (`test-set-meeting-4/answer-key-meeting-4.md`) was committed at 12:48 AM (commit 4ab6455); the run started at 12:49 AM. The key was not changed after the run. Josh had not yet approved the key when the meeting was run; his approval was asked for afterward, and any change he makes to the key means a rescore.
+Order of events: the key (`test-set-meeting-4/answer-key-meeting-4.md`) was committed at 12:48 AM (commit 4ab6455); the run started at 12:49 AM. The key was not changed after the run. Josh had not yet approved the key when the meeting was run. He approved it as written at 1:00 AM, so the score stands as first counted.
 
 ## Score: 22 of 22
 

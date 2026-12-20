@@ -6,7 +6,7 @@ Who wrote it: ChatGPT (chatgpt.com, temporary chat, the default "Instant" model)
 
 Files
 - `meeting-4-customer-meeting-transcript.txt`: ChatGPT's transcript, word for word (SHA-256 d514b368509f4a52b7435fb1e5a83e716dbf12ebf529c3bddb42e137fd41143d). Layout only was changed to match the first three meetings: the timestamp and speaker on one line, the words on the next. 34 minutes, about 4,900 words, 202 turns.
-- `answer-key-meeting-4.md`: the key, committed before the meeting was run. It starts from ChatGPT's own list of what it planted (SHA-256 afdb096e20f0aae40bc991cd6eeff953670647ac4d13e44b7bb70f4fa4578b1d) and was checked line by line against the transcript. The frozen three meetings and answer key v1 are untouched; the 44-of-48 bar is still scored on those alone.
+- `answer-key-meeting-4.md`: the key, committed before the meeting was run. It starts from ChatGPT's own list of what it planted (SHA-256 afdb096e20f0aae40bc991cd6eeff953670647ac4d13e44b7bb70f4fa4578b1d) and was checked line by line against the transcript. The frozen three meetings and answer key v1 are untouched; the 44-of-48 bar is still scored on those alone. Josh approved this key as written on 12/20/26 at 1:00 AM. That was after the run (the plan was before); the key was not changed between the commit, the run and his approval.
 
 The brief sent to ChatGPT
 
