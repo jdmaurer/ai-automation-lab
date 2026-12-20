@@ -9,7 +9,7 @@ const meetingDate = d.toFormat('ccc L/d/yy');   // like Mon 1/11/27
 const transcript = String(form['Transcript'] ?? '').trim();
 if (transcript.length < 200) throw new Error('The transcript is too short to be a meeting.');
 return [{ json: { meeting_date: meetingDate, transcript_chars: transcript.length, request: {
-  model: s.model, temperature: 0, reasoning_effort: 'low',
+  model: s.model, temperature: 0, reasoning_effort: s.thinking,   // low, medium or high: how much the AI works it out first
   response_format: { type: 'json_object' },
   messages: [{ role: 'system', content: INSTRUCTIONS },
              { role: 'user', content: 'Meeting date: ' + meetingDate + '\nTranscript:\n' + transcript }],

@@ -9,7 +9,7 @@
         0,
         0
       ],
-      "id": "989463df-d938-423d-b47d-a36fc060b3fa",
+      "id": "f3cf220b-c0db-5ded-9504-f3d0a3b92c03",
       "name": "Run once to create the sheet"
     },
     {
@@ -22,7 +22,7 @@
         240,
         0
       ],
-      "id": "8b52e2a7-2ba6-49fc-95bf-e148f59c718c",
+      "id": "92c8b5a5-cbf7-5459-9178-dc59cf904b35",
       "name": "Describe the sheet"
     },
     {
@@ -44,7 +44,7 @@
         480,
         0
       ],
-      "id": "4a59b966-8b47-4a80-8320-aa482c698e80",
+      "id": "8b4ea287-b775-5d37-8904-22af4678f1bf",
       "name": "Create the sheet",
       "credentials": {
         "googleSheetsOAuth2Api": {
@@ -72,7 +72,7 @@
         720,
         0
       ],
-      "id": "b425603b-fa34-4d68-b571-9aa3a81e16e1",
+      "id": "d0534ce0-1803-558c-a959-44e6d50ab8f9",
       "name": "Add dropdowns and wrapping",
       "credentials": {
         "googleSheetsOAuth2Api": {
@@ -86,13 +86,13 @@
         "assignments": {
           "assignments": [
             {
-              "id": "f50f4098-3d3e-4e7e-b781-25e94025f018",
+              "id": "37ed542f-b616-5198-90a7-ac8bde424764",
               "name": "sheet_id",
               "value": "={{ $('Create the sheet').first().json.spreadsheetId }}",
               "type": "string"
             },
             {
-              "id": "c2db0fd3-bf7a-44ff-b871-9f8f8461d571",
+              "id": "2596e29c-1b50-5d3b-91d1-3427eeaddf9d",
               "name": "sheet_link",
               "value": "={{ $('Create the sheet').first().json.spreadsheetUrl }}",
               "type": "string"
@@ -107,7 +107,7 @@
         960,
         0
       ],
-      "id": "a3ce0064-8e39-46f7-98ca-b214b1a65638",
+      "id": "44a4ddbc-1fcb-5ed7-a604-fecdf6fb8dce",
       "name": "Show the sheet id and link"
     }
   ],

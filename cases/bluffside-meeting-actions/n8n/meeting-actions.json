@@ -27,22 +27,28 @@
         0,
         300
       ],
-      "id": "e4019267-a711-4cd4-adf9-b22852a28cbc",
+      "id": "cc69d475-86fa-57fe-a6aa-f253e6b7faf0",
       "name": "Meeting form",
-      "webhookId": "f7a0fcb2-d8ca-40b9-add6-4a1780bb235a"
+      "webhookId": "4013a20a-f867-4820-8e2e-09dd8955714d"
     },
     {
       "parameters": {
         "assignments": {
           "assignments": [
             {
-              "id": "963fd874-510c-4328-a8eb-a43ae3e5176e",
+              "id": "53744681-c55a-54c1-b84a-7ae8a549a921",
               "name": "model",
               "value": "openai/gpt-oss-120b",
               "type": "string"
             },
             {
-              "id": "1fbec8f4-f3fe-40f2-aa56-8f7a94f82cb6",
+              "id": "0385b41e-4cb5-5c52-bbc2-8236c83b3ade",
+              "name": "thinking",
+              "value": "medium",
+              "type": "string"
+            },
+            {
+              "id": "a3e878af-c497-52d6-ac3e-033c3d087774",
               "name": "sheet_id",
               "value": "1vW05X1tdeDrPm4D64XGIXNPlAZUYtpstp0LyzjmaPrQ",
               "type": "string"
@@ -57,12 +63,12 @@
         240,
         300
       ],
-      "id": "32de7fd9-9cf1-4f3e-8845-a03e0fa9d1fe",
+      "id": "55365e64-743e-5e8c-9c70-c0556cfe1b6e",
       "name": "Settings"
     },
     {
       "parameters": {
-        "jsCode": "// Build the one request sent to the AI. The instructions are word for word from n8n/instructions-v1.txt.\n// The weekday is worked out here, by code, so the AI starts its date math from a day that is known to be right.\nconst INSTRUCTIONS = \"List the decisions, to-dos and open questions from this meeting's transcript, one row each. A manager will read each row once and choose whether it goes on the team's task list. Include every decision and to-do, each said only once. A decision that is just one person's job is only a To-do. Still open holds only what has no to-do. Give a to-do's reason inside the to-do, in a few words.\\n\\nRules\\n1. Use only names and dates that were said. Otherwise write Unclear or No date said, and explain each Unclear in that row's check. With no speaker names, name an owner only when a name is said out loud.\\n2. If a plan changed, give where it ended up and note the change.\\n3. Ideas nobody agreed to go under Still open. Reminders of existing rules are Reminder rows.\\n4. Leave out small talk, jokes, and personal, family or health details. If someone will be out, say only that. A real to-do said during small talk still counts.\\n5. Pay, a problem with one person's work, or anything said to keep quiet stays in, with SENSITIVE in that row's flag. Flag nothing else.\\n6. Write dates like Fri 3/5/27, worked out from the meeting date, then the words said.\\n7. Fill a row's check only with what the manager must fix or confirm. Don't repeat what the row already says.\\n\\nThe example is from a different company. Copy its layout and its short, plain style, never its content. Answer with JSON only.\\n\\nEXAMPLE\\n\\n{\\\"meeting\\\":\\\"Office staff meeting, Tue 3/2/27\\\",\\\"rows\\\":[\\n{\\\"type\\\":\\\"Decision\\\",\\\"what\\\":\\\"Saturday hours start Sat 4/3/27. (First said 3/20/27; changed later in the meeting.)\\\"},\\n{\\\"type\\\":\\\"Decision\\\",\\\"what\\\":\\\"Keep the current phone vendor through June.\\\"},\\n{\\\"type\\\":\\\"Decision\\\",\\\"what\\\":\\\"New front-desk hires start at $19 an hour.\\\",\\\"flag\\\":\\\"SENSITIVE\\\"},\\n{\\\"type\\\":\\\"To-do\\\",\\\"what\\\":\\\"Post the Saturday schedule.\\\",\\\"owner\\\":\\\"Pat\\\",\\\"due\\\":\\\"Fri 3/5/27 (said \\\\\\\"by Friday\\\\\\\")\\\"},\\n{\\\"type\\\":\\\"To-do\\\",\\\"what\\\":\\\"Call the sign shop about the door sign.\\\",\\\"owner\\\":\\\"Unclear\\\",\\\"due\\\":\\\"No date said\\\",\\\"check\\\":\\\"Lee and Sam both offered; nobody settled it.\\\"},\\n{\\\"type\\\":\\\"To-do\\\",\\\"what\\\":\\\"Send the customer survey.\\\",\\\"owner\\\":\\\"Sam\\\",\\\"due\\\":\\\"week of Mon 3/8/27 (said \\\\\\\"next week\\\\\\\")\\\",\\\"check\\\":\\\"No day was said. Pick one.\\\"},\\n{\\\"type\\\":\\\"To-do\\\",\\\"what\\\":\\\"Get the mileage log from Chris.\\\",\\\"owner\\\":\\\"Lee\\\",\\\"due\\\":\\\"Mon 3/8/27 (said \\\\\\\"Monday\\\\\\\")\\\",\\\"check\\\":\\\"Chris wasn't at the meeting and may not know.\\\"},\\n{\\\"type\\\":\\\"To-do\\\",\\\"what\\\":\\\"Cover the front desk while Lee is out.\\\",\\\"owner\\\":\\\"Sam\\\",\\\"due\\\":\\\"Thu 3/4/27 (said \\\\\\\"Thursday\\\\\\\")\\\"},\\n{\\\"type\\\":\\\"Still open\\\",\\\"what\\\":\\\"A second van: raised, no decision.\\\"},\\n{\\\"type\\\":\\\"Reminder\\\",\\\"what\\\":\\\"Lock the supply room at the end of the day.\\\"}\\n]}\\n\\nEND OF EXAMPLE\";\nconst form = $('Meeting form').first().json;\nconst s = $('Settings').first().json;\nconst d = DateTime.fromISO(String(form['Meeting date'] ?? '').slice(0, 10), { zone: 'America/Chicago' });\nif (!d.isValid) throw new Error('The meeting date is not a date: ' + form['Meeting date']);\nconst meetingDate = d.toFormat('ccc L/d/yy');   // like Mon 1/11/27\nconst transcript = String(form['Transcript'] ?? '').trim();\nif (transcript.length < 200) throw new Error('The transcript is too short to be a meeting.');\nreturn [{ json: { meeting_date: meetingDate, transcript_chars: transcript.length, request: {\n  model: s.model, temperature: 0, reasoning_effort: 'low',\n  response_format: { type: 'json_object' },\n  messages: [{ role: 'system', content: INSTRUCTIONS },\n             { role: 'user', content: 'Meeting date: ' + meetingDate + '\\nTranscript:\\n' + transcript }],\n} } }];\n"
+        "jsCode": "// Build the one request sent to the AI. The instructions are word for word from n8n/instructions-v1.txt.\n// The weekday is worked out here, by code, so the AI starts its date math from a day that is known to be right.\nconst INSTRUCTIONS = \"List the decisions, to-dos and open questions from this meeting's transcript, one row each. A manager will read each row once and choose whether it goes on the team's task list. Include every decision and to-do, each said only once. A decision that is just one person's job is only a To-do. Still open holds only what has no to-do. Give a to-do's reason inside the to-do, in a few words.\\n\\nRules\\n1. Use only names and dates that were said. Otherwise write Unclear or No date said, and explain each Unclear in that row's check. With no speaker names, name an owner only when a name is said out loud.\\n2. If a plan changed, give where it ended up and note the change.\\n3. Ideas nobody agreed to go under Still open. Reminders of existing rules are Reminder rows.\\n4. Leave out small talk, jokes, and personal, family or health details. If someone will be out, say only that. A real to-do said during small talk still counts.\\n5. Pay, a problem with one person's work, or anything said to keep quiet stays in, with SENSITIVE in that row's flag. Flag nothing else.\\n6. Write dates like Fri 3/5/27, worked out from the meeting date, then the words said.\\n7. Fill a row's check only with what the manager must fix or confirm. Don't repeat what the row already says.\\n\\nThe example is from a different company. Copy its layout and its short, plain style, never its content. Answer with JSON only.\\n\\nEXAMPLE\\n\\n{\\\"meeting\\\":\\\"Office staff meeting, Tue 3/2/27\\\",\\\"rows\\\":[\\n{\\\"type\\\":\\\"Decision\\\",\\\"what\\\":\\\"Saturday hours start Sat 4/3/27. (First said 3/20/27; changed later in the meeting.)\\\"},\\n{\\\"type\\\":\\\"Decision\\\",\\\"what\\\":\\\"Keep the current phone vendor through June.\\\"},\\n{\\\"type\\\":\\\"Decision\\\",\\\"what\\\":\\\"New front-desk hires start at $19 an hour.\\\",\\\"flag\\\":\\\"SENSITIVE\\\"},\\n{\\\"type\\\":\\\"To-do\\\",\\\"what\\\":\\\"Post the Saturday schedule.\\\",\\\"owner\\\":\\\"Pat\\\",\\\"due\\\":\\\"Fri 3/5/27 (said \\\\\\\"by Friday\\\\\\\")\\\"},\\n{\\\"type\\\":\\\"To-do\\\",\\\"what\\\":\\\"Call the sign shop about the door sign.\\\",\\\"owner\\\":\\\"Unclear\\\",\\\"due\\\":\\\"No date said\\\",\\\"check\\\":\\\"Lee and Sam both offered; nobody settled it.\\\"},\\n{\\\"type\\\":\\\"To-do\\\",\\\"what\\\":\\\"Send the customer survey.\\\",\\\"owner\\\":\\\"Sam\\\",\\\"due\\\":\\\"week of Mon 3/8/27 (said \\\\\\\"next week\\\\\\\")\\\",\\\"check\\\":\\\"No day was said. Pick one.\\\"},\\n{\\\"type\\\":\\\"To-do\\\",\\\"what\\\":\\\"Get the mileage log from Chris.\\\",\\\"owner\\\":\\\"Lee\\\",\\\"due\\\":\\\"Mon 3/8/27 (said \\\\\\\"Monday\\\\\\\")\\\",\\\"check\\\":\\\"Chris wasn't at the meeting and may not know.\\\"},\\n{\\\"type\\\":\\\"To-do\\\",\\\"what\\\":\\\"Cover the front desk while Lee is out.\\\",\\\"owner\\\":\\\"Sam\\\",\\\"due\\\":\\\"Thu 3/4/27 (said \\\\\\\"Thursday\\\\\\\")\\\"},\\n{\\\"type\\\":\\\"Still open\\\",\\\"what\\\":\\\"A second van: raised, no decision.\\\"},\\n{\\\"type\\\":\\\"Reminder\\\",\\\"what\\\":\\\"Lock the supply room at the end of the day.\\\"}\\n]}\\n\\nEND OF EXAMPLE\";\nconst form = $('Meeting form').first().json;\nconst s = $('Settings').first().json;\nconst d = DateTime.fromISO(String(form['Meeting date'] ?? '').slice(0, 10), { zone: 'America/Chicago' });\nif (!d.isValid) throw new Error('The meeting date is not a date: ' + form['Meeting date']);\nconst meetingDate = d.toFormat('ccc L/d/yy');   // like Mon 1/11/27\nconst transcript = String(form['Transcript'] ?? '').trim();\nif (transcript.length < 200) throw new Error('The transcript is too short to be a meeting.');\nreturn [{ json: { meeting_date: meetingDate, transcript_chars: transcript.length, request: {\n  model: s.model, temperature: 0, reasoning_effort: s.thinking,   // low, medium or high: how much the AI works it out first\n  response_format: { type: 'json_object' },\n  messages: [{ role: 'system', content: INSTRUCTIONS },\n             { role: 'user', content: 'Meeting date: ' + meetingDate + '\\nTranscript:\\n' + transcript }],\n} } }];\n"
       },
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
@@ -70,7 +76,7 @@
         480,
         300
       ],
-      "id": "81f0b668-3e40-40c3-b55c-aa01c007953d",
+      "id": "35b8e5ab-c380-50df-a32e-a7b20bfb3d5b",
       "name": "Build the AI request"
     },
     {
@@ -92,7 +98,7 @@
         720,
         300
       ],
-      "id": "a7af2fcc-a966-41f0-a279-8d108289fa80",
+      "id": "44d269ac-5e66-5232-8fb5-34eb8d61be77",
       "name": "List decisions and to-dos (Groq)",
       "credentials": {
         "groqApi": {
@@ -112,7 +118,7 @@
         960,
         200
       ],
-      "id": "dac1512e-6f4a-4656-9b2b-bed3cdb41f71",
+      "id": "363c7b09-61b0-5831-9878-5771c81c65d1",
       "name": "Check the AI's answer"
     },
     {
@@ -125,7 +131,7 @@
         960,
         520
       ],
-      "id": "0c6ee307-6b75-4bb9-8978-c429b549da60",
+      "id": "c4cf270f-18b9-5d59-b894-4a92a6072383",
       "name": "Note the AI failure"
     },
     {
@@ -139,7 +145,7 @@
           },
           "conditions": [
             {
-              "id": "e62f4736-b6c2-4e2f-93d4-12c627a555d6",
+              "id": "dbd93bb4-60f8-5edd-a60c-73fea5f836b8",
               "leftValue": "={{ $json.ok }}",
               "rightValue": "",
               "operator": {
@@ -159,7 +165,7 @@
         1200,
         200
       ],
-      "id": "ee709e81-0d7a-41e5-8ea9-72136650e546",
+      "id": "66e4dd77-8ee2-59dd-91c3-b15cd0c0300b",
       "name": "Complete answer?"
     },
     {
@@ -172,7 +178,7 @@
         1440,
         100
       ],
-      "id": "4475256a-63a4-4684-9968-477fb824c7a8",
+      "id": "01372542-7f52-58d9-aa44-8cd80ffa4cc6",
       "name": "Make sheet rows"
     },
     {
@@ -194,7 +200,7 @@
         1680,
         100
       ],
-      "id": "9907c0bf-7f7f-4eb7-bf6e-f5974919f839",
+      "id": "a7683422-8e41-58eb-b881-9a05f9bd44a2",
       "name": "Add rows to Manager list",
       "credentials": {
         "googleSheetsOAuth2Api": {
@@ -217,7 +223,7 @@
         1920,
         100
       ],
-      "id": "5671663a-4694-4632-a623-d43c105d0aac",
+      "id": "9c9a84f8-9605-58b0-a74e-a88afb02aad2",
       "name": "Show what was added"
     },
     {
@@ -230,7 +236,7 @@
         1440,
         420
       ],
-      "id": "0a5f9ce1-d764-480a-9255-9361166d16a5",
+      "id": "97c3552c-9985-5e25-a105-7814c7e9c8a5",
       "name": "Write the failure email"
     },
     {
@@ -250,7 +256,7 @@
         1680,
         420
       ],
-      "id": "12e583ba-23cc-4bc3-b8c5-c061b2e50d13",
+      "id": "b6680b0e-5364-5ba3-a225-a361d5bce707",
       "name": "Email the failure",
       "credentials": {
         "smtp": {
@@ -274,7 +280,7 @@
         1920,
         420
       ],
-      "id": "346e7465-b944-4a3d-ac12-3ea3fe9e9fc2",
+      "id": "5f739ae8-93aa-55df-b0f7-2743dfe65b6d",
       "name": "Show: nothing was added"
     }
   ],

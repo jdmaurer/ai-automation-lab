@@ -12,7 +12,8 @@ Run: SHEET_ID=<id from the setup run> python3 build_meeting_actions.py
 import json, os, uuid
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-SHEET_ID = os.environ.get("SHEET_ID", "PASTE_SHEET_ID_AFTER_SETUP")
+SHEET_ID = os.environ.get("SHEET_ID", "1vW05X1tdeDrPm4D64XGIXNPlAZUYtpstp0LyzjmaPrQ")   # created by the setup run, 12/19/26
+THINKING = os.environ.get("THINKING", "medium")   # run 1 used low (35 of 48); see runs/
 INSTRUCTIONS = open(os.path.join(HERE, "instructions-v1.txt"), encoding="utf-8").read().strip()
 GROQ = {"groqApi": {"id": "LXrfCFEVvItUzLgJ", "name": "Groq account"}}
 SHEETS = {"googleSheetsOAuth2Api": {"id": "xgeCKx31xPzqVjxh", "name": "Google Sheets - Kettle Creek Lab"}}
@@ -20,8 +21,13 @@ SMTP = {"smtp": {"id": "oIqbR0ED5HuGWnL9", "name": "Gmail SMTP - alerts"}}
 SETTINGS = {"executionOrder": "v1", "timezone": "America/Chicago"}
 
 
+_seq = [0]
+
+
 def nid():
-    return str(uuid.uuid4())
+    # Same ids on every build, so a rebuild doesn't look like a change.
+    _seq[0] += 1
+    return str(uuid.uuid5(uuid.NAMESPACE_URL, "bluffside-meeting-actions/" + str(_seq[0])))
 
 
 def node(name, typ, ver, pos, params, **extra):
@@ -117,7 +123,7 @@ const meetingDate = d.toFormat('ccc L/d/yy');   // like Mon 1/11/27
 const transcript = String(form['Transcript'] ?? '').trim();
 if (transcript.length < 200) throw new Error('The transcript is too short to be a meeting.');
 return [{ json: { meeting_date: meetingDate, transcript_chars: transcript.length, request: {
-  model: s.model, temperature: 0, reasoning_effort: 'low',
+  model: s.model, temperature: 0, reasoning_effort: s.thinking,   // low, medium or high: how much the AI works it out first
   response_format: { type: 'json_object' },
   messages: [{ role: 'system', content: INSTRUCTIONS },
              { role: 'user', content: 'Meeting date: ' + meetingDate + '\nTranscript:\n' + transcript }],
@@ -201,9 +207,10 @@ nodes = [
         "formFields": {"values": [
             {"fieldLabel": "Meeting date", "fieldType": "date", "requiredField": True},
             {"fieldLabel": "Transcript", "fieldType": "textarea", "requiredField": True}]},
-        "options": {}}, webhookId=str(uuid.uuid4())),
+        "options": {}}, webhookId="4013a20a-f867-4820-8e2e-09dd8955714d"),
     node("Settings", "n8n-nodes-base.set", 3.4, [240, 300], {"assignments": {"assignments": [
         {"id": nid(), "name": "model", "value": "openai/gpt-oss-120b", "type": "string"},
+        {"id": nid(), "name": "thinking", "value": THINKING, "type": "string"},
         {"id": nid(), "name": "sheet_id", "value": SHEET_ID, "type": "string"}]}, "options": {}}),
     node("Build the AI request", "n8n-nodes-base.code", 2, [480, 300], {"jsCode": BUILD_JS}),
     node("List decisions and to-dos (Groq)", "n8n-nodes-base.httpRequest", 4.2, [720, 300], {
