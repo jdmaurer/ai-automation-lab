@@ -25,3 +25,19 @@ What this does not cover:
 - Sharing itself wasn't tested with a second Google account. The safety rests on how Google Sheets works: a viewer of the team file sees only what its formula shows and can't open the manager file.
 - Per Google's help page for IMPORTRANGE, once access is allowed, any EDITOR of the team file can pull any part of the manager file. Staff must only ever be viewers of the team file. This is in the runbook.
 - How fast the team file updates when nobody has it open was not measured; on a reload it was within 30 seconds here.
+
+## Done on the team file, and the preview tab renamed (12/20/26, about 4 PM)
+
+Why: found in the second runbook double-check. Done showed only on the manager's tab, so staff would keep seeing finished to-dos as open. And the manager file's preview tab was still named Everybody list, which invites sharing the manager's file. Josh chose to fix both.
+
+Run once in n8n: fix-show-done-12-20-26.json ("Bluffside - Show Done to the team (one-off, 12-20-26)"). It renamed the preview tab to Team preview, gave it and the team file a sixth column, and put new formulas with Done in A1 of both. Its last step, test data only, marked Rachel's spreadsheet to-do (sheet row 214) Done. The builder now makes new files this way, so a fresh setup matches. The pre-run table was shown to Josh before the run.
+
+| Check | Expected | Result |
+|---|---|---|
+| Team file columns | Meeting, Type, What, Owner, Due, Done | Yes |
+| Team file rows | Still 18 | 18 (team-file-after-show-done.csv) |
+| Done on the team file | Only Rachel's spreadsheet to-do | Only that row shows Done |
+| Manager file tab name | Team preview | Yes, with the new formula (select B to F and J) |
+| New "Allow access" needed | No | None asked for |
+
+Not checked separately: the Team preview tab's rows. It runs the same query on the same data as the team file, which was checked.
