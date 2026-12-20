@@ -10,7 +10,7 @@ Who this is for: Dana Lindgren, Office Manager, who reviews what staff ask, and 
 | Bluffside - Ask the handbook | Checks for an emergency first, removes files the person may not see, finds the right handbook sections, asks the AI, checks the answer, and logs it |
 | Bluffside - Load handbook | Rebuilds the search index from the handbook files. Run it after any handbook change |
 | bluffside ask log (n8n data table) | Every question, who asked, the answer, the files used, and whether it needs follow-up |
-| Bluffside - Alerts (published) | Emails the alerts inbox if Ask the handbook or Question form crashes |
+| Bluffside - Alerts (published) | Emails the alerts inbox if Ask the handbook, Question form or Meeting actions crashes |
 
 Two things must be running: n8n, and Ollama, which powers the search. If either is off, questions fail.
 
@@ -35,6 +35,8 @@ Two things must be running: n8n, and Ollama, which powers the search. If either 
 ## If the crash email arrives
 
 The email names the workflow, the run and the step where it stopped. The person who asked got no answer, and the question may be missing from the log. First check that n8n and Ollama are running, then open the run (n8n, Executions) and fix the cause. There is no email for a quiet day: no questions isn't a problem for this assistant.
+
+A crash email about Bluffside - Meeting actions is covered in that workflow's runbook.
 
 ## Changing the handbook
 

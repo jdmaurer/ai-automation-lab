@@ -9,7 +9,7 @@ Who this is for: the manager who pastes in a meeting and decides what goes on th
 | Bluffside - Meeting actions (v9, published) | A form takes one meeting's date and transcript. The AI lists every decision, to-do, open question and reminder, one row each. Code checks the answer, then adds the rows to the manager list. Nothing goes to staff |
 | Bluffside meeting actions (lab), a Google Sheet | The manager's file. Manager list tab: every row. Team preview tab: what the team's file will show. Never share this file with staff |
 | Bluffside team list (lab), a Google Sheet | The team's file. Shows only the rows the manager marked Team list (meeting, type, what, owner, due, done), pulled in by a formula. Staff get this one, as viewers only |
-| Failure email | Goes to the alerts inbox when a meeting could not be added, with the reason and the run number |
+| Failure emails | Two kinds go to the alerts inbox. "Bluffside meeting list: a meeting was not added" when the AI's answer couldn't be used; nothing was written. "Bluffside meeting actions crashed" when the workflow stopped partway; sent by Bluffside - Alerts, with the run and the step where it stopped |
 | Customer notes prompt (outside n8n) | For a meeting with a customer: paste it into Copilot or ChatGPT to get notes ready to send. See "Customer meetings" below |
 
 ## Once, at the start (manager)
@@ -42,7 +42,8 @@ Mistakes from testing, most likely first:
 |---|---|---|
 | "Added to the manager list" | The rows are on the sheet | Steps 3 to 5 above |
 | "Nothing was added", and an email to the alerts inbox | The AI failed, found nothing to list, or its answer was cut off or couldn't be read. Nothing was written | Try again in a few minutes. If it fails again, the maintainer opens the run named in the email (n8n, Executions) |
-| An error page, or the page never finishes | The workflow stopped partway. In the lab, the usual cause is an expired Google Sheets sign-in (see Connections). No email is sent for this yet | Look at the bottom of the manager list before submitting again: the rows may already be there |
+| A "Problem submitting response" page | The workflow stopped partway. In the lab, the usual cause is an expired Google Sheets sign-in (see Connections). The maintainer gets a crash email naming the run and the step where it stopped | Look at the bottom of the manager list before submitting again: the rows may already be there. The maintainer opens the run named in the email (n8n, Executions) |
+| The page is still waiting after 10 minutes | n8n may have stopped mid-run. No email is sent for this | Maintainer: check that n8n is running. Then look at the bottom of the manager list before submitting again |
 | The form won't open | n8n isn't running, or the form address changed | Maintainer: start n8n, or send the current address |
 
 ## Customer meetings
@@ -111,4 +112,4 @@ Few fixes and nothing missing means the list can be trusted with a quick read. M
 
 ## Lab setup
 
-The workflow maintainer is Josh. n8n runs on his laptop at http://localhost:5678, started with n8n.cmd; if that window is closed, nothing runs. The form address changes whenever the workflow is replaced from a file, so take it from the Meeting form step. Failure emails go to jdmaurerlabsalerts@gmail.com. The team's file was made once by "Bluffside - Team file setup (one-off)"; its formula is QUERY over IMPORTRANGE of the Manager list, connected with Google's one-time "Allow access" (12/20/26). A client would run n8n on a hosted server.
+The workflow maintainer is Josh. n8n runs on his laptop at http://localhost:5678, started with n8n.cmd; if that window is closed, nothing runs. The form address changes whenever the workflow is replaced from a file, so take it from the Meeting form step. Failure emails go to jdmaurerlabsalerts@gmail.com. The team's file was made once by "Bluffside - Team file setup (one-off)"; its formula is QUERY over IMPORTRANGE of the Manager list, connected with Google's one-time "Allow access" (12/20/26). A client would run n8n on a hosted server. The workflow's error setting points to Bluffside - Alerts. Pasting the workflow's steps in from a file doesn't bring this setting along, so set it again after any replace: workflow menu, Settings, Error Workflow.
