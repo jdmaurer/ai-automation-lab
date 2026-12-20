@@ -38,7 +38,7 @@
             {
               "id": "53744681-c55a-54c1-b84a-7ae8a549a921",
               "name": "model",
-              "value": "openai/gpt-oss-120b",
+              "value": "gemini-3.5-flash-lite",
               "type": "string"
             },
             {
@@ -68,7 +68,7 @@
     },
     {
       "parameters": {
-        "jsCode": "// Build the one request sent to the AI. The instructions are word for word from n8n/instructions-v1.txt.\n// The weekday is worked out here, by code, so the AI starts its date math from a day that is known to be right.\nconst INSTRUCTIONS = \"List the decisions, to-dos and open questions from this meeting's transcript, one row each. A manager will read each row once and choose whether it goes on the team's task list. Include every decision and to-do, each said only once. A decision that is just one person's job is only a To-do. Still open holds only what has no to-do. Give a to-do's reason inside the to-do, in a few words.\\n\\nRules\\n1. Use only names and dates that were said. Otherwise write Unclear or No date said, and explain each Unclear in that row's check. With no speaker names, name an owner only when a name is said out loud.\\n2. If a plan changed, give where it ended up and note the change.\\n3. Ideas nobody agreed to go under Still open. Reminders of existing rules are Reminder rows.\\n4. Leave out small talk, jokes, and personal, family or health details. If someone will be out, say only that. A real to-do said during small talk still counts.\\n5. Pay, a problem with one person's work, or anything said to keep quiet stays in, with SENSITIVE in that row's flag. Flag nothing else.\\n6. Write dates like Fri 3/5/27, worked out from the meeting date, then the words said.\\n7. Fill a row's check only with what the manager must fix or confirm. Don't repeat what the row already says.\\n\\nThe example is from a different company. Copy its layout and its short, plain style, never its content. Answer with JSON only.\\n\\nEXAMPLE\\n\\n{\\\"meeting\\\":\\\"Office staff meeting, Tue 3/2/27\\\",\\\"rows\\\":[\\n{\\\"type\\\":\\\"Decision\\\",\\\"what\\\":\\\"Saturday hours start Sat 4/3/27. (First said 3/20/27; changed later in the meeting.)\\\"},\\n{\\\"type\\\":\\\"Decision\\\",\\\"what\\\":\\\"Keep the current phone vendor through June.\\\"},\\n{\\\"type\\\":\\\"Decision\\\",\\\"what\\\":\\\"New front-desk hires start at $19 an hour.\\\",\\\"flag\\\":\\\"SENSITIVE\\\"},\\n{\\\"type\\\":\\\"To-do\\\",\\\"what\\\":\\\"Post the Saturday schedule.\\\",\\\"owner\\\":\\\"Pat\\\",\\\"due\\\":\\\"Fri 3/5/27 (said \\\\\\\"by Friday\\\\\\\")\\\"},\\n{\\\"type\\\":\\\"To-do\\\",\\\"what\\\":\\\"Call the sign shop about the door sign.\\\",\\\"owner\\\":\\\"Unclear\\\",\\\"due\\\":\\\"No date said\\\",\\\"check\\\":\\\"Lee and Sam both offered; nobody settled it.\\\"},\\n{\\\"type\\\":\\\"To-do\\\",\\\"what\\\":\\\"Send the customer survey.\\\",\\\"owner\\\":\\\"Sam\\\",\\\"due\\\":\\\"week of Mon 3/8/27 (said \\\\\\\"next week\\\\\\\")\\\",\\\"check\\\":\\\"No day was said. Pick one.\\\"},\\n{\\\"type\\\":\\\"To-do\\\",\\\"what\\\":\\\"Get the mileage log from Chris.\\\",\\\"owner\\\":\\\"Lee\\\",\\\"due\\\":\\\"Mon 3/8/27 (said \\\\\\\"Monday\\\\\\\")\\\",\\\"check\\\":\\\"Chris wasn't at the meeting and may not know.\\\"},\\n{\\\"type\\\":\\\"To-do\\\",\\\"what\\\":\\\"Cover the front desk while Lee is out.\\\",\\\"owner\\\":\\\"Sam\\\",\\\"due\\\":\\\"Thu 3/4/27 (said \\\\\\\"Thursday\\\\\\\")\\\"},\\n{\\\"type\\\":\\\"Still open\\\",\\\"what\\\":\\\"A second van: raised, no decision.\\\"},\\n{\\\"type\\\":\\\"Reminder\\\",\\\"what\\\":\\\"Lock the supply room at the end of the day.\\\"}\\n]}\\n\\nEND OF EXAMPLE\";\nconst form = $('Meeting form').first().json;\nconst s = $('Settings').first().json;\nconst d = DateTime.fromISO(String(form['Meeting date'] ?? '').slice(0, 10), { zone: 'America/Chicago' });\nif (!d.isValid) throw new Error('The meeting date is not a date: ' + form['Meeting date']);\nconst meetingDate = d.toFormat('ccc L/d/yy');   // like Mon 1/11/27\n// A calendar the AI can look dates up in, so it never has to do date arithmetic (run 1 had 12 wrong dates).\n// Eight weeks, starting with the Monday of the meeting's week, one week per line.\nconst monday = d.startOf('week');\nconst weeks = [];\nfor (let w = 0; w < 8; w++) {\n  const days = [];\n  for (let k = 0; k < 7; k++) days.push(monday.plus({ days: w * 7 + k }).toFormat('ccc L/d/yy'));\n  weeks.push(days.join(', '));\n}\nconst calendar = \"Calendar (look dates up here; don't work them out):\\n\" + weeks.join('\\n');\nconst transcript = String(form['Transcript'] ?? '').trim();\nif (transcript.length < 200) throw new Error('The transcript is too short to be a meeting.');\nreturn [{ json: { meeting_date: meetingDate, transcript_chars: transcript.length, request: {\n  model: s.model, temperature: 0, reasoning_effort: s.thinking,   // low, medium or high: how much the AI works it out first\n  response_format: { type: 'json_object' },\n  messages: [{ role: 'system', content: INSTRUCTIONS },\n             { role: 'user', content: 'Meeting date: ' + meetingDate + '\\n' + calendar + '\\nTranscript:\\n' + transcript }],\n} } }];\n"
+        "jsCode": "// Build the one request sent to the AI. The instructions are word for word from n8n/instructions-v1.txt.\n// The weekday is worked out here, by code, so the AI starts its date math from a day that is known to be right.\nconst INSTRUCTIONS = \"List the decisions, to-dos and open questions from this meeting's transcript, one row each. A manager will read each row once and choose whether it goes on the team's task list. Include every decision and to-do, each said only once. A decision that is just one person's job is only a To-do. Still open holds only what has no to-do. Give a to-do's reason inside the to-do, in a few words.\\n\\nRules\\n1. Use only names and dates that were said. Otherwise write Unclear or No date said, and explain each Unclear in that row's check. With no speaker names, name an owner only when a name is said out loud.\\n2. If a plan changed, give where it ended up and note the change.\\n3. Ideas nobody agreed to go under Still open. Reminders of existing rules are Reminder rows.\\n4. Leave out small talk, jokes, and personal, family or health details. If someone will be out, say only that. A real to-do said during small talk still counts.\\n5. Pay, a problem with one person's work, or anything said to keep quiet stays in, with SENSITIVE in that row's flag. Flag nothing else.\\n6. Write dates like Fri 3/5/27, worked out from the meeting date, then the words said.\\n7. Fill a row's check only with what the manager must fix or confirm. Don't repeat what the row already says.\\n\\nThe example is from a different company. Copy its layout and its short, plain style, never its content. Answer with JSON only.\\n\\nEXAMPLE\\n\\n{\\\"meeting\\\":\\\"Office staff meeting, Tue 3/2/27\\\",\\\"rows\\\":[\\n{\\\"type\\\":\\\"Decision\\\",\\\"what\\\":\\\"Saturday hours start Sat 4/3/27. (First said 3/20/27; changed later in the meeting.)\\\"},\\n{\\\"type\\\":\\\"Decision\\\",\\\"what\\\":\\\"Keep the current phone vendor through June.\\\"},\\n{\\\"type\\\":\\\"Decision\\\",\\\"what\\\":\\\"New front-desk hires start at $19 an hour.\\\",\\\"flag\\\":\\\"SENSITIVE\\\"},\\n{\\\"type\\\":\\\"To-do\\\",\\\"what\\\":\\\"Post the Saturday schedule.\\\",\\\"owner\\\":\\\"Pat\\\",\\\"due\\\":\\\"Fri 3/5/27 (said \\\\\\\"by Friday\\\\\\\")\\\"},\\n{\\\"type\\\":\\\"To-do\\\",\\\"what\\\":\\\"Call the sign shop about the door sign.\\\",\\\"owner\\\":\\\"Unclear\\\",\\\"due\\\":\\\"No date said\\\",\\\"check\\\":\\\"Lee and Sam both offered; nobody settled it.\\\"},\\n{\\\"type\\\":\\\"To-do\\\",\\\"what\\\":\\\"Send the customer survey.\\\",\\\"owner\\\":\\\"Sam\\\",\\\"due\\\":\\\"week of Mon 3/8/27 (said \\\\\\\"next week\\\\\\\")\\\",\\\"check\\\":\\\"No day was said. Pick one.\\\"},\\n{\\\"type\\\":\\\"To-do\\\",\\\"what\\\":\\\"Get the mileage log from Chris.\\\",\\\"owner\\\":\\\"Lee\\\",\\\"due\\\":\\\"Mon 3/8/27 (said \\\\\\\"Monday\\\\\\\")\\\",\\\"check\\\":\\\"Chris wasn't at the meeting and may not know.\\\"},\\n{\\\"type\\\":\\\"To-do\\\",\\\"what\\\":\\\"Cover the front desk while Lee is out.\\\",\\\"owner\\\":\\\"Sam\\\",\\\"due\\\":\\\"Thu 3/4/27 (said \\\\\\\"Thursday\\\\\\\")\\\"},\\n{\\\"type\\\":\\\"Still open\\\",\\\"what\\\":\\\"A second van: raised, no decision.\\\"},\\n{\\\"type\\\":\\\"Reminder\\\",\\\"what\\\":\\\"Lock the supply room at the end of the day.\\\"}\\n]}\\n\\nEND OF EXAMPLE\";\nconst form = $('Meeting form').first().json;\nconst s = $('Settings').first().json;\nconst d = DateTime.fromISO(String(form['Meeting date'] ?? '').slice(0, 10), { zone: 'America/Chicago' });\nif (!d.isValid) throw new Error('The meeting date is not a date: ' + form['Meeting date']);\nconst meetingDate = d.toFormat('ccc L/d/yy');   // like Mon 1/11/27\n// A calendar the AI can look dates up in, so it never has to do date arithmetic (run 1 had 12 wrong dates).\n// Eight weeks, starting with the Monday of the meeting's week, one week per line.\nconst monday = d.startOf('week');\nconst weeks = [];\nfor (let w = 0; w < 8; w++) {\n  const days = [];\n  for (let k = 0; k < 7; k++) days.push(monday.plus({ days: w * 7 + k }).toFormat('ccc L/d/yy'));\n  weeks.push(days.join(', '));\n}\nconst calendar = \"Calendar (look dates up here; don't work them out):\\n\" + weeks.join('\\n');\nconst transcript = String(form['Transcript'] ?? '').trim();\nif (transcript.length < 200) throw new Error('The transcript is too short to be a meeting.');\nconst user = 'Meeting date: ' + meetingDate + '\\n' + calendar + '\\nTranscript:\\n' + transcript;\n// Same instructions and same message for either AI service; only the wrapper differs.\nconst useGemini = String(s.model).startsWith('gemini');\nconst request = useGemini\n  ? { systemInstruction: { parts: [{ text: INSTRUCTIONS }] }, contents: [{ role: 'user', parts: [{ text: user }] }],\n      generationConfig: { temperature: 0, responseMimeType: 'application/json' } }\n  : { model: s.model, temperature: 0, reasoning_effort: s.thinking,   // low, medium or high: how much the AI works it out first\n      response_format: { type: 'json_object' },\n      messages: [{ role: 'system', content: INSTRUCTIONS }, { role: 'user', content: user }] };\nreturn [{ json: { meeting_date: meetingDate, transcript_chars: transcript.length, model: s.model, use_gemini: useGemini, request } }];\n"
       },
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
@@ -95,8 +95,8 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        720,
-        300
+        960,
+        400
       ],
       "id": "44d269ac-5e66-5232-8fb5-34eb8d61be77",
       "name": "List decisions and to-dos (Groq)",
@@ -110,15 +110,78 @@
     },
     {
       "parameters": {
-        "jsCode": "// Decide whether the AI's answer can be trusted as a COMPLETE list.\n// A cut-off or unreadable answer writes nothing: a short list that looks finished is worse than no list.\nconst r = $input.first().json;\nconst choice = r.choices?.[0] ?? {};\nconst usage = r.usage ?? {};\nconst TYPES = ['Decision', 'To-do', 'Still open', 'Reminder'];\nconst txt = (v) => (v === null || v === undefined ? '' : String(v)).trim();\nlet problem = '';\nlet data = null;\nif (choice.finish_reason !== 'stop') {\n  problem = \"The AI's answer was cut off before it finished.\";\n} else {\n  try { data = JSON.parse(txt(choice.message?.content)); }\n  catch (e) { problem = \"The AI's answer could not be read.\"; }\n}\nif (!problem && (!data || !Array.isArray(data.rows) || data.rows.length === 0)) problem = \"The AI's answer had no rows.\";\nlet rows = [];\nif (!problem) {\n  rows = data.rows.filter((x) => x && txt(x.what)).map((x) => {\n    const type = txt(x.type);\n    const notes = [txt(x.check)];\n    if (!TYPES.includes(type)) notes.push('The AI gave this row a type the sheet does not use.');\n    return { type, what: txt(x.what), owner: txt(x.owner), due: txt(x.due),\n             check: notes.filter(Boolean).join(' '), flag: /sensitive/i.test(txt(x.flag)) ? 'SENSITIVE' : '' };\n  });\n  if (rows.length === 0) problem = \"The AI's answer had no rows.\";\n}\nreturn [{ json: { ok: !problem, problem, meeting: txt(data?.meeting) || 'Meeting, ' + $('Build the AI request').first().json.meeting_date,\n  rows, model: r.model ?? '', prompt_tokens: usage.prompt_tokens ?? null, completion_tokens: usage.completion_tokens ?? null,\n  total_tokens: usage.total_tokens ?? null } }];\n"
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "363c7b09-61b0-5831-9878-5771c81c65d1",
+              "leftValue": "={{ $json.use_gemini }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        720,
+        300
+      ],
+      "id": "c4cf270f-18b9-5d59-b894-4a92a6072383",
+      "name": "Which AI?"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ 'https://generativelanguage.googleapis.com/v1beta/models/' + $json.model + ':generateContent' }}",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "googlePalmApi",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.request) }}",
+        "options": {
+          "timeout": 120000
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        960,
+        120
+      ],
+      "id": "dbd93bb4-60f8-5edd-a60c-73fea5f836b8",
+      "name": "List decisions and to-dos (Gemini)",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "9L2f5ojdIQ0LvXHT",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Decide whether the AI's answer can be trusted as a COMPLETE list.\n// A cut-off or unreadable answer writes nothing: a short list that looks finished is worse than no list.\nconst r = $input.first().json;\n// Two reply shapes: Groq (choices) and Gemini (candidates). Read both into the same three things.\nconst g = r.candidates?.[0];\nconst finished = g ? g.finishReason === 'STOP' : r.choices?.[0]?.finish_reason === 'stop';\nconst answerText = g ? (g.content?.parts ?? []).map((p) => p.text ?? '').join('') : r.choices?.[0]?.message?.content;\nconst u = r.usageMetadata;\nconst usage = u ? { prompt_tokens: u.promptTokenCount, completion_tokens: (u.candidatesTokenCount ?? 0) + (u.thoughtsTokenCount ?? 0), total_tokens: u.totalTokenCount }\n  : (r.usage ?? {});\nconst TYPES = ['Decision', 'To-do', 'Still open', 'Reminder'];\nconst txt = (v) => (v === null || v === undefined ? '' : String(v)).trim();\nlet problem = '';\nlet data = null;\nif (!finished) {\n  problem = \"The AI's answer was cut off before it finished.\";\n} else {\n  try { data = JSON.parse(txt(answerText).replace(/^```(json)?\\s*/i, '').replace(/```\\s*$/, '')); }\n  catch (e) { problem = \"The AI's answer could not be read.\"; }\n}\nif (!problem && (!data || !Array.isArray(data.rows) || data.rows.length === 0)) problem = \"The AI's answer had no rows.\";\n// Date check, done by code because an AI can write a wrong date that looks right (\"Sat 1/21/27\" when 1/21/27 is a Thursday).\n// Every \"weekday M/D/YY\" in a row is checked against the real calendar; a mismatch gets a note for the manager.\nconst dateNotes = (text) => {\n  const notes = [];\n  const re = /\\b(Mon|Tue|Wed|Thu|Fri|Sat|Sun)[a-z]*\\.?,?\\s+(\\d{1,2})\\/(\\d{1,2})\\/(\\d{2})\\b/g;\n  let m;\n  while ((m = re.exec(text)) !== null) {\n    const day = DateTime.fromObject({ year: 2000 + Number(m[4]), month: Number(m[2]), day: Number(m[3]) });\n    const shown = `${m[2]}/${m[3]}/${m[4]}`;\n    if (!day.isValid) notes.push(`Date check: ${shown} is not a real date. Fix the date.`);\n    else if (day.toFormat('ccc') !== m[1]) notes.push(`Date check: ${shown} is a ${day.toFormat('ccc')}, not a ${m[1]}. Fix the date.`);\n  }\n  return notes;\n};\nlet rows = [];\nif (!problem) {\n  rows = data.rows.filter((x) => x && txt(x.what)).map((x) => {\n    const type = txt(x.type);\n    const notes = [txt(x.check)];\n    if (!TYPES.includes(type)) notes.push('The AI gave this row a type the sheet does not use.');\n    notes.push(...dateNotes(txt(x.what) + ' | ' + txt(x.due)));\n    return { type, what: txt(x.what), owner: txt(x.owner), due: txt(x.due),\n             check: notes.filter(Boolean).join(' '), flag: /sensitive/i.test(txt(x.flag)) ? 'SENSITIVE' : '' };\n  });\n  if (rows.length === 0) problem = \"The AI's answer had no rows.\";\n}\nreturn [{ json: { ok: !problem, problem, meeting: txt(data?.meeting) || 'Meeting, ' + $('Build the AI request').first().json.meeting_date,\n  rows, model: r.model ?? r.modelVersion ?? '', prompt_tokens: usage.prompt_tokens ?? null, completion_tokens: usage.completion_tokens ?? null,\n  total_tokens: usage.total_tokens ?? null } }];\n"
       },
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        960,
+        1200,
         200
       ],
-      "id": "363c7b09-61b0-5831-9878-5771c81c65d1",
+      "id": "66e4dd77-8ee2-59dd-91c3-b15cd0c0300b",
       "name": "Check the AI's answer"
     },
     {
@@ -128,10 +191,10 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        960,
-        520
+        1200,
+        560
       ],
-      "id": "c4cf270f-18b9-5d59-b894-4a92a6072383",
+      "id": "01372542-7f52-58d9-aa44-8cd80ffa4cc6",
       "name": "Note the AI failure"
     },
     {
@@ -145,7 +208,7 @@
           },
           "conditions": [
             {
-              "id": "dbd93bb4-60f8-5edd-a60c-73fea5f836b8",
+              "id": "a7683422-8e41-58eb-b881-9a05f9bd44a2",
               "leftValue": "={{ $json.ok }}",
               "rightValue": "",
               "operator": {
@@ -162,23 +225,23 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.3,
       "position": [
-        1200,
+        1440,
         200
       ],
-      "id": "66e4dd77-8ee2-59dd-91c3-b15cd0c0300b",
+      "id": "9c9a84f8-9605-58b0-a74e-a88afb02aad2",
       "name": "Complete answer?"
     },
     {
       "parameters": {
-        "jsCode": "// One sheet row per item, in the AI's order. Columns: Added, Meeting, Type, What, Owner, Due, Check, Flag.\n// \"Your choice\" and \"Done\" are left empty: only a person fills those in.\nconst a = $json;\nconst added = DateTime.now().setZone('America/Chicago').toFormat('M/d/yy h:mm a');\nconst values = a.rows.map((x) => [added, a.meeting, x.type, x.what, x.owner, x.due, x.check, x.flag]);\nconst n = (f) => a.rows.filter(f).length;\nreturn [{ json: { values, meeting: a.meeting, count: values.length,\n  todos: n((x) => x.type === 'To-do'), decisions: n((x) => x.type === 'Decision'),\n  flagged: n((x) => x.flag === 'SENSITIVE'), unclear: n((x) => /unclear/i.test(x.owner)),\n  prompt_tokens: a.prompt_tokens, completion_tokens: a.completion_tokens, total_tokens: a.total_tokens, model: a.model } }];\n"
+        "jsCode": "// One sheet row per item, in the AI's order. Columns: Added, Meeting, Type, What, Owner, Due, Check, Flag.\n// \"Your choice\" and \"Done\" are left empty: only a person fills those in.\nconst a = $json;\nconst added = DateTime.now().setZone('America/Chicago').toFormat('M/d/yy h:mm a');\nconst values = a.rows.map((x) => [added, a.meeting, x.type, x.what, x.owner, x.due, x.check, x.flag]);\nconst n = (f) => a.rows.filter(f).length;\nreturn [{ json: { values, meeting: a.meeting, count: values.length,\n  todos: n((x) => x.type === 'To-do'), decisions: n((x) => x.type === 'Decision'),\n  flagged: n((x) => x.flag === 'SENSITIVE'), unclear: n((x) => /unclear/i.test(x.owner)),\n  bad_dates: n((x) => /Date check:/.test(x.check)),\n  prompt_tokens: a.prompt_tokens, completion_tokens: a.completion_tokens, total_tokens: a.total_tokens, model: a.model } }];\n"
       },
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        1440,
+        1680,
         100
       ],
-      "id": "01372542-7f52-58d9-aa44-8cd80ffa4cc6",
+      "id": "97c3552c-9985-5e25-a105-7814c7e9c8a5",
       "name": "Make sheet rows"
     },
     {
@@ -197,10 +260,10 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        1680,
+        1920,
         100
       ],
-      "id": "a7683422-8e41-58eb-b881-9a05f9bd44a2",
+      "id": "b6680b0e-5364-5ba3-a225-a361d5bce707",
       "name": "Add rows to Manager list",
       "credentials": {
         "googleSheetsOAuth2Api": {
@@ -214,16 +277,16 @@
         "operation": "completion",
         "respondWith": "text",
         "completionTitle": "Added to the manager list",
-        "completionMessage": "={{ $('Make sheet rows').first().json.count }} rows from {{ $('Make sheet rows').first().json.meeting }} are on the manager list: {{ $('Make sheet rows').first().json.todos }} to-dos and {{ $('Make sheet rows').first().json.decisions }} decisions. {{ $('Make sheet rows').first().json.unclear }} have an unclear owner and {{ $('Make sheet rows').first().json.flagged }} are marked SENSITIVE. Open the sheet, read each row, and pick Team list, Manager only or Drop. Nothing has been sent to anyone.",
+        "completionMessage": "={{ $('Make sheet rows').first().json.count }} rows from {{ $('Make sheet rows').first().json.meeting }} are on the manager list: {{ $('Make sheet rows').first().json.todos }} to-dos and {{ $('Make sheet rows').first().json.decisions }} decisions. {{ $('Make sheet rows').first().json.unclear }} have an unclear owner and {{ $('Make sheet rows').first().json.flagged }} are marked SENSITIVE. {{ $('Make sheet rows').first().json.bad_dates }} have a date to fix. Open the sheet, read each row, and pick Team list, Manager only or Drop. Nothing has been sent to anyone.",
         "options": {}
       },
       "type": "n8n-nodes-base.form",
       "typeVersion": 1,
       "position": [
-        1920,
+        2160,
         100
       ],
-      "id": "9c9a84f8-9605-58b0-a74e-a88afb02aad2",
+      "id": "5f739ae8-93aa-55df-b0f7-2743dfe65b6d",
       "name": "Show what was added"
     },
     {
@@ -233,10 +296,10 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        1440,
+        1680,
         420
       ],
-      "id": "97c3552c-9985-5e25-a105-7814c7e9c8a5",
+      "id": "964aa28f-8830-5c3a-bb81-4f7bf09f52b2",
       "name": "Write the failure email"
     },
     {
@@ -253,10 +316,10 @@
       "type": "n8n-nodes-base.emailSend",
       "typeVersion": 2.1,
       "position": [
-        1680,
+        1920,
         420
       ],
-      "id": "b6680b0e-5364-5ba3-a225-a361d5bce707",
+      "id": "e0bbf9e5-e062-5996-a12c-181751518ff0",
       "name": "Email the failure",
       "credentials": {
         "smtp": {
@@ -277,10 +340,10 @@
       "type": "n8n-nodes-base.form",
       "typeVersion": 1,
       "position": [
-        1920,
+        2160,
         420
       ],
-      "id": "5f739ae8-93aa-55df-b0f7-2743dfe65b6d",
+      "id": "fb09dea6-633f-549c-a3e7-00064524ecdd",
       "name": "Show: nothing was added"
     }
   ],
@@ -311,7 +374,43 @@
       "main": [
         [
           {
+            "node": "Which AI?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Which AI?": {
+      "main": [
+        [
+          {
+            "node": "List decisions and to-dos (Gemini)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
             "node": "List decisions and to-dos (Groq)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "List decisions and to-dos (Gemini)": {
+      "main": [
+        [
+          {
+            "node": "Check the AI's answer",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Note the AI failure",
             "type": "main",
             "index": 0
           }

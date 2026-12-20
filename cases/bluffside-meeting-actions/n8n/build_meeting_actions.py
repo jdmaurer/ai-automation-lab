@@ -13,7 +13,9 @@ import json, os, uuid
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SHEET_ID = os.environ.get("SHEET_ID", "1vW05X1tdeDrPm4D64XGIXNPlAZUYtpstp0LyzjmaPrQ")   # created by the setup run, 12/19/26
-THINKING = os.environ.get("THINKING", "medium")   # run 1 used low (35 of 48); see runs/
+THINKING = os.environ.get("THINKING", "medium")   # Groq only. Run 1 used low (35 of 48); see runs/
+MODEL = os.environ.get("MODEL", "gemini-3.5-flash-lite")   # or openai/gpt-oss-120b (Groq). A name starting "gemini" goes to Google.
+GEMINI = {"googlePalmApi": {"id": "9L2f5ojdIQ0LvXHT", "name": "Google Gemini(PaLM) Api account"}}
 INSTRUCTIONS = open(os.path.join(HERE, "instructions-v1.txt"), encoding="utf-8").read().strip()
 GROQ = {"groqApi": {"id": "LXrfCFEVvItUzLgJ", "name": "Groq account"}}
 SHEETS = {"googleSheetsOAuth2Api": {"id": "xgeCKx31xPzqVjxh", "name": "Google Sheets - Kettle Creek Lab"}}
@@ -132,44 +134,68 @@ for (let w = 0; w < 8; w++) {
 const calendar = "Calendar (look dates up here; don't work them out):\n" + weeks.join('\n');
 const transcript = String(form['Transcript'] ?? '').trim();
 if (transcript.length < 200) throw new Error('The transcript is too short to be a meeting.');
-return [{ json: { meeting_date: meetingDate, transcript_chars: transcript.length, request: {
-  model: s.model, temperature: 0, reasoning_effort: s.thinking,   // low, medium or high: how much the AI works it out first
-  response_format: { type: 'json_object' },
-  messages: [{ role: 'system', content: INSTRUCTIONS },
-             { role: 'user', content: 'Meeting date: ' + meetingDate + '\n' + calendar + '\nTranscript:\n' + transcript }],
-} } }];
+const user = 'Meeting date: ' + meetingDate + '\n' + calendar + '\nTranscript:\n' + transcript;
+// Same instructions and same message for either AI service; only the wrapper differs.
+const useGemini = String(s.model).startsWith('gemini');
+const request = useGemini
+  ? { systemInstruction: { parts: [{ text: INSTRUCTIONS }] }, contents: [{ role: 'user', parts: [{ text: user }] }],
+      generationConfig: { temperature: 0, responseMimeType: 'application/json' } }
+  : { model: s.model, temperature: 0, reasoning_effort: s.thinking,   // low, medium or high: how much the AI works it out first
+      response_format: { type: 'json_object' },
+      messages: [{ role: 'system', content: INSTRUCTIONS }, { role: 'user', content: user }] };
+return [{ json: { meeting_date: meetingDate, transcript_chars: transcript.length, model: s.model, use_gemini: useGemini, request } }];
 """
 BUILD_JS = BUILD_JS.replace("__INSTRUCTIONS__", json.dumps(INSTRUCTIONS, ensure_ascii=False))
 
 CHECK_JS = r"""// Decide whether the AI's answer can be trusted as a COMPLETE list.
 // A cut-off or unreadable answer writes nothing: a short list that looks finished is worse than no list.
 const r = $input.first().json;
-const choice = r.choices?.[0] ?? {};
-const usage = r.usage ?? {};
+// Two reply shapes: Groq (choices) and Gemini (candidates). Read both into the same three things.
+const g = r.candidates?.[0];
+const finished = g ? g.finishReason === 'STOP' : r.choices?.[0]?.finish_reason === 'stop';
+const answerText = g ? (g.content?.parts ?? []).map((p) => p.text ?? '').join('') : r.choices?.[0]?.message?.content;
+const u = r.usageMetadata;
+const usage = u ? { prompt_tokens: u.promptTokenCount, completion_tokens: (u.candidatesTokenCount ?? 0) + (u.thoughtsTokenCount ?? 0), total_tokens: u.totalTokenCount }
+  : (r.usage ?? {});
 const TYPES = ['Decision', 'To-do', 'Still open', 'Reminder'];
 const txt = (v) => (v === null || v === undefined ? '' : String(v)).trim();
 let problem = '';
 let data = null;
-if (choice.finish_reason !== 'stop') {
+if (!finished) {
   problem = "The AI's answer was cut off before it finished.";
 } else {
-  try { data = JSON.parse(txt(choice.message?.content)); }
+  try { data = JSON.parse(txt(answerText).replace(/^```(json)?\s*/i, '').replace(/```\s*$/, '')); }
   catch (e) { problem = "The AI's answer could not be read."; }
 }
 if (!problem && (!data || !Array.isArray(data.rows) || data.rows.length === 0)) problem = "The AI's answer had no rows.";
+// Date check, done by code because an AI can write a wrong date that looks right ("Sat 1/21/27" when 1/21/27 is a Thursday).
+// Every "weekday M/D/YY" in a row is checked against the real calendar; a mismatch gets a note for the manager.
+const dateNotes = (text) => {
+  const notes = [];
+  const re = /\b(Mon|Tue|Wed|Thu|Fri|Sat|Sun)[a-z]*\.?,?\s+(\d{1,2})\/(\d{1,2})\/(\d{2})\b/g;
+  let m;
+  while ((m = re.exec(text)) !== null) {
+    const day = DateTime.fromObject({ year: 2000 + Number(m[4]), month: Number(m[2]), day: Number(m[3]) });
+    const shown = `${m[2]}/${m[3]}/${m[4]}`;
+    if (!day.isValid) notes.push(`Date check: ${shown} is not a real date. Fix the date.`);
+    else if (day.toFormat('ccc') !== m[1]) notes.push(`Date check: ${shown} is a ${day.toFormat('ccc')}, not a ${m[1]}. Fix the date.`);
+  }
+  return notes;
+};
 let rows = [];
 if (!problem) {
   rows = data.rows.filter((x) => x && txt(x.what)).map((x) => {
     const type = txt(x.type);
     const notes = [txt(x.check)];
     if (!TYPES.includes(type)) notes.push('The AI gave this row a type the sheet does not use.');
+    notes.push(...dateNotes(txt(x.what) + ' | ' + txt(x.due)));
     return { type, what: txt(x.what), owner: txt(x.owner), due: txt(x.due),
              check: notes.filter(Boolean).join(' '), flag: /sensitive/i.test(txt(x.flag)) ? 'SENSITIVE' : '' };
   });
   if (rows.length === 0) problem = "The AI's answer had no rows.";
 }
 return [{ json: { ok: !problem, problem, meeting: txt(data?.meeting) || 'Meeting, ' + $('Build the AI request').first().json.meeting_date,
-  rows, model: r.model ?? '', prompt_tokens: usage.prompt_tokens ?? null, completion_tokens: usage.completion_tokens ?? null,
+  rows, model: r.model ?? r.modelVersion ?? '', prompt_tokens: usage.prompt_tokens ?? null, completion_tokens: usage.completion_tokens ?? null,
   total_tokens: usage.total_tokens ?? null } }];
 """
 
@@ -188,6 +214,7 @@ const n = (f) => a.rows.filter(f).length;
 return [{ json: { values, meeting: a.meeting, count: values.length,
   todos: n((x) => x.type === 'To-do'), decisions: n((x) => x.type === 'Decision'),
   flagged: n((x) => x.flag === 'SENSITIVE'), unclear: n((x) => /unclear/i.test(x.owner)),
+  bad_dates: n((x) => /Date check:/.test(x.check)),
   prompt_tokens: a.prompt_tokens, completion_tokens: a.completion_tokens, total_tokens: a.total_tokens, model: a.model } }];
 """
 
@@ -219,43 +246,55 @@ nodes = [
             {"fieldLabel": "Transcript", "fieldType": "textarea", "requiredField": True}]},
         "options": {}}, webhookId="4013a20a-f867-4820-8e2e-09dd8955714d"),
     node("Settings", "n8n-nodes-base.set", 3.4, [240, 300], {"assignments": {"assignments": [
-        {"id": nid(), "name": "model", "value": "openai/gpt-oss-120b", "type": "string"},
+        {"id": nid(), "name": "model", "value": MODEL, "type": "string"},
         {"id": nid(), "name": "thinking", "value": THINKING, "type": "string"},
         {"id": nid(), "name": "sheet_id", "value": SHEET_ID, "type": "string"}]}, "options": {}}),
     node("Build the AI request", "n8n-nodes-base.code", 2, [480, 300], {"jsCode": BUILD_JS}),
-    node("List decisions and to-dos (Groq)", "n8n-nodes-base.httpRequest", 4.2, [720, 300], {
+    node("List decisions and to-dos (Groq)", "n8n-nodes-base.httpRequest", 4.2, [960, 400], {
         "method": "POST", "url": "https://api.groq.com/openai/v1/chat/completions",
         "authentication": "predefinedCredentialType", "nodeCredentialType": "groqApi", "sendBody": True,
         "specifyBody": "json", "jsonBody": "={{ JSON.stringify($json.request) }}", "options": {"timeout": 120000}},
         credentials=GROQ, onError="continueErrorOutput"),
-    node("Check the AI's answer", "n8n-nodes-base.code", 2, [960, 200], {"jsCode": CHECK_JS}),
-    node("Note the AI failure", "n8n-nodes-base.code", 2, [960, 520], {"jsCode": FAIL_JS}),
-    node("Complete answer?", "n8n-nodes-base.if", 2.3, [1200, 200], {"conditions": {
+    node("Which AI?", "n8n-nodes-base.if", 2.3, [720, 300], {"conditions": {
+        "options": {"caseSensitive": True, "leftValue": "", "typeValidation": "loose", "version": 3},
+        "conditions": [{"id": nid(), "leftValue": "={{ $json.use_gemini }}", "rightValue": "",
+                        "operator": {"type": "boolean", "operation": "true", "singleValue": True}}],
+        "combinator": "and"}, "options": {}}),
+    node("List decisions and to-dos (Gemini)", "n8n-nodes-base.httpRequest", 4.2, [960, 120], {
+        "method": "POST",
+        "url": "={{ 'https://generativelanguage.googleapis.com/v1beta/models/' + $json.model + ':generateContent' }}",
+        "authentication": "predefinedCredentialType", "nodeCredentialType": "googlePalmApi", "sendBody": True,
+        "specifyBody": "json", "jsonBody": "={{ JSON.stringify($json.request) }}", "options": {"timeout": 120000}},
+        credentials=GEMINI, onError="continueErrorOutput"),
+    node("Check the AI's answer", "n8n-nodes-base.code", 2, [1200, 200], {"jsCode": CHECK_JS}),
+    node("Note the AI failure", "n8n-nodes-base.code", 2, [1200, 560], {"jsCode": FAIL_JS}),
+    node("Complete answer?", "n8n-nodes-base.if", 2.3, [1440, 200], {"conditions": {
         "options": {"caseSensitive": True, "leftValue": "", "typeValidation": "loose", "version": 3},
         "conditions": [{"id": nid(), "leftValue": "={{ $json.ok }}", "rightValue": "",
                         "operator": {"type": "boolean", "operation": "true", "singleValue": True}}],
         "combinator": "and"}, "options": {}}),
-    node("Make sheet rows", "n8n-nodes-base.code", 2, [1440, 100], {"jsCode": ROWS_JS}),
-    node("Add rows to Manager list", "n8n-nodes-base.httpRequest", 4.2, [1680, 100], {
+    node("Make sheet rows", "n8n-nodes-base.code", 2, [1680, 100], {"jsCode": ROWS_JS}),
+    node("Add rows to Manager list", "n8n-nodes-base.httpRequest", 4.2, [1920, 100], {
         "method": "POST", "url": APPEND_URL, "authentication": "predefinedCredentialType",
         "nodeCredentialType": "googleSheetsOAuth2Api", "sendBody": True, "specifyBody": "json",
         "jsonBody": "={{ JSON.stringify({ values: $json.values }) }}", "options": {"timeout": 60000}},
         credentials=SHEETS),
-    node("Show what was added", "n8n-nodes-base.form", 1, [1920, 100], {
+    node("Show what was added", "n8n-nodes-base.form", 1, [2160, 100], {
         "operation": "completion", "respondWith": "text", "completionTitle": "Added to the manager list",
         "completionMessage": "={{ $('Make sheet rows').first().json.count }} rows from {{ $('Make sheet rows').first().json.meeting }} "
                              "are on the manager list: {{ $('Make sheet rows').first().json.todos }} to-dos and "
                              "{{ $('Make sheet rows').first().json.decisions }} decisions. "
                              "{{ $('Make sheet rows').first().json.unclear }} have an unclear owner and "
                              "{{ $('Make sheet rows').first().json.flagged }} are marked SENSITIVE. "
+                             "{{ $('Make sheet rows').first().json.bad_dates }} have a date to fix. "
                              "Open the sheet, read each row, and pick Team list, Manager only or Drop. Nothing has been sent to anyone.",
         "options": {}}),
-    node("Write the failure email", "n8n-nodes-base.code", 2, [1440, 420], {"jsCode": MAIL_JS}),
-    node("Email the failure", "n8n-nodes-base.emailSend", 2.1, [1680, 420], {
+    node("Write the failure email", "n8n-nodes-base.code", 2, [1680, 420], {"jsCode": MAIL_JS}),
+    node("Email the failure", "n8n-nodes-base.emailSend", 2.1, [1920, 420], {
         "fromEmail": "jdmaurer Labs Alerts <jdmaurerlabsalerts@gmail.com>", "toEmail": "jdmaurerlabsalerts@gmail.com",
         "subject": "={{ $json.subject }}", "emailFormat": "text", "text": "={{ $json.text }}",
         "options": {"appendAttribution": False}}, credentials=SMTP, onError="continueRegularOutput"),
-    node("Show: nothing was added", "n8n-nodes-base.form", 1, [1920, 420], {
+    node("Show: nothing was added", "n8n-nodes-base.form", 1, [2160, 420], {
         "operation": "completion", "respondWith": "text", "completionTitle": "Nothing was added",
         "completionMessage": "=No rows were added to the manager list. {{ $('Write the failure email').first().json.problem }} "
                              "Wait a minute and try again. The person who looks after this tool has been emailed.",
@@ -264,9 +303,12 @@ nodes = [
 conns = {}
 link(conns, "Meeting form", "Settings")
 link(conns, "Settings", "Build the AI request")
-link(conns, "Build the AI request", "List decisions and to-dos (Groq)")
-link(conns, "List decisions and to-dos (Groq)", "Check the AI's answer", 0)
-link(conns, "List decisions and to-dos (Groq)", "Note the AI failure", 1)
+link(conns, "Build the AI request", "Which AI?")
+link(conns, "Which AI?", "List decisions and to-dos (Gemini)", 0)
+link(conns, "Which AI?", "List decisions and to-dos (Groq)", 1)
+for ai in ("List decisions and to-dos (Gemini)", "List decisions and to-dos (Groq)"):
+    link(conns, ai, "Check the AI's answer", 0)
+    link(conns, ai, "Note the AI failure", 1)
 link(conns, "Check the AI's answer", "Complete answer?")
 link(conns, "Complete answer?", "Make sheet rows", 0)
 link(conns, "Complete answer?", "Write the failure email", 1)

@@ -18,9 +18,13 @@ for (let w = 0; w < 8; w++) {
 const calendar = "Calendar (look dates up here; don't work them out):\n" + weeks.join('\n');
 const transcript = String(form['Transcript'] ?? '').trim();
 if (transcript.length < 200) throw new Error('The transcript is too short to be a meeting.');
-return [{ json: { meeting_date: meetingDate, transcript_chars: transcript.length, request: {
-  model: s.model, temperature: 0, reasoning_effort: s.thinking,   // low, medium or high: how much the AI works it out first
-  response_format: { type: 'json_object' },
-  messages: [{ role: 'system', content: INSTRUCTIONS },
-             { role: 'user', content: 'Meeting date: ' + meetingDate + '\n' + calendar + '\nTranscript:\n' + transcript }],
-} } }];
+const user = 'Meeting date: ' + meetingDate + '\n' + calendar + '\nTranscript:\n' + transcript;
+// Same instructions and same message for either AI service; only the wrapper differs.
+const useGemini = String(s.model).startsWith('gemini');
+const request = useGemini
+  ? { systemInstruction: { parts: [{ text: INSTRUCTIONS }] }, contents: [{ role: 'user', parts: [{ text: user }] }],
+      generationConfig: { temperature: 0, responseMimeType: 'application/json' } }
+  : { model: s.model, temperature: 0, reasoning_effort: s.thinking,   // low, medium or high: how much the AI works it out first
+      response_format: { type: 'json_object' },
+      messages: [{ role: 'system', content: INSTRUCTIONS }, { role: 'user', content: user }] };
+return [{ json: { meeting_date: meetingDate, transcript_chars: transcript.length, model: s.model, use_gemini: useGemini, request } }];

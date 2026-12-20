@@ -7,4 +7,5 @@ const n = (f) => a.rows.filter(f).length;
 return [{ json: { values, meeting: a.meeting, count: values.length,
   todos: n((x) => x.type === 'To-do'), decisions: n((x) => x.type === 'Decision'),
   flagged: n((x) => x.flag === 'SENSITIVE'), unclear: n((x) => /unclear/i.test(x.owner)),
+  bad_dates: n((x) => /Date check:/.test(x.check)),
   prompt_tokens: a.prompt_tokens, completion_tokens: a.completion_tokens, total_tokens: a.total_tokens, model: a.model } }];
