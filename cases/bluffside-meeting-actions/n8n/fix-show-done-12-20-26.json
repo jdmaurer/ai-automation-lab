@@ -1,0 +1,140 @@
+{
+  "name": "Bluffside - Show Done to the team (one-off, 12-20-26)",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "2f1ee5b1-431d-53fa-9911-a11ff3920295",
+      "name": "Run once to show Done"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://sheets.googleapis.com/v4/spreadsheets/1vW05X1tdeDrPm4D64XGIXNPlAZUYtpstp0LyzjmaPrQ:batchUpdate",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "googleSheetsOAuth2Api",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"requests\": [{\"updateSheetProperties\": {\"properties\": {\"sheetId\": 1002, \"gridProperties\": {\"columnCount\": 6}, \"title\": \"Team preview\"}, \"fields\": \"title,gridProperties.columnCount\"}}, {\"updateCells\": {\"range\": {\"sheetId\": 1002, \"startRowIndex\": 0, \"endRowIndex\": 1, \"startColumnIndex\": 0, \"endColumnIndex\": 1}, \"rows\": [{\"values\": [{\"userEnteredValue\": {\"formulaValue\": \"=QUERY('Manager list'!A:J, \\\"select B, C, D, E, F, J where I = 'Team list'\\\", 1)\"}}]}], \"fields\": \"userEnteredValue\"}}, {\"updateDimensionProperties\": {\"range\": {\"sheetId\": 1002, \"dimension\": \"COLUMNS\", \"startIndex\": 5, \"endIndex\": 6}, \"properties\": {\"pixelSize\": 60}, \"fields\": \"pixelSize\"}}, {\"repeatCell\": {\"range\": {\"sheetId\": 1002}, \"cell\": {\"userEnteredFormat\": {\"wrapStrategy\": \"WRAP\", \"verticalAlignment\": \"TOP\"}}, \"fields\": \"userEnteredFormat.wrapStrategy,userEnteredFormat.verticalAlignment\"}}]}",
+        "options": {
+          "timeout": 60000
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        240,
+        0
+      ],
+      "id": "049e7463-fd4e-5e93-b59f-84316371b000",
+      "name": "Rename preview tab, add Done",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "xgeCKx31xPzqVjxh",
+          "name": "Google Sheets - Kettle Creek Lab"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://sheets.googleapis.com/v4/spreadsheets/1EUqbuZKl6m5rN3N9ioU-S37QocnvhHvmlpuZn2quUuw:batchUpdate",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "googleSheetsOAuth2Api",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"requests\": [{\"updateSheetProperties\": {\"properties\": {\"sheetId\": 2001, \"gridProperties\": {\"columnCount\": 6}}, \"fields\": \"gridProperties.columnCount\"}}, {\"updateCells\": {\"range\": {\"sheetId\": 2001, \"startRowIndex\": 0, \"endRowIndex\": 1, \"startColumnIndex\": 0, \"endColumnIndex\": 1}, \"rows\": [{\"values\": [{\"userEnteredValue\": {\"formulaValue\": \"=QUERY(IMPORTRANGE(\\\"1vW05X1tdeDrPm4D64XGIXNPlAZUYtpstp0LyzjmaPrQ\\\", \\\"'Manager list'!A:J\\\"), \\\"select Col2, Col3, Col4, Col5, Col6, Col10 where Col9 = 'Team list'\\\", 1)\"}}]}], \"fields\": \"userEnteredValue\"}}, {\"updateDimensionProperties\": {\"range\": {\"sheetId\": 2001, \"dimension\": \"COLUMNS\", \"startIndex\": 5, \"endIndex\": 6}, \"properties\": {\"pixelSize\": 60}, \"fields\": \"pixelSize\"}}, {\"repeatCell\": {\"range\": {\"sheetId\": 2001}, \"cell\": {\"userEnteredFormat\": {\"wrapStrategy\": \"WRAP\", \"verticalAlignment\": \"TOP\"}}, \"fields\": \"userEnteredFormat.wrapStrategy,userEnteredFormat.verticalAlignment\"}}]}",
+        "options": {
+          "timeout": 60000
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        480,
+        0
+      ],
+      "id": "b2d3299c-3976-5d06-ad6a-8516c4c17424",
+      "name": "Add Done to the team file",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "xgeCKx31xPzqVjxh",
+          "name": "Google Sheets - Kettle Creek Lab"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "PUT",
+        "url": "=https://sheets.googleapis.com/v4/spreadsheets/1vW05X1tdeDrPm4D64XGIXNPlAZUYtpstp0LyzjmaPrQ/values/{{ encodeURIComponent(\"'Manager list'!J214\") }}?valueInputOption=RAW",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "googleSheetsOAuth2Api",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"range\": \"'Manager list'!J214\", \"majorDimension\": \"ROWS\", \"values\": [[\"Done\"]]}",
+        "options": {
+          "timeout": 60000
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        720,
+        0
+      ],
+      "id": "53fd65f2-5b44-52bd-8c20-202c8fa849f3",
+      "name": "Test only: mark row 214 Done",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "xgeCKx31xPzqVjxh",
+          "name": "Google Sheets - Kettle Creek Lab"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Run once to show Done": {
+      "main": [
+        [
+          {
+            "node": "Rename preview tab, add Done",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Rename preview tab, add Done": {
+      "main": [
+        [
+          {
+            "node": "Add Done to the team file",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Add Done to the team file": {
+      "main": [
+        [
+          {
+            "node": "Test only: mark row 214 Done",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "America/Chicago"
+  },
+  "pinData": {}
+}

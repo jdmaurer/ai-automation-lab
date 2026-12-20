@@ -49,12 +49,15 @@ def link(conns, a, b, out=0):
 MANAGER_HEAD = ["Added", "Meeting", "Type", "What", "Owner", "Due", "Check before you choose", "Flag",
                 "Your choice", "Done"]
 MANAGER_WIDTHS = [125, 230, 90, 430, 120, 230, 300, 95, 125, 60]
-TEAM_WIDTHS = [230, 90, 430, 120, 230]
-TEAM_FORMULA = "=QUERY('Manager list'!A:I, \"select B, C, D, E, F where I = 'Team list'\", 1)"
+TEAM_WIDTHS = [230, 90, 430, 120, 230, 60]
+# 12/20/26: Done added (staff saw finished to-dos as still open) and the tab renamed Team preview
+# (the old name, Everybody list, invited sharing the manager's file).
+TEAM_FORMULA = "=QUERY('Manager list'!A:J, \"select B, C, D, E, F, J where I = 'Team list'\", 1)"
 
 SETUP_JS = r"""// One-off: the body that creates the meeting sheet. Two tabs.
 // Manager list: every row the AI found, plus two columns only a person fills in (Your choice, Done).
-// Everybody list: one formula that shows only rows the manager marked "Team list", without the manager's notes.
+// Team preview: one formula that shows only rows the manager marked "Team list", without the manager's notes,
+// so the manager sees what the team's file will show. Never share this file with staff; they get the team file.
 const head = __HEAD__;
 const bold = (t) => ({ userEnteredValue: { stringValue: t }, userEnteredFormat: { textFormat: { bold: true } } });
 const widths = (w) => w.map((p) => ({ pixelSize: p }));
@@ -63,7 +66,7 @@ const create = {
   sheets: [
     { properties: { sheetId: 1001, title: 'Manager list', gridProperties: { rowCount: 1000, columnCount: 10, frozenRowCount: 1 } },
       data: [{ startRow: 0, startColumn: 0, rowData: [{ values: head.map(bold) }], columnMetadata: widths(__MW__) }] },
-    { properties: { sheetId: 1002, title: 'Everybody list', gridProperties: { rowCount: 1000, columnCount: 5, frozenRowCount: 1 } },
+    { properties: { sheetId: 1002, title: 'Team preview', gridProperties: { rowCount: 1000, columnCount: 6, frozenRowCount: 1 } },
       data: [{ startRow: 0, startColumn: 0, rowData: [{ values: [{ userEnteredValue: { formulaValue: __FORMULA__ } }] }], columnMetadata: widths(__TW__) }] },
   ],
 };
@@ -382,12 +385,12 @@ def tid():
     return str(_uuid.uuid5(_uuid.NAMESPACE_URL, "bluffside-team-file/" + str(_tseq[0])))
 
 
-TEAM_FILE_FORMULA = ("=QUERY(IMPORTRANGE(\"" + SHEET_ID + "\", \"'Manager list'!A:I\"), "
-                     "\"select Col2, Col3, Col4, Col5, Col6 where Col9 = 'Team list'\", 1)")
+TEAM_FILE_FORMULA = ("=QUERY(IMPORTRANGE(\"" + SHEET_ID + "\", \"'Manager list'!A:J\"), "
+                     "\"select Col2, Col3, Col4, Col5, Col6, Col10 where Col9 = 'Team list'\", 1)")
 TEAM_FILE_JS = r"""// One-off: the body that creates the team's file. One tab, one formula, view-only for staff.
 const create = {
   properties: { title: 'Bluffside team list (lab)', locale: 'en_US', timeZone: 'America/Chicago' },
-  sheets: [{ properties: { sheetId: 2001, title: 'Team list', gridProperties: { rowCount: 1000, columnCount: 5, frozenRowCount: 1 } },
+  sheets: [{ properties: { sheetId: 2001, title: 'Team list', gridProperties: { rowCount: 1000, columnCount: 6, frozenRowCount: 1 } },
     data: [{ startRow: 0, startColumn: 0, rowData: [{ values: [{ userEnteredValue: { formulaValue: __FORMULA__ } }] }],
              columnMetadata: __TW__.map((p) => ({ pixelSize: p })) }] }],
 };
@@ -432,3 +435,63 @@ for a, b in zip(team_nodes, team_nodes[1:]):
 json.dump({"name": "Bluffside - Team file setup (one-off)", "nodes": team_nodes, "connections": team_conns,
            "settings": SETTINGS, "pinData": {}}, open(os.path.join(HERE, "team-file-setup.json"), "w"), indent=2)
 print("team file setup: " + str(len(team_nodes)) + " nodes")
+
+
+# ---------------------------------------------------------------- 4. one-off fix for the existing files (12/20/26)
+# Brings the two files made on 12/19 and 12/20 in line with the setup above: renames the manager file's preview tab,
+# adds a sixth column, and puts the new formulas (with Done) in A1 of the preview tab and the team file.
+# The last step is test data only: it marks one meeting 4 to-do (sheet row 214) Done, to check Done reaches the team file.
+TEAM_FILE_ID = "1EUqbuZKl6m5rN3N9ioU-S37QocnvhHvmlpuZn2quUuw"   # made by team-file-setup.json, 12/20/26
+
+
+def fix_body(sheet_id, title, formula, width):
+    props = {"sheetId": sheet_id, "gridProperties": {"columnCount": 6}}
+    fields = "gridProperties.columnCount"
+    if title:
+        props["title"] = title
+        fields = "title," + fields
+    return {"requests": [
+        {"updateSheetProperties": {"properties": props, "fields": fields}},
+        {"updateCells": {"range": {"sheetId": sheet_id, "startRowIndex": 0, "endRowIndex": 1, "startColumnIndex": 0, "endColumnIndex": 1},
+                         "rows": [{"values": [{"userEnteredValue": {"formulaValue": formula}}]}], "fields": "userEnteredValue"}},
+        {"updateDimensionProperties": {"range": {"sheetId": sheet_id, "dimension": "COLUMNS", "startIndex": 5, "endIndex": 6},
+                                       "properties": {"pixelSize": width}, "fields": "pixelSize"}},
+        {"repeatCell": {"range": {"sheetId": sheet_id}, "cell": {"userEnteredFormat": {"wrapStrategy": "WRAP", "verticalAlignment": "TOP"}},
+                        "fields": "userEnteredFormat.wrapStrategy,userEnteredFormat.verticalAlignment"}}]}
+
+
+_fseq = [0]
+
+
+def fid():
+    _fseq[0] += 1
+    return str(_uuid.uuid5(_uuid.NAMESPACE_URL, "bluffside-show-done/" + str(_fseq[0])))
+
+
+def fix_http(name, pos, method, url, body):
+    return {"parameters": {"method": method, "url": url, "authentication": "predefinedCredentialType",
+            "nodeCredentialType": "googleSheetsOAuth2Api", "sendBody": True, "specifyBody": "json",
+            "jsonBody": json.dumps(body), "options": {"timeout": 60000}},
+            "type": "n8n-nodes-base.httpRequest", "typeVersion": 4.2, "position": pos, "id": fid(), "name": name,
+            "credentials": SHEETS}
+
+
+fix_nodes = [
+    {"parameters": {}, "type": "n8n-nodes-base.manualTrigger", "typeVersion": 1, "position": [0, 0], "id": fid(),
+     "name": "Run once to show Done"},
+    fix_http("Rename preview tab, add Done", [240, 0], "POST",
+             "https://sheets.googleapis.com/v4/spreadsheets/" + SHEET_ID + ":batchUpdate",
+             fix_body(1002, "Team preview", TEAM_FORMULA, TEAM_WIDTHS[5])),
+    fix_http("Add Done to the team file", [480, 0], "POST",
+             "https://sheets.googleapis.com/v4/spreadsheets/" + TEAM_FILE_ID + ":batchUpdate",
+             fix_body(2001, None, TEAM_FILE_FORMULA, TEAM_WIDTHS[5])),
+    fix_http("Test only: mark row 214 Done", [720, 0], "PUT",
+             "=https://sheets.googleapis.com/v4/spreadsheets/" + SHEET_ID + "/values/{{ encodeURIComponent(\"'Manager list'!J214\") }}?valueInputOption=RAW",
+             {"range": "'Manager list'!J214", "majorDimension": "ROWS", "values": [["Done"]]}),
+]
+fix_conns = {}
+for a, b in zip(fix_nodes, fix_nodes[1:]):
+    link(fix_conns, a["name"], b["name"])
+json.dump({"name": "Bluffside - Show Done to the team (one-off, 12-20-26)", "nodes": fix_nodes, "connections": fix_conns,
+           "settings": SETTINGS, "pinData": {}}, open(os.path.join(HERE, "fix-show-done-12-20-26.json"), "w"), indent=2)
+print("show-done fix: " + str(len(fix_nodes)) + " nodes")
