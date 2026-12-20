@@ -1,0 +1,62 @@
+{
+  "name": "Bluffside - Team file test choices (one-off, 12-20-26)",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "67220c42-390d-5804-bf29-bc689d81fe8c",
+      "name": "Run once to set test choices"
+    },
+    {
+      "parameters": {
+        "method": "PUT",
+        "url": "=https://sheets.googleapis.com/v4/spreadsheets/1vW05X1tdeDrPm4D64XGIXNPlAZUYtpstp0LyzjmaPrQ/values/{{ encodeURIComponent(\"'Manager list'!I204:I227\") }}?valueInputOption=RAW",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "googleSheetsOAuth2Api",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"range\": \"'Manager list'!I204:I227\", \"majorDimension\": \"ROWS\", \"values\": [[\"Team list\"], [\"Team list\"], [\"Team list\"], [\"Team list\"], [\"Team list\"], [\"Team list\"], [\"Team list\"], [\"Team list\"], [\"Team list\"], [\"Manager only\"], [\"Team list\"], [\"Team list\"], [\"Team list\"], [\"Team list\"], [\"Team list\"], [\"Team list\"], [\"Team list\"], [\"Team list\"], [\"Team list\"], [\"Manager only\"], [\"Drop\"], [\"Drop\"], [\"Team list\"], [\"\"]]}",
+        "options": {
+          "timeout": 60000
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        240,
+        0
+      ],
+      "id": "8ad5f633-e0e8-5e6d-911d-c81eb2dfd67a",
+      "name": "Set choices on meeting 4 rows",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "xgeCKx31xPzqVjxh",
+          "name": "Google Sheets - Kettle Creek Lab"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Run once to set test choices": {
+      "main": [
+        [
+          {
+            "node": "Set choices on meeting 4 rows",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "America/Chicago"
+  },
+  "pinData": {}
+}

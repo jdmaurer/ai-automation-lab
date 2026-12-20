@@ -1,0 +1,171 @@
+{
+  "name": "Bluffside - Team file setup (one-off)",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "3004415b-1a7e-502e-a9ca-d871b54579ef",
+      "name": "Run once to create the team file"
+    },
+    {
+      "parameters": {
+        "jsCode": "// One-off: the body that creates the team's file. One tab, one formula, view-only for staff.\nconst create = {\n  properties: { title: 'Bluffside team list (lab)', locale: 'en_US', timeZone: 'America/Chicago' },\n  sheets: [{ properties: { sheetId: 2001, title: 'Team list', gridProperties: { rowCount: 1000, columnCount: 5, frozenRowCount: 1 } },\n    data: [{ startRow: 0, startColumn: 0, rowData: [{ values: [{ userEnteredValue: { formulaValue: \"=QUERY(IMPORTRANGE(\\\"1vW05X1tdeDrPm4D64XGIXNPlAZUYtpstp0LyzjmaPrQ\\\", \\\"'Manager list'!A:I\\\"), \\\"select Col2, Col3, Col4, Col5, Col6 where Col9 = 'Team list'\\\", 1)\" } }] }],\n             columnMetadata: [230, 90, 430, 120, 230].map((p) => ({ pixelSize: p })) }] }],\n};\nconst format = { requests: [\n  { repeatCell: { range: { sheetId: 2001 }, cell: { userEnteredFormat: { wrapStrategy: 'WRAP', verticalAlignment: 'TOP' } },\n    fields: 'userEnteredFormat.wrapStrategy,userEnteredFormat.verticalAlignment' } },\n  { repeatCell: { range: { sheetId: 2001, startRowIndex: 0, endRowIndex: 1 }, cell: { userEnteredFormat: { textFormat: { bold: true } } },\n    fields: 'userEnteredFormat.textFormat.bold' } },\n] };\nreturn [{ json: { create, format } }];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        240,
+        0
+      ],
+      "id": "a179ba00-24b4-5eaa-a03b-633d9a084c91",
+      "name": "Describe the team file"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://sheets.googleapis.com/v4/spreadsheets",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "googleSheetsOAuth2Api",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.create) }}",
+        "options": {
+          "timeout": 60000
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        480,
+        0
+      ],
+      "id": "14aec836-86ff-54de-9c73-f731f720787e",
+      "name": "Create the team file",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "xgeCKx31xPzqVjxh",
+          "name": "Google Sheets - Kettle Creek Lab"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://sheets.googleapis.com/v4/spreadsheets/{{ $json.spreadsheetId }}:batchUpdate",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "googleSheetsOAuth2Api",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($('Describe the team file').first().json.format) }}",
+        "options": {
+          "timeout": 60000
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        720,
+        0
+      ],
+      "id": "be2cb751-7ab4-57a9-b083-9ed87f6f706f",
+      "name": "Wrap and bold",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "xgeCKx31xPzqVjxh",
+          "name": "Google Sheets - Kettle Creek Lab"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "e1335ac0-39f9-598b-9249-a018556f87cd",
+              "name": "team_file_id",
+              "value": "={{ $('Create the team file').first().json.spreadsheetId }}",
+              "type": "string"
+            },
+            {
+              "id": "fb944bd5-ba76-5a27-a823-2f4ee395e441",
+              "name": "team_file_link",
+              "value": "={{ $('Create the team file').first().json.spreadsheetUrl }}",
+              "type": "string"
+            },
+            {
+              "id": "e2bcc9ca-c195-511e-9812-71babf456ee8",
+              "name": "next_step",
+              "value": "Open the link, click cell A1, click Allow access. Share it with staff as Viewer only.",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        960,
+        0
+      ],
+      "id": "9587c88b-9a4d-5256-80b2-9447d34de058",
+      "name": "Show the team file link"
+    }
+  ],
+  "connections": {
+    "Run once to create the team file": {
+      "main": [
+        [
+          {
+            "node": "Describe the team file",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Describe the team file": {
+      "main": [
+        [
+          {
+            "node": "Create the team file",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create the team file": {
+      "main": [
+        [
+          {
+            "node": "Wrap and bold",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wrap and bold": {
+      "main": [
+        [
+          {
+            "node": "Show the team file link",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "America/Chicago"
+  },
+  "pinData": {}
+}

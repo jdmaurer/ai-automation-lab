@@ -365,3 +365,70 @@ for fname, js in (("code-describe-sheet.js", SETUP_JS), ("code-build-request.js"
                   ("code-ai-failure.js", FAIL_JS), ("code-sheet-rows.js", ROWS_JS), ("code-failure-email.js", MAIL_JS)):
     open(os.path.join(HERE, fname), "w", encoding="utf-8").write(js)
 print(len(setup_nodes), "setup nodes;", len(nodes), "workflow nodes; sheet id:", SHEET_ID)
+
+# ---------------------------------------------------------------- 3. team file (one-off, 12/20/26)
+# The Everybody list tab can't be shared safely: anyone who can open a Google Sheet can open every tab, so the
+# team would also see the Manager list, private rows included. The team gets its own file instead. One formula
+# pulls only the Team list rows across (meeting, type, what, owner, due) and nothing else.
+# IMPORTRANGE needs a one-time "Allow access" click in the team file. After that, ANY EDITOR of the team file can
+# pull any part of the manager file, so the team must only ever be viewers of it.
+# Built at the end of this file, with its own id names, so the ids of the workflows above don't change.
+import uuid as _uuid
+_tseq = [0]
+
+
+def tid():
+    _tseq[0] += 1
+    return str(_uuid.uuid5(_uuid.NAMESPACE_URL, "bluffside-team-file/" + str(_tseq[0])))
+
+
+TEAM_FILE_FORMULA = ("=QUERY(IMPORTRANGE(\"" + SHEET_ID + "\", \"'Manager list'!A:I\"), "
+                     "\"select Col2, Col3, Col4, Col5, Col6 where Col9 = 'Team list'\", 1)")
+TEAM_FILE_JS = r"""// One-off: the body that creates the team's file. One tab, one formula, view-only for staff.
+const create = {
+  properties: { title: 'Bluffside team list (lab)', locale: 'en_US', timeZone: 'America/Chicago' },
+  sheets: [{ properties: { sheetId: 2001, title: 'Team list', gridProperties: { rowCount: 1000, columnCount: 5, frozenRowCount: 1 } },
+    data: [{ startRow: 0, startColumn: 0, rowData: [{ values: [{ userEnteredValue: { formulaValue: __FORMULA__ } }] }],
+             columnMetadata: __TW__.map((p) => ({ pixelSize: p })) }] }],
+};
+const format = { requests: [
+  { repeatCell: { range: { sheetId: 2001 }, cell: { userEnteredFormat: { wrapStrategy: 'WRAP', verticalAlignment: 'TOP' } },
+    fields: 'userEnteredFormat.wrapStrategy,userEnteredFormat.verticalAlignment' } },
+  { repeatCell: { range: { sheetId: 2001, startRowIndex: 0, endRowIndex: 1 }, cell: { userEnteredFormat: { textFormat: { bold: true } } },
+    fields: 'userEnteredFormat.textFormat.bold' } },
+] };
+return [{ json: { create, format } }];
+""".replace("__FORMULA__", json.dumps(TEAM_FILE_FORMULA)).replace("__TW__", json.dumps(TEAM_WIDTHS))
+
+
+def http_team(name, pos, url, body_expr):
+    return {"parameters": {"method": "POST", "url": url, "authentication": "predefinedCredentialType",
+            "nodeCredentialType": "googleSheetsOAuth2Api", "sendBody": True, "specifyBody": "json",
+            "jsonBody": body_expr, "options": {"timeout": 60000}},
+            "type": "n8n-nodes-base.httpRequest", "typeVersion": 4.2, "position": pos, "id": tid(), "name": name,
+            "credentials": SHEETS}
+
+
+team_nodes = [
+    {"parameters": {}, "type": "n8n-nodes-base.manualTrigger", "typeVersion": 1, "position": [0, 0], "id": tid(),
+     "name": "Run once to create the team file"},
+    {"parameters": {"jsCode": TEAM_FILE_JS}, "type": "n8n-nodes-base.code", "typeVersion": 2, "position": [240, 0],
+     "id": tid(), "name": "Describe the team file"},
+    http_team("Create the team file", [480, 0], "https://sheets.googleapis.com/v4/spreadsheets",
+              "={{ JSON.stringify($json.create) }}"),
+    http_team("Wrap and bold", [720, 0],
+              "=https://sheets.googleapis.com/v4/spreadsheets/{{ $json.spreadsheetId }}:batchUpdate",
+              "={{ JSON.stringify($('Describe the team file').first().json.format) }}"),
+    {"parameters": {"assignments": {"assignments": [
+        {"id": tid(), "name": "team_file_id", "value": "={{ $('Create the team file').first().json.spreadsheetId }}", "type": "string"},
+        {"id": tid(), "name": "team_file_link", "value": "={{ $('Create the team file').first().json.spreadsheetUrl }}", "type": "string"},
+        {"id": tid(), "name": "next_step", "value": "Open the link, click cell A1, click Allow access. Share it with staff as Viewer only.", "type": "string"},
+    ]}, "options": {}}, "type": "n8n-nodes-base.set", "typeVersion": 3.4, "position": [960, 0], "id": tid(),
+     "name": "Show the team file link"},
+]
+team_conns = {}
+for a, b in zip(team_nodes, team_nodes[1:]):
+    link(team_conns, a["name"], b["name"])
+json.dump({"name": "Bluffside - Team file setup (one-off)", "nodes": team_nodes, "connections": team_conns,
+           "settings": SETTINGS, "pinData": {}}, open(os.path.join(HERE, "team-file-setup.json"), "w"), indent=2)
+print("team file setup: " + str(len(team_nodes)) + " nodes")
