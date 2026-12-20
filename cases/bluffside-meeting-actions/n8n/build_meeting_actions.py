@@ -14,7 +14,7 @@ import json, os, uuid
 HERE = os.path.dirname(os.path.abspath(__file__))
 SHEET_ID = os.environ.get("SHEET_ID", "1vW05X1tdeDrPm4D64XGIXNPlAZUYtpstp0LyzjmaPrQ")   # created by the setup run, 12/19/26
 THINKING = os.environ.get("THINKING", "medium")   # Groq only. Run 1 used low (35 of 48); see runs/
-MODEL = os.environ.get("MODEL", "gemini-3.5-flash-lite")   # or openai/gpt-oss-120b (Groq). A name starting "gemini" goes to Google.
+MODEL = os.environ.get("MODEL", "gemini-3.8-flash")   # or openai/gpt-oss-120b (Groq). A name starting "gemini" goes to Google.
 GEMINI = {"googlePalmApi": {"id": "9L2f5ojdIQ0LvXHT", "name": "Google Gemini(PaLM) Api account"}}
 INSTRUCTIONS = open(os.path.join(HERE, "instructions-v1.txt"), encoding="utf-8").read().strip()
 GROQ = {"groqApi": {"id": "LXrfCFEVvItUzLgJ", "name": "Groq account"}}
