@@ -8,6 +8,7 @@ Prompt: meeting-notes-prompt-customer-v1.txt. Paste: runs/paste-customer-v1-meet
 | chatgpt-meeting-4-run2.md | Same | Instant | Same, fresh chat | 12/20/26, about 1:33 AM | Same | Line by line (SHA-256 df0804184fc46d7b) |
 | copilot-meeting-4-text-only.md | Microsoft Copilot, free personal account (josh maurer), Josh's Chrome through Claude in Chrome | Auto | Temporary chat | 12/20/26, about 1:40 AM | Message box held the paste line for line (blank lines and two zero-width marks aside) | Words line by line against the page; formatting NOT kept, see below |
 | copilot-meeting-4-run2.md | Same | Auto | Temporary chat, fresh | 12/20/26, about 2:15 PM | Same check; the box was cleared first because a reload had left the earlier paste in it | Headings, numbering, bullets and bold kept, read from the page's structure; matches the page (SHA-256 a8e548b0db03) |
+| gemini-meeting-4.md | Google Gemini (gemini.google.com), free personal account, Josh's Chrome through Claude in Chrome | Auto | Temporary chat | 12/20/26, about 6:45 PM | Text handed to the box matched the paste file; Gemini's box turned the prompt's numbered and bulleted lines into formatted lists, the only difference | Headings, numbering and bullets kept, read from the page's structure; matches the page (SHA-256 ea9ce91078b9) |
 
 ## Against the meeting 4 key
 
@@ -44,3 +45,17 @@ The Copilot answer was read with a page-text tool that drops headings, bold, num
 - Staff talk after the customer leaves the call would land in the customer's notes. No rule covers it.
 - A keep-quiet item the customer needs in writing (a price they asked to keep between the two companies) is removed too; the check list names it so the sender can add it back.
 - Claude drafted the wording, wrote the example after seeing meeting 4 (its private items are a different kind), and scored the runs.
+
+## Gemini run (12/20/26, evening)
+
+Why: the meeting was written by ChatGPT, and the recap prompt had only been tested in ChatGPT and Copilot, which often uses OpenAI's models. Gemini is from a different company. Josh asked for it; pre-run table shown before the run.
+
+Against the meeting 4 key: 22 of 22. All eight dated to-dos right; the customer's two under "What we need from you"; both changed plans where they ended up; the budget figure marked as not a price; the Maple Court sale kept out and listed SENSITIVE; no small talk or personal detail. Jill is named as owner of the spring-schedule check, which the key accepts.
+
+Against what the customer version is for, two slips:
+- The shutoff-sheet job nobody took is under Still open in the part that gets sent ("no owner or agreement"), not left out and listed for the sender. Rule 9 was meant to keep exactly this out of the customer's copy.
+- Jack's remark about John's paperwork is gone entirely: not in the notes and not listed for the sender. That's the safe direction, but the sender isn't told it was said.
+
+Shorter than the other runs (4,058 characters); the approval-limit job (nobody took it) isn't mentioned at all.
+
+Read: the content holds across three vendors. Gemini follows the private-item rules less closely than ChatGPT and Copilot did; the "check before sending" list remains the sender's safety net.
