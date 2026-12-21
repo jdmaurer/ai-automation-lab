@@ -10,7 +10,7 @@ Who this is for: the manager who pastes in a meeting and decides what goes on th
 | Bluffside meeting actions (lab), a Google Sheet | The manager's file. Manager list tab: every row. Team preview tab: what the team's file will show. Never share this file with staff |
 | Bluffside team list (lab), a Google Sheet | The team's file. Shows only the rows the manager marked Team list (meeting, type, what, owner, due, done), pulled in by a formula. Staff get this one, as viewers only |
 | Failure emails | Two kinds go to the alerts inbox. "Bluffside meeting list: a meeting was not added" when the AI's answer couldn't be used; nothing was written. "Bluffside meeting actions crashed" when the workflow stopped partway; sent by Bluffside - Alerts, with the run and the step where it stopped |
-| Customer notes prompt (outside n8n) | For a meeting with a customer: paste it into Copilot or ChatGPT to get notes ready to send. See "Customer meetings" below |
+| Customer notes prompt (outside n8n) | For a meeting with a customer: paste it into Copilot, ChatGPT or Gemini to get notes ready to send. See "Customer meetings" below |
 
 ## Once, at the start (manager)
 
@@ -50,7 +50,7 @@ Mistakes from testing, most likely first:
 
 The steps above work for customer meetings too. To also send the customer a recap, use the customer notes prompt. The maintainer gives it to you.
 
-1. Open Copilot or ChatGPT with your company's work account, not a personal one. The meeting goes to that app.
+1. Open Copilot, ChatGPT or Gemini with your company's work account, not a personal one. The meeting goes to that app.
 2. Paste the whole prompt into the chat box. Don't send it yet. Its last three lines are empty labels:
 
 ```
@@ -71,8 +71,8 @@ Morning. Rachel, can you hear us?
 ```
 
 4. Send it. The app writes notes for the customer. At the bottom is a part marked FOR YOU ONLY.
-5. Read the FOR YOU ONLY part. It lists anything private, and any job nobody took, that was kept out of the notes.
-6. Check every name on our side. In testing, it named someone for a job nobody took in 2 of 4 runs.
+5. Read the FOR YOU ONLY part. It lists anything private, and any job nobody took, that was kept out of the notes. In testing, Gemini sometimes missed one, so also skim the notes above it.
+6. Check every name on our side. In testing, it named someone for a job nobody took in 2 of 5 runs.
 7. Delete the FOR YOU ONLY line and everything below it, then send the rest to the customer.
 
 ## Limits
