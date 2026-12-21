@@ -1,4 +1,4 @@
-MEETING NOTES
+MEETING NOTES  
 Annual maintenance contract discussion with Cedar Run Property Management, Tue 1/26/27
 
 Thank you for meeting with us. Here is what we agreed and who does what next.

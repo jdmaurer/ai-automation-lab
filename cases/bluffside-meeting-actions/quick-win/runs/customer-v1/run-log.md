@@ -58,4 +58,6 @@ Against what the customer version is for, two slips:
 
 Shorter than the other runs (4,058 characters); the approval-limit job (nobody took it) isn't mentioned at all.
 
+Layout note: Gemini showed the section names (Key points, Decisions...) as plain lines, not headings, as the prompt's example does; the saved file matches. Two spaces were added after MEETING NOTES so GitHub keeps the title on its own line, as Gemini showed it.
+
 Read: the content holds across three vendors. Gemini follows the private-item rules less closely than ChatGPT and Copilot did; the "check before sending" list remains the sender's safety net.
