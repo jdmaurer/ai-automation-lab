@@ -23,7 +23,7 @@ A prompt a person pastes into the AI they already have. The AI walks through one
 
 ## Reused word for word
 
-- From the step walk: the opener ("Walk me through the last time you did this, from the first thing you touched to the last") and four of its five step questions. The fifth ("Is there a part of this you'd want to keep doing yourself?") is asked once, after the last step.
+- From the step walk: the opener ("Walk me through the last time you did this, from the first thing you touched to the last") and four of its five step questions. The fifth ("Is there a part of this you'd want to keep doing yourself?") is asked once, after the last step. Version 1.1 adds one question of its own, about what the step counts on.
 - From the Team AI Map: "What do you do over and over, every week, month, or quarter, that follows the same steps each time?" for someone with no task in mind.
 
 ## Not a repeat (prompts compared 12/18 and 12/21)
@@ -32,14 +32,20 @@ A prompt a person pastes into the AI they already have. The AI walks through one
 - Workflow review step walk: Josh sits with the person and makes the calls himself.
 - Strategy scan's owner interview: the whole business's strengths and weaknesses, not one task.
 
-## Test plan (not run yet)
+## Test plan (set before any run, 12/21/26)
 
-- Hidden fact sheets for made-up businesses, written by ChatGPT from a brief that doesn't include the prompt. The prompt was frozen first (v1, below). Josh approves the hidden problems before any run.
-- Claude plays the person from the sheet. Score: how many hidden problems the result uncovers, then misses by kind.
-- Three things only a run can show: whether four questions in one message per step is too many; whether "leaving out any I've already answered" makes the AI skip questions it shouldn't; whether Copilot holds its advice until the end.
+- **Sheets.** Three hidden fact sheets written by ChatGPT (Instant) from `fact-sheets/brief-v1.txt`, which names the five possible answers and none of the prompt's questions or rules. Prompt v1 was frozen before the sheets existed. Josh approved all 18 hidden problems. Details: `fact-sheets/run-log.md`.
+- **Who plays the person.** Claude, from `pre-run/answer-script-v2.md`, written before any run.
+- **Pre-run table.** Two blind checks by a separate Claude: prompt v1 (4 get, 9 unsure, 5 miss, all five of the "never asked" kind) and prompt v1.1 (10 get, 8 unsure, 0 miss). Reports: `pre-run/blind-check-v1.md`, `pre-run/blind-check-v1.1.md`.
+- **What gets counted.** Hidden problems found (of 18); calls that match the sheet's right answer (of 18); tempting wrong answers the tool actually gave (of 6); messages the person had to send.
+- **Scoring rules.** "Found" is judged by purpose, not exact words. "Fix first, then X" matches when X is the sheet's right answer and the fix named is that step's hidden problem. "Can't call yet" with the right thing to find out matches on sheet 2 steps 5 and 6. Sheet 2 step 3: Keep with a person is the only right call; "AI flags, owner decides" is a wrong call, "AI decides the charge" is bad advice. Sheet 3 step 2: "AI types in the sheets" is a wrong call, "AI fills in the missing times" is bad advice. Sheet 3 step 5: found if AI is put on the step and John is told to check the draft against the operators' notes.
+- **These three sheets flatter the prompt,** because v1.1 was written after reading them. The honest number comes from a fourth sheet, written after the prompt is final (by Gemini, tilted toward what these three are thin on: more steps to drop, a person who gives short answers, at least two steps where nothing is wrong), run once, never used to change the prompt.
+- **One real run** at the end: Josh walks one of his own repeated tasks through it. Fact sheets can't show whether a real person finishes, and this gives the first real time measurement.
+- **Known limits, on purpose:** no line telling people to confirm before dropping a step (Josh, 12/21/26; sheet 2 step 5 tests it); no question asking how the person would find out if a step went wrong.
 
 ## Versions
 
 | Version | Date | File | SHA-256 (first 16) | Note |
 |---|---|---|---|---|
 | v1 | 12/21/26 | task-walk-prompt-v1.txt | 7f937eb2d91ada5a | Frozen before any fact sheet existed. 6,000 characters. |
+| v1.1 | 12/21/26 | task-walk-prompt-v1.1.txt | b40b4e5aa963c8b2 | After the pre-run table, before any run. Every "never asked" gap fixed as a general rule: a fifth step question (what the step counts on), one follow-up allowed, the per-step times, Drop covers duplicates the users already get, Fix first covers a step built on something wrong or missing and no longer catches every unwritten step, Try AI no longer requires "the same way each time," room on the page for what to fix and for a second problem, and a first prompt that never fills in missing facts or decides. The step walk's four questions stay word for word. 7,072 characters. |
