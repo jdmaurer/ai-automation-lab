@@ -91,3 +91,19 @@ Copilot. I expect most people who use this to be on the lowest company Copilot p
 My role: asking who it's for and whether they'd finish it; changing it from owners to whoever does the task; cutting a spreading warning down to one plain line; catching that "Stop" read as "halt"; choosing ChatGPT to write the fact sheets and running the brief; approving the 18 hidden problems; asking what a manager and a technical reviewer would want to see; proposing the fresh fourth sheet; insisting that predicted misses be fixed before the run; approving versions 1 and 1.1 and setting the pass bar; moving the runs to a new Opus chat.
 
 Built with Claude: the design and two versions of the prompt; the brief for the fact sheets; the script of what each made-up person says; two blind checks before any run; the scoring rules; the note to the marketing track.
+
+## Monday 12.21.26 into Tuesday 12.22.26, about 8:45 PM to 12:15 AM — First Task Walk test runs, and changing the test tool
+
+The goal: run the Task Walk on the made-up businesses and find out whether it catches the problems hidden in them.
+
+A fair score. Before the first run, one scoring question came up: on 5 of the 18 steps, the fact sheets allow a second answer. I had it double-checked before saying yes. It counts only when the advice also names that step's hidden problem, and every score says how many came that way.
+
+The bakery, twice. In free Copilot, version 1.1 got all 6 calls right, gave no bad advice, and found 4 of the 6 hidden problems. Both misses were problems it mentioned without saying what to do. I approved one change, that a leftover problem always comes with one thing to do about it, and the rerun found 5 of 6 with every call still right.
+
+Checking a fix before using it. For the print shop, the proposed fix was a line about work you hand off. I asked for a check that it was worth doing and wouldn't cause something we didn't want. It would have: the first wording fit the last step of almost any task. The version I approved asks whether anyone would notice if the work went missing.
+
+Changing the test tool. The print shop run stopped at Copilot's daily limit, right before its answer. I asked why the pass bar was only for Copilot. The reason in the notes was that Copilot is the weakest tool most people have, and nobody had measured that. I had it checked on Microsoft's own pages. Microsoft doesn't claim paid Copilot answers better than free, only that it has higher limits and better access at busy times. So I moved the test to Gemini, which I already pay for. The passing score stays the same. The Copilot runs stay on record and don't count, and Copilot gets one run at the end, because people at companies will use the prompt there.
+
+My role: having the scoring rule checked before the first run; approving versions 1.2 and 1.3; asking for the check that caught a wording that was too broad; asking why the bar was tied to one tool; questioning the untested assumption behind it; deciding to move the test to Gemini, with Copilot as one check at the end.
+
+Built with Claude: the three Copilot runs, saved word for word and scored; prompt versions 1.2 and 1.3; the reading of Microsoft's pages; the predictions for the Gemini runs.

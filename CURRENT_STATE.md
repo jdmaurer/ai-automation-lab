@@ -1,8 +1,18 @@
-# CURRENT STATE — updated 12/21/26 (Dec 21, about 11:20 PM) — RESUME HERE
+# CURRENT STATE — updated 12/22/26 (Dec 22, about 12:15 AM) — RESUME HERE
 
 Canonical baton under [AI_HANDOFF_PROTOCOL.md](AI_HANDOFF_PROTOCOL.md). Latest finished case: [Bluffside Meeting Actions](cases/bluffside-meeting-actions/README.md) (build 5, finished 12/20/26). Driftless Inbox Triage (Week 8) is closed: scope frozen, essential documentation complete, overall release NOT_ESTABLISHED.
 
-## Single next action (updated Dec 21, about 11:20 PM) — READ THIS FIRST
+## Single next action (updated Dec 22, about 12:15 AM) — READ THIS FIRST
+
+Two threads. Neither waits on Copilot. (1) NEXT BUILD, in a new chat: Week 11 item 4, HubSpot's free CRM on the Rivertown lead intake; the kickoff is in NEXT_SESSION_START.md; nothing started. (2) TASK WALK, in the chat that opened as "Copilot check": the test moved from free Copilot to Gemini on 12/22 (Josh). The bakery, print shop and metal shop run fresh in Gemini on v1.3; results go in cases/task-walk/runs/.
+- Why it moved: "free Copilot is the weakest tool" was never measured, and its daily limit kept stopping the tests. The bar is unchanged (14 of 18 problems, 14 of 18 calls, 0 of 6 tempting wrong answers). The changed lines are in design.md: Where it runs, Pass bar, These three sheets flatter the prompt.
+- Predictions, written before the Gemini runs: cases/task-walk/pre-run/predictions-v1.3.md.
+- The three Copilot runs stay on record and don't count. The print shop's Copilot chat won't be finished. The chat "Copilot bakery run results" is done: its log entry, tracker rows and notes were written from the other chat, so don't close it out.
+- After the bar is met: ChatGPT writes the fresh fourth sheet, run once each in Gemini, Copilot and ChatGPT (about 16 to 19 messages in Copilot; run it before any marketing test that day). Then Josh's own timed walk. An app that does badly on the fourth sheet isn't listed as one the prompt works in.
+- Free month of Microsoft 365 Personal: worth doing for marketing's 14 waiting Copilot tests, in one sitting with Josh, turning off the renewal the same day ($99.99 a year otherwise). Not started. Copilot Business ($25.20 a month) only when the paid-only skill tests are ready to run.
+- Use Fable for Week 11 item 5 (proposal template, client rollout kit); Opus is enough for the HubSpot build.
+
+## Single next action (updated Dec 21, about 11:20 PM) — history
 
 Two threads. (1) NEXT BUILD, in a new chat: Week 11 item 4, HubSpot's free CRM on the Rivertown lead intake; the kickoff is in NEXT_SESSION_START.md; nothing started. (2) TASK WALK, in its own chat after free Copilot resets (its banner on 12/21 said 6:00 PM): finish the print shop, then the metal shop, then the bakery again, all on v1.3. That chat has not written its week-log entry or tracker rows yet.
 - Runs so far, free Copilot (cases/task-walk/runs/, scores in scores.md): bakery on v1.1, 4 of 6 hidden problems found; bakery on v1.2, 5 of 6. Both: 6 of 6 calls right, 0 of 2 tempting wrong answers. Print shop on v1.3 stopped by the daily limit after the six steps, before the calls; not scored.

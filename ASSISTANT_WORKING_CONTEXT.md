@@ -526,3 +526,23 @@ Tool knowledge:
 - A blind check through a separate Claude on Opus 5.5 (prompt, three fact sheets, the answer script; report only, no file edits) took about 90 seconds and about 120,000 tokens each time.
 - ChatGPT's Instant model wrote three usable fact sheets from a 3,800-character brief in one answer. Josh ran it himself and pasted the answer with ChatGPT's copy icon, which keeps the headings and tables as markdown.
 - Free Copilot: about six test chats a day on 12/20/26 (marketing-track CURRENT_STATE); tests run in Josh's own Chrome through Claude in Chrome, temporary chat (marketing-track D274). It took a 10,315-character paste on 12/13/26; Task Walk v1.1 is 7,072.
+
+## 2026-12-22 (Task Walk: first runs, then the move to Gemini)
+
+Working rules (Josh):
+- "Free Copilot is the weakest tool" was an assumption, never measured. Don't use it as a reason, and don't replace it with another unmeasured ranking (Gemini included). Copilot is one check at the end, never a gate: when it's out, other work goes on.
+- When a limit stops work, count the lost evening as a cost, not only the number of runs.
+- If Claude promises to check something later, it goes on a list a later chat reads. On 12/6 Claude promised to check for the Copilot Studio extension, on 12/7 another chat talked Josh out of it, and he remembered.
+
+Copilot facts, read on Microsoft's pages 12/21/26:
+- No current page names the model for free or paid personal Copilot, or claims paid answers are better. Paid personal plans get "preferred access to AI models during peak times." No page found says free users drop to a lighter model.
+- Work accounts with no Copilot license: web only, limits not published. With a license: priority access and work data.
+- Microsoft 365 Personal: one month free, then it renews at $99.99 for a year unless canceled (try-prs page); or $6.99 for the first month, then $9.99 a month. The two can't be combined. It must go on the same Microsoft account Copilot uses. "Higher usage than free," no number.
+- Free Copilot took 50 messages on the evening of 12/21/26 (19 + 16 + 15) and refused the next; the banner said 6:00 PM. Not a published number. The marketing track shares it.
+
+Tool knowledge (running a scripted chat in Copilot, works in about 5 minutes):
+- Open a new tab, copilot.cloud.microsoft/home, click the button named Temporary chat, and paste the prompt from raw.githubusercontent.com at a commit, checking its SHA-256 on the page first.
+- A small page script pastes one message, clicks Send, waits until the reply stops changing for 4 seconds, and logs both sides with the reply's HTML. The log is then turned into markdown and its SHA-256 compared with the saved file, so the transcript is exact.
+- Click by element name, never by position: a page shift put one click on Upgrade (nothing was bought).
+- Advice for Week 11 item 5 (proposal template, client rollout kit): start it in Fable, since it draws on a lot of existing material and the wording matters.
+

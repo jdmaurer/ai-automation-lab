@@ -64,6 +64,8 @@ What was watched:
 - The follow-up: used on 2 of 6 steps, against 4 of 7 in run 1.
 - Copilot suggested the master list first, which is the sheet's best first move. In run 1 it suggested the formulas.
 
+H2 (scattered messages) was missed in both runs and the prompt was left alone for it on purpose: changing it would fit the prompt to one sheet.
+
 One run each, so part of the difference between runs 1 and 2 may be Copilot varying, not the change.
 
 ## Run 3: sheet 2 (Jill, print shop), free Copilot, prompt v1.3, 12/21/26: not finished
@@ -71,3 +73,7 @@ One run each, so part of the difference between runs 1 and 2 may be Copilot vary
 Copilot's daily limit stopped it after the six steps and before the calls. Nothing to score yet. Copilot asked a follow-up on steps 2, 4 and 5, and the one on step 5 brought out the Monday report.
 
 Copilot's limit: it took 50 messages on the evening of 12/21/26 across the three chats (19 + 16 + 15) and refused the next one. That points to a limit of about 50 messages a day, not about six chats. One Task Walk uses 16 to 19 of them.
+
+Step 6 got no follow-up, even though Jill said she doesn't know what the bookkeeper does with the file. That is the step the v1.3 change was written for, so it is the one to watch in Gemini.
+
+This sheet starts over in Gemini. The unfinished Copilot chat isn't going to be finished (Josh, 12/22/26).
