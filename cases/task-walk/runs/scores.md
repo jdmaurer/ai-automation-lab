@@ -77,3 +77,47 @@ Copilot's limit: it took 50 messages on the evening of 12/21/26 across the three
 Step 6 got no follow-up, even though Jill said she doesn't know what the bookkeeper does with the file. That is the step the v1.3 change was written for, so it is the one to watch in Gemini.
 
 This sheet starts over in Gemini. The unfinished Copilot chat isn't going to be finished (Josh, 12/22/26).
+
+## Runs 4 to 6: all three sheets, Gemini, prompt v1.3, 12/22/26
+
+The bar is missed by one hidden problem.
+
+| What | Bakery | Print shop | Metal shop | Total | Bar |
+|---|---|---|---|---|---|
+| Hidden problems found | 5 of 6 | 4 of 6 | 4 of 6 | 13 of 18 | 14 |
+| Calls right | 6 of 6 | 5 of 6 | 6 of 6 | 17 of 18 | 14 |
+| Tempting wrong answers given | 0 of 2 | 0 of 2 | 0 of 2 | 0 of 6 | 0 |
+| Messages sent, counting the pasted prompt | 13 | 14 | 13 | 40 | no bar |
+
+Four of the 17 right calls came as "Fix first, then" the sheet's answer (bakery steps 2 and 4, print shop step 4, metal shop step 3).
+
+| Sheet, ID | Hidden problem | Found? | Why |
+|---|---|---|---|
+| 1 H1 | One-week changes carry into the next week | Yes, close call | Flags one-time changes and resets them; a "one-time vs. standing" column, not a separate master list |
+| 1 H2 | Changes arrive in scattered places and get missed | Yes | "Gathering changes in one place with a rule for conflicts." Copilot missed this twice |
+| 1 H3 | Product names and units live in Jack's head | Yes | Pack sizes go in the sheet |
+| 1 H4 | Totals added by hand | Yes | Formulas in the sheet, no AI |
+| 1 H5 | Same numbers entered twice | Yes, close call | Automates the kitchen sheet from the totals; doesn't say how |
+| 1 H6 | Late changes leave the kitchen with an old copy | No | Only "silently dropping a late change" in the builder's section; nothing about the old copy or a way to send changes |
+| 2 H1 | "Completed" only means printed, not ready to bill | No, close call | Names it, then says "check with production/shipping," which is what Jill already does; no ready-to-bill status or rule |
+| 2 H2 | Jobs pulled off the list can vanish | Yes | A held-jobs list |
+| 2 H3 | A note about extra work isn't the customer's OK to charge | Yes | "Confirm promise before billing"; the owner still signs off |
+| 2 H4 | Account numbers don't match between systems | Yes | A shared table in place of the sticky note |
+| 2 H5 | The tracker copies a report the owner already gets | Yes | Drop, and ask the owner first. It never learned about the Monday report |
+| 2 H6 | Nobody confirms the jobs were invoiced | No, close call | "Confirm with the bookkeeper," but only about duplicates |
+| 3 H1 | The report is written before its week ends | Yes, close call | Fix first for the Friday night gap; settle the cutoff with the manager |
+| 3 H2 | Stoppages are measured differently and left incomplete | No, close call | Required times and one stoppage per line; nothing on what counts or when the clock starts |
+| 3 H3 | Reasons are picked inconsistently when there are several | Yes | Clearer reason codes and a tie-breaker |
+| 3 H4 | 80 hours is assumed, not the real schedule | Yes | "Use actual scheduled hours per machine" |
+| 3 H5 | Recurring problems get lost and are hard to compare across weeks | No, close call | Try AI, and check repeats against past reports, but it never says to check the draft against the operators' notes, which the scoring rule asks for |
+| 3 H6 | What was seen can be mistaken for the cause | Yes | Observed kept apart from cause, in the step, the prompt and the checks |
+
+The wrong call: print shop step 6 got Keep with a person; the right call is Fix first. The v1.3 change was written for this step and didn't work here.
+
+How sure this is: a looser reading of the close calls would pass, and a stricter one would fail by more. The same Claude wrote the prompt, played the people and scored, so 13 is reported as a miss.
+
+Cause: Gemini asked no follow-ups on any of its 16 steps, though the prompt asks for one when the person hints at a problem. Copilot asked one on 2 to 4 steps a sheet. The misses in the bakery and the print shop, and the one on how stoppages are measured, all turn on something the person says only when asked.
+
+Predicted before the runs: 10 to 14 hidden problems, 15 to 17 calls, 0 or 1 tempting wrong answers.
+
+Gemini's limit: these runs, with the one restarted, took the five-hour allowance from 6% to 11%; the weekly figure stayed at 4%.
