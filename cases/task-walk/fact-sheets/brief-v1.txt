@@ -1,0 +1,50 @@
+I'm testing an AI tool. A person tells the tool about one task they do over and over at work. The tool asks about each step, then says what to do with each one: stop doing it, keep it with a person, fix how it's done first, automate it without AI, or try AI on it.
+
+To test it, I need hidden fact sheets. Each one describes a made-up small business, one person there, and one repeated task, including things about the task that the person wouldn't mention unless asked the right question. I'll play the person and answer the tool's questions from the sheet. Then I'll score the tool by how many of the hidden problems it uncovered.
+
+Write three fact sheets. You haven't seen the tool's questions, and that's on purpose: write what would really be true in a business like this, not what you think a tool would look for.
+
+Rules for all three:
+- US small businesses with 5 to 50 people, in three different industries. Not home services (heating, plumbing, electrical), and no task that sits in insurance, healthcare, law, hiring or firing, or school admissions.
+- Everything is made up. The only first names used are Jack, Jill, John and Jane. No real companies, and no customer names: say "a customer."
+- Three different kinds of people: an owner who does the task themselves, an office or operations person, and someone whose main job isn't office work.
+- The task is ordinary and has 4 to 7 real steps: the kind of thing that eats a few hours a week or a month.
+- Each sheet hides 4 to 6 problems. Make them the kind a sharp outside reviewer finds in real businesses, and vary them across the three sheets. Don't make them obvious: the person shouldn't hand them over in their first description.
+- In one of the three, the honest conclusion is that AI doesn't belong in the task right now.
+- In one of the three, the person doesn't know something important about a step and would say so if asked.
+- Across the set, include at least two steps where a careless reviewer would recommend AI and be wrong, and at least two where AI really would help.
+- Across the set, each of the five answers is the right one for at least one step.
+
+Lay out each sheet like this:
+
+FACT SHEET [number]: [the business, in a few words]
+
+The business: [two or three lines]
+The person: [first name, role, how long they've done this task, and how they talk: brief, chatty, defensive, in a hurry]
+The task: [its name, how long it takes, how often]
+Does this person do every step themselves? [yes, or which steps someone else does]
+
+What the person says when asked to walk through it:
+[Their own loose words, the way someone would say it out loud, 4 to 8 sentences. This is all they volunteer.]
+
+The steps as they really are:
+[For each step: what's really done, with what, and what happens to the result afterwards. Add anything about the step that someone watching for a week would notice. Give enough detail that I can answer follow-up questions without making things up.]
+
+What the person says only if asked:
+[A list. For each item: the kind of question that would bring it out, and the answer in the person's own words.]
+
+What the person doesn't know:
+[A list, and what they'd say if asked.]
+
+Hidden problems:
+[Numbered H1, H2 and so on. For each: the step it belongs to, the problem in one line, and what the tool's final advice would have to say for me to count it as found.]
+
+The right answer for each step:
+[One of: stop doing it, keep it with a person, fix how it's done first, automate it without AI, try AI on it. One line of reasoning. If a second answer would also be defensible, name it.]
+
+The best first move for this person: [one line]
+
+Tempting wrong answers:
+[Two things a careless reviewer would say, and why each is wrong.]
+
+Write all three in full, in plain words. Don't add advice for me or a summary at the end.
