@@ -167,3 +167,52 @@ What the two rounds say together:
 Predicted before the runs: 14 to 17 hidden problems, 16 to 18 calls. The hidden problems came in below that.
 
 Close calls are scored as misses when the page doesn't say what to do. The same Claude wrote the prompt, played the people and scored.
+
+## Runs 10 to 12: all three sheets, Gemini, prompt v1.5, 12/22/26
+
+The bar is missed by three hidden problems, the lowest of the three Gemini rounds.
+
+| What | Bakery | Print shop | Metal shop | v1.5 total | v1.4 | v1.3 | Bar |
+|---|---|---|---|---|---|---|---|
+| Hidden problems found | 5 of 6 | 3 of 6 | 3 of 6 | 11 of 18 | 13 | 13 | 14 |
+| Calls right | 5 of 6 | 5 of 6 | 5 of 6 | 15 of 18 | 16 | 17 | 14 |
+| Tempting wrong answers given | 0 of 2 | 0 of 2 | 0 of 2 | 0 of 6 | 0 | 0 | 0 |
+| Messages sent, counting the pasted prompt | 18 | 20 | 13 | 51 | 48 | 40 | no bar |
+
+Two of the 15 right calls came as "Fix first, then" or on the sheet's second answer (bakery step 4, metal shop step 3).
+
+| Sheet, ID | Hidden problem | v1.3 | v1.4 | v1.5 | Why (v1.5) |
+|---|---|---|---|---|---|
+| 1 H1 | One-week changes carry into the next week | Yes | Yes | Yes | A standing master list and a one-time column |
+| 1 H2 | Changes arrive in scattered places and get missed | Yes | No | No | Keep with a person, with nothing to do about missed messages |
+| 1 H3 | Product names and units live in Jack's head | Yes | Yes | Yes | A written unit table per customer |
+| 1 H4 | Totals added by hand | Yes | Yes | Yes | Spreadsheet formulas |
+| 1 H5 | Same numbers entered twice | Yes | Yes | Yes, close call | Automates the kitchen sheet; doesn't say how |
+| 1 H6 | Late changes leave the kitchen with an old copy | No | No | Yes | One revised PDF, marked with time and version, after every late change |
+| 2 H1 | "Completed" only means printed, not ready to bill | No | Yes | No | Asks production for a status rule, but for jobs not marked yet |
+| 2 H2 | Jobs pulled off the list can vanish | Yes | Yes | Yes | A hold log |
+| 2 H3 | A note about extra work isn't the customer's OK to charge | Yes | No | Yes, close call | "Ticket notes aren't always billable," with the owner's sign-off |
+| 2 H4 | Account numbers don't match between systems | Yes | Yes | No, close call | Names the sticky note; nothing to do about it |
+| 2 H5 | The tracker copies a report the owner already gets | Yes | Yes | Yes | Drop, and ask the owner |
+| 2 H6 | Nobody confirms the jobs were invoiced | No | No | No, close call | Jill said it outright this time; the page says "no visibility on duplicates" and stops |
+| 3 H1 | The report is written before its week ends | Yes | Yes | No, close call | Names the Friday gap; nothing to do about it |
+| 3 H2 | Stoppages are measured differently and left incomplete | No | No | No, close call | Missing times and combined lines; nothing on what counts or when the clock starts |
+| 3 H3 | Reasons are picked inconsistently when there are several | Yes | Yes | Yes | Clear reason rules and a tie-breaker |
+| 3 H4 | 80 hours is assumed, not the real schedule | Yes | Yes | Yes | Each machine's actual scheduled hours |
+| 3 H5 | Recurring problems get lost and are hard to compare across weeks | No | Yes | No, close call | Checks against totals and past weeks, not the operators' notes |
+| 3 H6 | What was seen can be mistaken for the cause | Yes | Yes | Yes, close call | "No invented causes" in the checks |
+
+The wrong calls: bakery step 2 (Keep with a person), print shop step 6 (Automate; the right call is Fix first) and metal shop step 1 (Keep with a person for now; the right call is Fix first).
+
+What the new question did: it worked in the conversation. In the bakery and the print shop, Gemini's follow-up went straight to the problem missed twice before. In the bakery that reached the page. In the print shop it didn't: Jill said nobody confirms the invoices, and the page only mentioned duplicates.
+
+What the three rounds say together:
+- 13, 13 and 11. The prompt changes didn't raise the score, and one run of each sheet can't tell the versions apart.
+- 16 of the 18 were found at least once. No single run gets all of what the prompt can find.
+- The weak part is now the page, not the questions. On three of the seven v1.5 misses (2 H4, 2 H6, 3 H1) the page names the trouble and stops, though the prompt asks for one thing to do about it.
+- Gemini follows the same instruction in one chat and not in the next: follow-ups on every step for Jack and Jill, none for John.
+- Across all nine Gemini runs: 48 of 54 calls right, and none of the 18 chances for a tempting wrong answer taken.
+
+Predicted before the runs: 14 to 16 hidden problems, 16 to 18 calls. Both came in below that.
+
+The same Claude wrote the prompt, played the people and scored. Close calls are scored as misses when the page doesn't say what to do.
