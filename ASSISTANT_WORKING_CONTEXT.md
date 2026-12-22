@@ -500,3 +500,29 @@ Tool knowledge:
 - Copilot: the jdmaurer Labs Copilot account closed 12/7/26 (Josh). Use free Copilot at copilot.cloud.microsoft in the orange "Joshua" Chrome window (joshuadmaurer@gmail.com) through Claude in Chrome. Two Chrome browsers can be connected; list_connected_browsers shows which is in use. The Temporary chat button is at the top of the page ("This chat won't be saved or create memories"). The model shows as Auto. Page code can fetch the paste file from raw.githubusercontent.com at a commit and paste it with a synthetic ClipboardEvent into [role=textbox][contenteditable=true]; the reply is in [data-testid=markdown-reply]. Clicks: navigate alone, then batch the rest.
 - ChatGPT (built-in browser): open https://chatgpt.com/?temporary-chat=true, then switch "Personalized" (top right) to "Unpersonalized", which ignores memory, plugins and custom instructions; a plain temporary chat still reads memory. Its page blocks fetch to GitHub, so put the text in page code as a string and check its SHA-256 against the file before pasting. A long paste becomes an attachment chip; "Show in text field" puts it in the message box. The model shows as Instant; the reply is in [data-response-body].
 - Save each answer word for word as markdown (headings as #, bold as **) and check the saved file's SHA-256 against the page's before committing.
+
+
+## 2026-12-21 (Task Walk design; Opus 5.5 for the reading, Fable 5.2 for the design)
+
+Working rules (Josh):
+- Before any design choice, answer his three questions from the research and his own decisions: who is it for, would they sit down and finish it, is there a better way. When he says "explain it like a fifth grader," he wants to be brought back up to speed on why the thing exists.
+- Don't carry a word from a plan line into a design without asking what it's doing there. "Owner" came from the Week 11 plan; the method was always about the person who does the task.
+- A caution is said once, where it applies. On 12/21 a "check with your manager" line started spreading across the design and he had to stop it: people can use judgment. A rule from another file (the manager checklist) is not a reason to add a line.
+- Don't use a label he hasn't seen as if he knows it ("the Stop rule"). When wording came from an earlier Claude draft that he never confirmed, say so before building on it. The step walk's four calls were Claude's 11/16 draft and still listed as an open question for him.
+- Never go into a test predicting a miss (his 12/18 rule; Claude slipped on it again 12/21 with "we can decide then"). Build the whole pre-run table first, fix every gap where the prompt never asks, as a general rule and not one fitted to a sheet, and leave for the run only what the prompt already asks for.
+- After a string of double-checks, say plainly when reading has stopped finding things and what only a run can answer.
+- Say plainly whether the next step means switching the model in this chat or starting a new chat, and don't start major work at that point. He gets confused when Claude starts running.
+- Read the other repo's CURRENT_STATE before answering a question about buying or limits. On 12/21 Claude quoted an older Copilot decision (D156) and missed the 12/10 note and the daily-limit note in marketing-track CURRENT_STATE.
+
+Test design lessons:
+- For hidden fact sheets, the test apps never see the sheet, so what matters is that the sheet's writer and the prompt's writer differ. Claude wrote the prompt, so ChatGPT wrote the sheets. Freeze the prompt first.
+- Don't ask the sheet writer for the same fields the tool asks about; that plants the hidden problems where the tool looks. Ask what someone watching for a week would notice.
+- Write the person's answers to each tool question before any run, and have the blind checker review that script too. The first script was too generous to one person and too stingy with another.
+- Counting hidden problems found rewards a tool that complains about everything. Count calls that match the right answer as well, and the tempting wrong answers it gives.
+- Changing a prompt after reading the test sheets flatters its score on them. Keep a fresh sheet, written after the prompt is final, for the honest number.
+
+Tool knowledge:
+- add_repo with access "push" works for both repos. marketing-track: fetch with --depth=50 and fast-forward before editing; another chat may have closed out since the clone.
+- A blind check through a separate Claude on Opus 5.5 (prompt, three fact sheets, the answer script; report only, no file edits) took about 90 seconds and about 120,000 tokens each time.
+- ChatGPT's Instant model wrote three usable fact sheets from a 3,800-character brief in one answer. Josh ran it himself and pasted the answer with ChatGPT's copy icon, which keeps the headings and tables as markdown.
+- Free Copilot: about six test chats a day on 12/20/26 (marketing-track CURRENT_STATE); tests run in Josh's own Chrome through Claude in Chrome, temporary chat (marketing-track D274). It took a 10,315-character paste on 12/13/26; Task Walk v1.1 is 7,072.
