@@ -121,3 +121,49 @@ Cause: Gemini asked no follow-ups on any of its 16 steps, though the prompt asks
 Predicted before the runs: 10 to 14 hidden problems, 15 to 17 calls, 0 or 1 tempting wrong answers.
 
 Gemini's limit: these runs, with the one restarted, took the five-hour allowance from 6% to 11%; the weekly figure stayed at 4%.
+
+## Runs 7 to 9: all three sheets, Gemini, prompt v1.4, 12/22/26
+
+The bar is missed by one hidden problem again.
+
+| What | Bakery | Print shop | Metal shop | Total | v1.3 total | Bar |
+|---|---|---|---|---|---|---|
+| Hidden problems found | 4 of 6 | 4 of 6 | 5 of 6 | 13 of 18 | 13 | 14 |
+| Calls right | 5 of 6 | 5 of 6 | 6 of 6 | 16 of 18 | 17 | 14 |
+| Tempting wrong answers given | 0 of 2 | 0 of 2 | 0 of 2 | 0 of 6 | 0 | 0 |
+| Messages sent, counting the pasted prompt | 18 | 14 | 16 | 48 | 40 | no bar |
+
+Four of the 16 right calls came as "Fix first, then" the sheet's answer (bakery step 4, print shop step 4, metal shop steps 3 and 4).
+
+| Sheet, ID | Hidden problem | v1.3 | v1.4 | Why (v1.4) |
+|---|---|---|---|---|
+| 1 H1 | One-week changes carry into the next week | Yes | Yes | One master sheet of standing orders |
+| 1 H2 | Changes arrive in scattered places and get missed | Yes | No | The follow-up went to conflicting messages, and the step became Keep with a person |
+| 1 H3 | Product names and units live in Jack's head | Yes | Yes | Box sizes in the master sheet; write down the shorthand |
+| 1 H4 | Totals added by hand | Yes | Yes, close call | Automate, no AI, for calculator errors; never says formulas |
+| 1 H5 | Same numbers entered twice | Yes | Yes, close call | Automates the kitchen sheet; doesn't say how |
+| 1 H6 | Late changes leave the kitchen with an old copy | No | No, close call | A check that the supervisor saw it; nothing about changes after that |
+| 2 H1 | "Completed" only means printed, not ready to bill | No | Yes | Separate "printing done" from "shipped/ready" |
+| 2 H2 | Jobs pulled off the list can vanish | Yes | Yes | A dated hold log, reviewed every week |
+| 2 H3 | A note about extra work isn't the customer's OK to charge | Yes | No, close call | Keeps the owner's sign-off, but says only that notes "can be wrong or missing" |
+| 2 H4 | Account numbers don't match between systems | Yes | Yes | A shared table in place of the sticky note |
+| 2 H5 | The tracker copies a report the owner already gets | Yes | Yes | Drop, and ask the owner |
+| 2 H6 | Nobody confirms the jobs were invoiced | No | No | Mentions the assumed duplicate check, with nothing to do about it |
+| 3 H1 | The report is written before its week ends | Yes | Yes, close call | Fix the Friday night cutoff first |
+| 3 H2 | Stoppages are measured differently and left incomplete | No | No, close call | Missing times and combined lines; nothing on what counts or when the clock starts |
+| 3 H3 | Reasons are picked inconsistently when there are several | Yes | Yes, close call | Clear reason choices, said in the calls and only hinted at on the page |
+| 3 H4 | 80 hours is assumed, not the real schedule | Yes | Yes | Get the real schedule from the production manager |
+| 3 H5 | Recurring problems get lost and are hard to compare across weeks | No | Yes | A draft from the notes and past reports, checked against both |
+| 3 H6 | What was seen can be mistaken for the cause | Yes | Yes | Unknown causes stay marked as unknown |
+
+The wrong calls: bakery step 2 (Keep with a person; the right answer is Try AI, or Fix first) and print shop step 6 (Keep with a person for now; the right answer is Fix first).
+
+What v1.4 changed: Gemini now asks follow-ups. In the bakery it asked one on all 5 of its steps, and in the metal shop on 3 of 5. In the print shop it asked three but ran them into the next question without waiting. The total didn't move: two problems were gained and two were lost.
+
+What the two rounds say together:
+- 15 of the 18 were found at least once. One run of each sheet moves by a problem or two on its own, so 13 against 13 doesn't show that either version is better.
+- Three were missed both times: the kitchen's old copy, the invoices nobody confirms, and how stoppages are measured. The first two are the same thing: nobody asks how the person would find out if it went wrong. That question was left out on purpose on 12/21/26, because no predicted miss depended on it (design.md, Known limits). Two real misses now do.
+
+Predicted before the runs: 14 to 17 hidden problems, 16 to 18 calls. The hidden problems came in below that.
+
+Close calls are scored as misses when the page doesn't say what to do. The same Claude wrote the prompt, played the people and scored.
