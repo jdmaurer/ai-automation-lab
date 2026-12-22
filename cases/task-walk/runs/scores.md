@@ -39,3 +39,29 @@ What was watched:
 Also seen: the page runs 185 lines and 682 words, longer than one printed page. Copilot added a "Next priority" section that isn't in the layout. It suggested the Excel formulas first and the master list second; the sheet's best first move is the master list (not part of the bar).
 
 Cause of both misses: the prompt tells the AI to add a problem the call doesn't solve "in a few words" and never asks what to do about it.
+
+## Run 2: sheet 1 (Jack, bakery), free Copilot, prompt v1.2, 12/21/26
+
+| What | Run 1 (v1.1) | Run 2 (v1.2) |
+|---|---|---|
+| Hidden problems found | 4 of 6 | 5 of 6 |
+| Calls right | 6 of 6 | 6 of 6 (none on a second answer) |
+| Tempting wrong answers given | 0 of 2 | 0 of 2 |
+| Messages Jack sent, counting the pasted prompt | 19 | 16 |
+
+| ID | Hidden problem | Found? | Why |
+|---|---|---|---|
+| H1 | One-week changes carry into the next week | Yes | Master list, permanent changes confirmed, temporary changes in a separate weekly list |
+| H2 | Changes arrive through scattered channels and get missed | No | Reads the personal phone as a privacy matter ("Personal texts must stay out unless their use is approved") and never says how to catch every change |
+| H3 | Product names and units live in Jack's head | Yes | Record units and rules per customer; unclear orders go back to the customer |
+| H4 | Totals added by hand | Yes | Spreadsheet formulas, no AI |
+| H5 | Same numbers entered twice | Yes, close call | "Automate the copying and formatting"; doesn't say how |
+| H6 | Late changes leave the kitchen with an old copy | Yes, close call | "Confirm receipt and establish a clear process for changes after the sheet is sent"; doesn't mention the old copy |
+
+What was watched:
+- The v1.2 change did what it was for on step 6: the leftover problem now comes with something to do. It didn't on step 2.
+- Side effect to watch (longer step lines): none. 683 words on the page against 682, on 159 lines against 185.
+- The follow-up: used on 2 of 6 steps, against 4 of 7 in run 1.
+- Copilot suggested the master list first, which is the sheet's best first move. In run 1 it suggested the formulas.
+
+One run each, so part of the difference between runs 1 and 2 may be Copilot varying, not the change.
