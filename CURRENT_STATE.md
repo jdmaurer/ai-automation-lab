@@ -1,8 +1,19 @@
-# CURRENT STATE — updated 12/21/26 (Dec 21 closeout, about 8:30 PM) — RESUME HERE
+# CURRENT STATE — updated 12/21/26 (Dec 21, about 11:20 PM) — RESUME HERE
 
 Canonical baton under [AI_HANDOFF_PROTOCOL.md](AI_HANDOFF_PROTOCOL.md). Latest finished case: [Bluffside Meeting Actions](cases/bluffside-meeting-actions/README.md) (build 5, finished 12/20/26). Driftless Inbox Triage (Week 8) is closed: scope frozen, essential documentation complete, overall release NOT_ESTABLISHED.
 
-## Single next action (updated Dec 21 closeout, about 8:30 PM) — READ THIS FIRST
+## Single next action (updated Dec 21, about 11:20 PM) — READ THIS FIRST
+
+Two threads. (1) NEXT BUILD, in a new chat: Week 11 item 4, HubSpot's free CRM on the Rivertown lead intake; the kickoff is in NEXT_SESSION_START.md; nothing started. (2) TASK WALK, in its own chat after free Copilot resets (its banner on 12/21 said 6:00 PM): finish the print shop, then the metal shop, then the bakery again, all on v1.3. That chat has not written its week-log entry or tracker rows yet.
+- Runs so far, free Copilot (cases/task-walk/runs/, scores in scores.md): bakery on v1.1, 4 of 6 hidden problems found; bakery on v1.2, 5 of 6. Both: 6 of 6 calls right, 0 of 2 tempting wrong answers. Print shop on v1.3 stopped by the daily limit after the six steps, before the calls; not scored.
+- The prompt is now v1.3 (design.md, Versions). v1.2: a leftover problem comes with one thing to do about it. v1.3: Fix first also covers "nobody would notice if what I hand off went missing." Both approved by Josh. Scoring rule added before run 1: a sheet's second answer counts when the advice also names that step's hidden problem.
+- The bar (at least 14 of 18 problems, at least 14 of 18 calls, 0 of 6 tempting wrong answers) is for the three sheets on one version in free Copilot, so the bakery is run again on v1.3.
+- To finish the print shop: the open Copilot tab that says "That's all six steps covered" needs Jill's "Not really.", then her pick of where to start. If the tab was refreshed or closed, the sheet starts over.
+- Copilot's limit: it took 50 messages on the evening of 12/21/26 and refused the next, so it looks like about 50 messages a day, not six chats. What's left for the bar is about 37 messages. The marketing track shares the limit; its "Copilot failed tonight" (12/21) may simply have been this limit, reached here about 9:57 PM (not confirmed).
+- Josh is deciding whether to buy Copilot. Claude's advice 12/21: one month of Microsoft 365 Personal ($9.99) for the chat limit, after the free Copilot runs for the bar are done; Copilot Business ($25.20 a month, now listed as a monthly subscription on Microsoft's own page) only when a chat is ready to run the paid-only skill tests. Not decided.
+- Then: the fresh fourth sheet (written after the prompt is final), and Josh's own timed walk before more scored runs if he wants it (not on the night of 12/21).
+
+## Single next action (updated Dec 21 closeout, about 8:30 PM) — history
 
 Dec 20 into Dec 21 (about 10 PM, then about 6:15 PM to 8:20 PM; Opus 5.5 for the reading, Fable 5.2 for the design): Week 11 item 3, the DISCOVERY SKILL, is designed and ready to test. Working name: Task Walk (the public name is undecided). NEXT: a new Opus 5.5 chat runs the bakery sheet once in free Copilot. Nothing has been run yet. The kickoff is in NEXT_SESSION_START.md.
 - What it is: one prompt a person pastes into the AI they already have. It walks one task they do over and over, step by step, gives each step one of five calls (Drop, Keep with a person, Fix first, Automate with no AI needed, Try AI), and writes one page to copy, with a first prompt to try when a step fits.
